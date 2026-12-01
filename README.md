@@ -10,14 +10,14 @@ AI-generated design**.
 | --- | --- |
 | 1 | **Tokens only.** Every colour, size, weight, tracking, spacing, radius and shadow comes from `tokens.css`. A value not in there is a defect, not a choice. |
 | 2 | **No invented hues.** The palette is complete for UI. Distinguish items by position, weight, icon or an existing tint pairing — never a new colour. Two named exceptions: the chart and diagram categories, for marketing artwork only. |
-| 3 | **Three typefaces, no fourth.** Open Sans headings, Source Sans 3 body, Playfair Display as an optional accent. |
+| 3 | **Three typefaces, no fourth.** Open Sans headings, Source Sans 3 body, Playfair Display as an optional accent. Infographic SVGs name the family by its earlier name, Source Sans Pro (owner instruction 2026-11-20): the same family, not a fourth face. |
 | 4 | **Section headings**: `--equinet-fontsize-section-heading` (36px), uppercase, with `--equinet-shadow-heading`. Weight follows family — 800 Open Sans, 900 body family. Not `--equinet-fontsize-h2` (48px, canonical but applied nowhere). |
 | 5 | **Padding and background are the editor's.** Never hardcoded past override. Exposed in Module Style settings, injected at render. |
 | 6 | **Full-bleed background image ⇒ parallax**, via `IntersectionObserver` + `requestAnimationFrame`. Never `background-attachment: fixed`. |
 | 7 | **Every page is interactive and moves — by default.** Interaction states on every control and linked card (`.btn-*`, `.eq-card`); entrance motion via `components/motion.js` (inline SVGs with `data-asset` + `data-role`, `data-reveal` on blocks); an FAQ accordion (`.eq-faq` on native `<details>`, with matching FAQPage JSON-LD). Multi-part graphics are **navigable**: `.eq-graphic--tabs` with `.eq-graphic__hotspot[role="tab"]` revealing a detail panel each — one tab stop, arrow keys between parts, panels written visible so they survive with no JS. Every hotspot needs a `data-role="hit"` rect (≥24×24) and an accessible name. Motion needs both halves — declared under `prefers-reduced-motion: no-preference`, withdrawn under `reduce`. No looping motion, and no response on a graphic that does nothing. |
-| 8 | **Icons — use them generously.** Inline SVG only. Equinet's own first (2px stroke); otherwise **Lucide** at `stroke-width="1"` with a `<!-- lucide/name -->` source comment. Nothing over **48px**. Fetch paths from the library; never draw a glyph by hand. |
+| 8 | **Icons — use them generously.** Inline SVG only. Equinet's own first (2px stroke); otherwise **Lucide** at `stroke-width="1"` with a `<!-- lucide/name -->` source comment. Nothing over **48px**. Fetch paths from the library; never draw a glyph by hand. *Open:* the reference set in `assets/infographics/` draws Lucide at its native stroke; see its README. |
 | 9 | **Illustrations are reference, not sealed artwork.** Recompose freely — crop, scale, overlap, extract, rearrange. Colour, typography and iconography still follow the system. |
-| 10 | **Every section gets a visual.** Place a whole illustration when its subject matches (`assets/illustrations/INDEX.md`); otherwise **compose** a bespoke graphic from the set's structural primitives — cards, connectors, nodes, panels. Never a mismatched whole illustration, never a bare section. Comps are layout blueprints; marketing infographics are the style reference. |
+| 10 | **Every section gets a visual.** Place a whole illustration when its subject matches (`assets/illustrations/INDEX.md`); otherwise **compose** a bespoke graphic from the set's structural primitives — cards, connectors, nodes, panels. Never a mismatched whole illustration, never a bare section. Comps are layout blueprints; **`assets/infographics/` is the infographic style reference** (1200 px, 2026-12-01; `assets/marketing/` is the older audit trail). |
 | 11 | **Backgrounds:** `scenes/` are opaque **dark** (navy gradient); `sectors/` are opaque **light** (`#F6F5F5`→white); `systems/`, `flows/` are transparent and need a surface; `pictonodes/` are square and never sit in a 16:9 row. |
 | 10h | **Unlinked content still moves.** Pointer-responsive motion is a promise and belongs only to things that act; **progress-responsive motion is a report** and belongs to anything. An unlinked card, graphic or infographic gets entrance, `[data-progress]`/`[data-step]` emphasis as it is read, and its own content transitions — never a hover lift or a cursor change. Reached is permanent; an unreached step never drops below 0.6. |
 | 10d | **Pointer response:** `.eq-card--spotlight` / `.eq-card--edge` track the cursor, for **one card per group** — the one carrying the decision. In 120ms, out 0.6s, transform and opacity only, fine pointers only, keyboard focus gets the same emphasis centred. Nothing lives only in hover. |
@@ -38,6 +38,10 @@ AI-generated design**.
 | 14 | **Never invent data.** Every figure on a page comes from supplied content or from `assets/charts/data.json`, with its source shown. Chart figures are outlined in the SVGs — rebuild charts live from `data.json`, never retype from the artwork, and don't quote a `not-quotable` value. |
 | 15 | **Third-party marks are never altered.** HubSpot's logo is used only in its own colours (`#FF7A59`) or its white reversed version — never recoloured, distorted, or swapped for a Lucide glyph. Its trademark guidelines forbid changing the logo's colour. Same for any partner mark. |
 | 16 | **Say so rather than approximate.** If a rule can't be met — no matching illustration, no icon geometry, no token for a value — state it plainly instead of filling the gap with something plausible. |
+
+> **Working with Claude:** Claude Code reads `CLAUDE.md` first — the read
+> order by task, what is generated, and the checks CI runs on every push.
+> The version of this system is in `VERSION`.
 
 > **Do not add a `---` horizontal rule to this file.** The design-system
 > format treats the first `---` as the boundary between author text and
@@ -187,6 +191,17 @@ files audited.
 | `equinet-color-diagram-line--neutral` | `#6C7074` | Same role, neutral-grey variant with no blue cast | 5 of 17 files, fill and stroke both |
 | `equinet-color-diagram-tint` | `#D6D8E1` | Light panel/shape tint | 3 of 7 files |
 | `equinet-color-diagram-tint--pale` | `#ECEDF2` | Palest background tint | 7 of 7 files |
+| `equinet-color-diagram-text` | `#515A74` | Description text in infographics (6.30:1 on a card, 5.86:1 on the tint) | 17 of 22 files in `assets/infographics/`, 2026-12-01 |
+| `equinet-color-diagram-connector` | → `charade-300` `#B1B7C8` | Connector line and arrowhead. **Decorative** (2.0:1): the port tab and node dot in `diagram-line` carry the link, so a connector never appears without them | every connector in `assets/infographics/`, 2026-12-01 |
+
+**Infographic style, 2026-12-01.** The 22 files in `assets/infographics/` are
+the current style for composed infographics and what `/equinet-infographic`
+draws: 1200 px wide, type at 36 / 32 / 24 / 20 (all tokens at 1:1), navy for
+the point of a graphic, dashed pale orange for the problem or starting point,
+and connectors that run port tab → arrowhead → node dot. Measurements, recipes,
+the corrections made on arrival and three open decisions (icon stroke against
+rule 8, contrast failures left as drawn, copy for the author) are in
+`assets/infographics/README.md`.
 
 Same boundary as data-viz: marketing illustration only, never UI, never a
 module. Neither `diagram-line` variant is a tint of `equinet-color-body` or

@@ -16,7 +16,7 @@ os.chdir(ROOT)
 
 CATEGORY = {'illustrations': 'illustration', 'icons': 'icon', 'brand': 'brand',
             'buttons': 'button-source', 'comps': 'layout-blueprint',
-            'marketing': 'style-reference', 'charts': 'chart',
+            'marketing': 'style-reference', 'infographics': 'infographic-reference', 'charts': 'chart',
             'backgrounds': 'background', 'components': 'component-source', 'type': 'type-spec'}
 # Colours decided to be an existing token rather than a separate value.
 FOLDED = {'#FFE6DB': '--equinet-color-orange--pale'}

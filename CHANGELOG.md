@@ -28,6 +28,86 @@ Project. Every entry below represents a manual reconciliation pass — someone
 asked Claude, in that Project, to fold new development work into
 `tokens.css` / `README.md`, then committed the result here.
 
+## 2026-12-01 — Working with Claude: `CLAUDE.md`, `VERSION`, CI, skills in the repo
+
+A full pass over the rules, instructions and files for how Claude reads and
+uses this repo. What was found and what changed:
+
+- **No entry point for Claude Code.** Added `CLAUDE.md`: read order by task,
+  generated files never hand-edited, what to do after each kind of change, the
+  checks before a commit, and the hard limits. It carries routing frontmatter
+  like every other document.
+- **Skills were not loadable by Claude Code** (it reads `.claude/skills/`).
+  The skills folder stays the one committed copy; `tools/install-skills.sh`
+  links it into `.claude/skills/` (git-ignored), and `tools/package-skills.py`
+  validates each skill's frontmatter and writes `dist/<name>.skill` for
+  claude.ai. `skills/equinet-infographic/` is now in the repo and finds the
+  repo root itself, so it needs no environment variable here.
+- **Nothing ran automatically, and two suites could not fail.** Added
+  `.github/workflows/checks.yml`. `components-test.py` and `motion-test.py`
+  printed a failure but exited 0; both now exit 1 on any failed check.
+- **No version.** Added `VERSION` (a date), bumped with each entry.
+- **Instructions that contradicted the new infographic style**, all updated:
+  `PROMPT-TEMPLATE.md` and the layout skill's `visual-kit.md` still sent
+  graphics to `assets/marketing/`, with chevron connectors and an orange
+  terminal box. README rule 3 now says Source Sans Pro in infographic SVGs is
+  the same family as Source Sans 3; rule 8 points at the open icon-stroke
+  decision; the infographic README scopes its dark eyebrow apart from rule 10a.
+- **Stale facts in `HANDOFF.md`:** the components suite has 97 checks, not 19;
+  the file table lacked the infographic folder, the second skill and the new
+  files. `MAINTENANCE.md` gains a dated status line per gap, leaving the
+  October survey as measured.
+- **`check-docs.py`** now exempts every skill's `SKILL.md` from the routing
+  frontmatter rule (it only knew the layout skill), and `.gitignore` covers
+  caches, `dist/`, `.claude/skills/` and `.env`.
+
+Checked and found clean: every SVG and JSON file parses; no undefined
+`--equinet-*` variable in `bundle.css` or `motion.js`; no credential pattern
+in any text file; every backticked path in the docs exists; both skills pass
+the Agent Skills validator; `tokens.json` and the manifest are current and
+regenerate identically.
+
+## 2026-12-01 — `assets/infographics/`: the 1200 px infographic style, two diagram tokens
+
+Twenty-two Figma infographics from the perception-gap, commercial-positioning,
+commoditisation-trap and reactive-marketing articles, added as the **canonical
+style reference** for the `/equinet-infographic` skill (skill version
+2026-12-01, rebuilt from them). `assets/marketing/` stays as the provenance
+record. Owner decisions taken that day:
+
+- **Desktop infographics are 1200 px wide**, replacing the 840 px rule of
+  2026-11-21. Phone versions stay at 360 px.
+- **Connector line and arrowhead stay `charade-300` (2.0:1)**, below WCAG
+  1.4.11's 3:1, because the port tab and node dot (`diagram-line`, 4.39:1) mark
+  both ends of every link. Recorded in the new token's comment.
+- **Copy errors and off-token colours in the exports were fixed**, every change
+  logged in `assets/infographics/README.md`: ten copy fixes, `#D04F15` →
+  `amber-600` (4 files), an off-token glow `#FA6632` → `amber-default`, one
+  stray connector segment removed, Figma line separators and mis-encoded layer
+  ids cleaned, and `role="img"` plus a `<title>` on every file. Files renamed to
+  `infographic-<subject>.svg`.
+
+**Tokens.** `--equinet-color-diagram-text: #515A74` (description text, 17 of 22
+files; same hex as `border--on-dark`, kept separate by role) and
+`--equinet-color-diagram-connector: var(--equinet-color-charade-300)`. No
+existing value changed.
+
+**Tools.** `build-manifest.py` maps the folder to a new `infographic-reference`
+category; `manifest.json` regenerated (149 assets, every infographic colour on a
+token, all transparent). `tokens.json` regenerated — it was already out of step
+with `tokens.css` before this change.
+
+**Measured, not assumed.** Type at 1200 is exactly the token scale
+(section-heading 36, h3 32, h4 24, h5 20), card radius is `radius-card`, card
+padding `space-lg`, container padding `space-2xl`. Connectors run the opposite
+way to `illustrations/flows/` (tab on the source, dot on the target).
+
+**Left open:** the icons draw Lucide at its native stroke, against rule 8's
+`stroke-width="1"`; fifteen text elements use valid tokens that fail AA at their
+size; three copy points need the author. All listed under "Open decisions" in
+`assets/infographics/README.md`. The 1200 width means 24 px text renders at
+about 15 px in a 760 px column; the README says so.
+
 ## 2026-10-22 — MAINTENANCE.md: the state of the build, and thirteen gaps in keeping it true
 
 A new top-level document recording where the system stands, how a change

@@ -10,6 +10,10 @@ verified: 2026-10-13
 
 # Marketing reference
 
+> **For the current infographic style, see `assets/infographics/`** (added
+> 2026-12-01). This folder remains the provenance record for the diagram and
+> chart tokens; it is no longer what new infographics are drawn to match.
+
 Infographics and marketing graphics — not icons, not the brand mark, and not
 reusable by any module. This folder exists for one reason: real published
 content occasionally uses a colour or pattern that isn't in `tokens.css` yet,

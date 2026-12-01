@@ -14,7 +14,7 @@
     "shape": "unclassified (usually invisible bounds)"
   },
   "palette_note": "'unsanctioned' marks a colour found in artwork that is not a token; replace it with nearest_token (by RGB distance \u2014 a suggestion, not a ruling) rather than carrying the raw hex forward.",
-  "count": 127,
+  "count": 149,
   "assets": [
     {
       "name": "draftmans-background-hero-banner",
@@ -3391,6 +3391,1052 @@
         "sales enablement",
         "execution",
         "sales ops"
+      ]
+    },
+    {
+      "name": "infographic-b2b-buyers-choosing-vendors",
+      "path": "assets/infographics/infographic-b2b-buyers-choosing-vendors.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 423.0,
+      "aspect": 2.837,
+      "background": "transparent",
+      "live_text": 6,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#00426C",
+          "token": "--equinet-color-blue-default"
+        },
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#3B3F51",
+          "token": "--equinet-color-night-700"
+        },
+        {
+          "hex": "#F6F7F9",
+          "token": "--equinet-color-night-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-commercial-positioning-claims-cluster",
+      "path": "assets/infographics/infographic-commercial-positioning-claims-cluster.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 671.0,
+      "aspect": 1.788,
+      "background": "transparent",
+      "live_text": 21,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#00426C",
+          "token": "--equinet-color-blue-default"
+        },
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#3B3F51",
+          "token": "--equinet-color-night-700"
+        },
+        {
+          "hex": "#515A74",
+          "token": "--equinet-color-diagram-text"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#D04F14",
+          "token": "--equinet-color-amber-600"
+        },
+        {
+          "hex": "#ECEDF2",
+          "token": "--equinet-color-charade-100"
+        },
+        {
+          "hex": "#F6F7F9",
+          "token": "--equinet-color-night-100"
+        },
+        {
+          "hex": "#FCE9E0",
+          "token": "--equinet-color-amber-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-commercial-positioning-customer-profile",
+      "path": "assets/infographics/infographic-commercial-positioning-customer-profile.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 1176.0,
+      "aspect": 1.02,
+      "background": "transparent",
+      "live_text": 17,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#3B3F51",
+          "token": "--equinet-color-night-700"
+        },
+        {
+          "hex": "#515A74",
+          "token": "--equinet-color-diagram-text"
+        },
+        {
+          "hex": "#D04F14",
+          "token": "--equinet-color-amber-600"
+        },
+        {
+          "hex": "#D6D8E1",
+          "token": "--equinet-color-charade-200"
+        },
+        {
+          "hex": "#ECEDF2",
+          "token": "--equinet-color-charade-100"
+        },
+        {
+          "hex": "#F6F7F9",
+          "token": "--equinet-color-night-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-commercial-positioning-each-rung-up",
+      "path": "assets/infographics/infographic-commercial-positioning-each-rung-up.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 798.0,
+      "aspect": 1.504,
+      "background": "transparent",
+      "live_text": 10,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#00426C",
+          "token": "--equinet-color-blue-default"
+        },
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#3B3F51",
+          "token": "--equinet-color-night-700"
+        },
+        {
+          "hex": "#515A74",
+          "token": "--equinet-color-diagram-text"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#8790A9",
+          "token": "--equinet-color-charade-400"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#ECEDF2",
+          "token": "--equinet-color-charade-100"
+        },
+        {
+          "hex": "#F5844D",
+          "token": "--equinet-color-amber-400"
+        },
+        {
+          "hex": "#F6F7F9",
+          "token": "--equinet-color-night-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-commercial-positioning-rule-a-supplier",
+      "path": "assets/infographics/infographic-commercial-positioning-rule-a-supplier.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 796.0,
+      "aspect": 1.508,
+      "background": "transparent",
+      "live_text": 21,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#00426C",
+          "token": "--equinet-color-blue-default"
+        },
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#3B3F51",
+          "token": "--equinet-color-night-700"
+        },
+        {
+          "hex": "#515A74",
+          "token": "--equinet-color-diagram-text"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#D04F14",
+          "token": "--equinet-color-amber-600"
+        },
+        {
+          "hex": "#F6F7F9",
+          "token": "--equinet-color-night-100"
+        },
+        {
+          "hex": "#FCE9E0",
+          "token": "--equinet-color-amber-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-commercial-positioning-shortlist-set",
+      "path": "assets/infographics/infographic-commercial-positioning-shortlist-set.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 513.0,
+      "aspect": 2.339,
+      "background": "transparent",
+      "live_text": 14,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#00426C",
+          "token": "--equinet-color-blue-default"
+        },
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#3B3F51",
+          "token": "--equinet-color-night-700"
+        },
+        {
+          "hex": "#515A74",
+          "token": "--equinet-color-diagram-text"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#ECEDF2",
+          "token": "--equinet-color-charade-100"
+        },
+        {
+          "hex": "#F6F7F9",
+          "token": "--equinet-color-night-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-commoditisation-trap-pricing-pays-off",
+      "path": "assets/infographics/infographic-commoditisation-trap-pricing-pays-off.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 596.0,
+      "aspect": 2.013,
+      "background": "transparent",
+      "live_text": 9,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#3B3F51",
+          "token": "--equinet-color-night-700"
+        },
+        {
+          "hex": "#515A74",
+          "token": "--equinet-color-diagram-text"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#8790A9",
+          "token": "--equinet-color-charade-400"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#E06730",
+          "token": "--equinet-color-amber-default"
+        },
+        {
+          "hex": "#F6F7F9",
+          "token": "--equinet-color-night-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-commoditisation-trap-self-test",
+      "path": "assets/infographics/infographic-commoditisation-trap-self-test.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 562.0,
+      "aspect": 2.135,
+      "background": "transparent",
+      "live_text": 9,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#265D94",
+          "token": "--equinet-color-blue-700"
+        },
+        {
+          "hex": "#3B3F51",
+          "token": "--equinet-color-night-700"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#D6D8E1",
+          "token": "--equinet-color-charade-200"
+        },
+        {
+          "hex": "#F6F7F9",
+          "token": "--equinet-color-night-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-commoditisation-trap",
+      "path": "assets/infographics/infographic-commoditisation-trap.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 471.0,
+      "aspect": 2.548,
+      "background": "transparent",
+      "live_text": 6,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#00426C",
+          "token": "--equinet-color-blue-default"
+        },
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#3B3F51",
+          "token": "--equinet-color-night-700"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#F6F7F9",
+          "token": "--equinet-color-night-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-contract-manufacturing-market",
+      "path": "assets/infographics/infographic-contract-manufacturing-market.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 626.0,
+      "aspect": 1.917,
+      "background": "transparent",
+      "live_text": 9,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#00426C",
+          "token": "--equinet-color-blue-default"
+        },
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#3B3F51",
+          "token": "--equinet-color-night-700"
+        }
+      ]
+    },
+    {
+      "name": "infographic-feature-led-vs-truth-led",
+      "path": "assets/infographics/infographic-feature-led-vs-truth-led.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 277.0,
+      "aspect": 4.332,
+      "background": "transparent",
+      "live_text": 5,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#3B3F51",
+          "token": "--equinet-color-night-700"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#F6F7F9",
+          "token": "--equinet-color-night-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-perception-gap-commercial-system",
+      "path": "assets/infographics/infographic-perception-gap-commercial-system.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 936.0,
+      "aspect": 1.282,
+      "background": "transparent",
+      "live_text": 12,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#00426C",
+          "token": "--equinet-color-blue-default"
+        },
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#3B3F51",
+          "token": "--equinet-color-night-700"
+        },
+        {
+          "hex": "#515A74",
+          "token": "--equinet-color-diagram-text"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#D04F14",
+          "token": "--equinet-color-amber-600"
+        },
+        {
+          "hex": "#D6D8E1",
+          "token": "--equinet-color-charade-200"
+        },
+        {
+          "hex": "#E06730",
+          "token": "--equinet-color-amber-default"
+        },
+        {
+          "hex": "#F5844D",
+          "token": "--equinet-color-amber-400"
+        },
+        {
+          "hex": "#F6F5F5",
+          "token": "--equinet-color-surface-200"
+        }
+      ]
+    },
+    {
+      "name": "infographic-perception-gap-difference-in-view",
+      "path": "assets/infographics/infographic-perception-gap-difference-in-view.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 1315.0,
+      "aspect": 0.913,
+      "background": "transparent",
+      "live_text": 13,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#00426C",
+          "token": "--equinet-color-blue-default"
+        },
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#515A74",
+          "token": "--equinet-color-diagram-text"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#D04F14",
+          "token": "--equinet-color-amber-600"
+        },
+        {
+          "hex": "#ECEDF2",
+          "token": "--equinet-color-charade-100"
+        },
+        {
+          "hex": "#F5844D",
+          "token": "--equinet-color-amber-400"
+        },
+        {
+          "hex": "#F6F5F5",
+          "token": "--equinet-color-surface-200"
+        },
+        {
+          "hex": "#FCE9E0",
+          "token": "--equinet-color-amber-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-perception-gap-good-opportunity",
+      "path": "assets/infographics/infographic-perception-gap-good-opportunity.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 1089.0,
+      "aspect": 1.102,
+      "background": "transparent",
+      "live_text": 9,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#515A74",
+          "token": "--equinet-color-diagram-text"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#D04F14",
+          "token": "--equinet-color-amber-600"
+        },
+        {
+          "hex": "#E06730",
+          "token": "--equinet-color-amber-default"
+        },
+        {
+          "hex": "#ECEDF2",
+          "token": "--equinet-color-charade-100"
+        },
+        {
+          "hex": "#F6F5F5",
+          "token": "--equinet-color-surface-200"
+        },
+        {
+          "hex": "#FCE9E0",
+          "token": "--equinet-color-amber-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-perception-gap-picture-first",
+      "path": "assets/infographics/infographic-perception-gap-picture-first.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 1071.0,
+      "aspect": 1.12,
+      "background": "transparent",
+      "live_text": 11,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#3B3F51",
+          "token": "--equinet-color-night-700"
+        },
+        {
+          "hex": "#515A74",
+          "token": "--equinet-color-diagram-text"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#D04F14",
+          "token": "--equinet-color-amber-600"
+        },
+        {
+          "hex": "#F6F5F5",
+          "token": "--equinet-color-surface-200"
+        },
+        {
+          "hex": "#F6F7F9",
+          "token": "--equinet-color-night-100"
+        },
+        {
+          "hex": "#FCE9E0",
+          "token": "--equinet-color-amber-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-perception-gap-questions",
+      "path": "assets/infographics/infographic-perception-gap-questions.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 1002.0,
+      "aspect": 1.198,
+      "background": "transparent",
+      "live_text": 10,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#515A74",
+          "token": "--equinet-color-diagram-text"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#D04F14",
+          "token": "--equinet-color-amber-600"
+        },
+        {
+          "hex": "#ECEDF2",
+          "token": "--equinet-color-charade-100"
+        },
+        {
+          "hex": "#F6F5F5",
+          "token": "--equinet-color-surface-200"
+        },
+        {
+          "hex": "#F6F7F9",
+          "token": "--equinet-color-night-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-perception-gap-set-of-measures",
+      "path": "assets/infographics/infographic-perception-gap-set-of-measures.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 1202.0,
+      "aspect": 0.998,
+      "background": "transparent",
+      "live_text": 17,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#515A74",
+          "token": "--equinet-color-diagram-text"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#D04F14",
+          "token": "--equinet-color-amber-600"
+        },
+        {
+          "hex": "#E06730",
+          "token": "--equinet-color-amber-default"
+        },
+        {
+          "hex": "#ECEDF2",
+          "token": "--equinet-color-charade-100"
+        },
+        {
+          "hex": "#F6F5F5",
+          "token": "--equinet-color-surface-200"
+        },
+        {
+          "hex": "#F6F7F9",
+          "token": "--equinet-color-night-100"
+        },
+        {
+          "hex": "#FCE9E0",
+          "token": "--equinet-color-amber-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-perception-gap-test",
+      "path": "assets/infographics/infographic-perception-gap-test.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 987.0,
+      "aspect": 1.216,
+      "background": "transparent",
+      "live_text": 11,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#515A74",
+          "token": "--equinet-color-diagram-text"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#D04F14",
+          "token": "--equinet-color-amber-600"
+        },
+        {
+          "hex": "#ECEDF2",
+          "token": "--equinet-color-charade-100"
+        },
+        {
+          "hex": "#F6F5F5",
+          "token": "--equinet-color-surface-200"
+        },
+        {
+          "hex": "#F6F7F9",
+          "token": "--equinet-color-night-100"
+        },
+        {
+          "hex": "#FCE9E0",
+          "token": "--equinet-color-amber-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-reactive-marketing-dilemma-loop",
+      "path": "assets/infographics/infographic-reactive-marketing-dilemma-loop.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 1000.0,
+      "aspect": 1.2,
+      "background": "transparent",
+      "live_text": 15,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#3B3F51",
+          "token": "--equinet-color-night-700"
+        },
+        {
+          "hex": "#515A74",
+          "token": "--equinet-color-diagram-text"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#D04F14",
+          "token": "--equinet-color-amber-600"
+        },
+        {
+          "hex": "#ECEDF2",
+          "token": "--equinet-color-charade-100"
+        },
+        {
+          "hex": "#F6F5F5",
+          "token": "--equinet-color-surface-200"
+        },
+        {
+          "hex": "#FCE9E0",
+          "token": "--equinet-color-amber-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-reactive-marketing-foundations",
+      "path": "assets/infographics/infographic-reactive-marketing-foundations.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 934.0,
+      "aspect": 1.285,
+      "background": "transparent",
+      "live_text": 16,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#3B3F51",
+          "token": "--equinet-color-night-700"
+        },
+        {
+          "hex": "#515A74",
+          "token": "--equinet-color-diagram-text"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#D04F14",
+          "token": "--equinet-color-amber-600"
+        },
+        {
+          "hex": "#ECEDF2",
+          "token": "--equinet-color-charade-100"
+        },
+        {
+          "hex": "#F6F7F9",
+          "token": "--equinet-color-night-100"
+        },
+        {
+          "hex": "#FCE9E0",
+          "token": "--equinet-color-amber-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-reactive-marketing-journey",
+      "path": "assets/infographics/infographic-reactive-marketing-journey.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 634.0,
+      "aspect": 1.893,
+      "background": "transparent",
+      "live_text": 18,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#3B3F51",
+          "token": "--equinet-color-night-700"
+        },
+        {
+          "hex": "#515A74",
+          "token": "--equinet-color-diagram-text"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#D04F14",
+          "token": "--equinet-color-amber-600"
+        },
+        {
+          "hex": "#ECEDF2",
+          "token": "--equinet-color-charade-100"
+        },
+        {
+          "hex": "#FCE9E0",
+          "token": "--equinet-color-amber-100"
+        }
+      ]
+    },
+    {
+      "name": "infographic-reactive-marketing-request-queue",
+      "path": "assets/infographics/infographic-reactive-marketing-request-queue.svg",
+      "category": "infographic-reference",
+      "group": "infographics",
+      "width": 1200.0,
+      "height": 839.0,
+      "aspect": 1.43,
+      "background": "transparent",
+      "live_text": 18,
+      "reworkable": false,
+      "roles": {},
+      "palette": [
+        {
+          "hex": "#242630",
+          "token": "--equinet-color-night-default"
+        },
+        {
+          "hex": "#3B3F51",
+          "token": "--equinet-color-night-700"
+        },
+        {
+          "hex": "#515A74",
+          "token": "--equinet-color-diagram-text"
+        },
+        {
+          "hex": "#68728F",
+          "token": "--equinet-color-charade-500"
+        },
+        {
+          "hex": "#B1B7C8",
+          "token": "--equinet-color-charade-300"
+        },
+        {
+          "hex": "#D04F14",
+          "token": "--equinet-color-amber-600"
+        },
+        {
+          "hex": "#E06730",
+          "token": "--equinet-color-amber-default"
+        },
+        {
+          "hex": "#ECEDF2",
+          "token": "--equinet-color-charade-100"
+        },
+        {
+          "hex": "#F6F5F5",
+          "token": "--equinet-color-surface-200"
+        },
+        {
+          "hex": "#FCE9E0",
+          "token": "--equinet-color-amber-100"
+        }
       ]
     },
     {

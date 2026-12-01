@@ -315,8 +315,8 @@ FRONTMATTER_EXEMPT = {
 
 def check_frontmatter():
     for rel in md_files(skip=()):
-        if rel in FRONTMATTER_EXEMPT:
-            continue
+        if rel in FRONTMATTER_EXEMPT or re.fullmatch(r"skills/[^/]+/SKILL\.md", rel):
+            continue          # every skill's SKILL.md: the Agent Skills schema owns its frontmatter
         text = read(rel)
         if not text.startswith("---\n"):
             fail("no frontmatter", f"{rel} has no YAML frontmatter block")

@@ -71,9 +71,11 @@ clone) *before* starting, then prompt normally.
 >
 > **Every section gets a visual.** Place a whole illustration from
 > `assets/illustrations/INDEX.md` when its subject matches {CONTEXT}. When none
-> does, **compose** a bespoke infographic from the set's structural primitives
-> — cards, connectors, nodes, panels, one orange accent — in the style of
-> `assets/marketing/`. Use `assets/comps/` as layout blueprints. Never a
+> does, **compose** a bespoke infographic in the style of
+> `assets/infographics/` (see its README: 1200 px, navy for the point, dashed
+> pale orange for the problem, port tab → arrowhead → node dot connectors) —
+> or have it built with the `/equinet-infographic` skill and inline the SVG.
+> Use `assets/comps/` as layout blueprints. Never a
 > mismatched whole illustration; never a bare section.
 >
 > Illustrations are artistic reference, not sealed artwork: crop into details,

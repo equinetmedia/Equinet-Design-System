@@ -23,9 +23,9 @@ when rebuilding at page scale.
 | Primitive | Where it comes from | Rebuild with |
 | --- | --- | --- |
 | **Card** | `flows/` — 170px, 4px border, gradient fill | `background: linear-gradient(var(--equinet-color-surface--alt), var(--equinet-color-surface))`, `border: 2px solid var(--equinet-color-border)`, `border-radius: var(--equinet-radius-card)`, `box-shadow: var(--equinet-shadow-card--hover)` |
-| **Connector** | `flows/`, `systems/` — `#B1B7C8` strokes between elements | A 2px line in `--equinet-color-border`; the `arrow-chevron` icon at the head for direction |
+| **Connector** | `assets/infographics/` (2026-12) — tab, line, filled arrowhead, dot | Port tab (`--equinet-color-diagram-line`) on the source edge, line and filled arrowhead in `--equinet-color-diagram-connector`, node dot (`diagram-line`) on the target edge. Never a bare line or a chevron icon |
 | **Node** | `flows/` — circles, `#68728F` | A 24–28px circle in `--equinet-color-diagram-line`; holds a Lucide icon or a step number in white |
-| **Accent / outcome** | `flows/` — the orange-bordered terminal box | `--equinet-color-orange` border on the final element. **Once per graphic** — it marks where the process arrives |
+| **Point / focus** | `assets/infographics/` | **Point**: `--equinet-color-navy` fill, surface text — the answer, outcome or hub. **Focus**: `--equinet-color-orange--pale` fill, dashed `--equinet-color-orange--dark` border — the problem or starting point. One kind of point per graphic |
 | **Panel** | `systems/` — pale `#F1F1F1` grounds | `background: var(--equinet-color-diagram-surface)` behind a group of related elements |
 | **Line-work** | `systems/`, `marketing/` — grey structural lines | `--equinet-color-diagram-line` or `--equinet-color-charade-400` |
 | **Data fill** | `marketing/` ABM infographic — three-step blues | `--equinet-color-chart-blue-light`, `-mid`, `-dark` — data only |
@@ -73,15 +73,17 @@ compose with Lucide icons otherwise.
 
 ## Style — how Equinet infographics look
 
-Drawn from the seventeen files in `assets/marketing/`:
+Drawn from the twenty-two files in `assets/infographics/` (2026-12-01; the
+seventeen in `assets/marketing/` are the older style). Full measurements in
+that folder's README; the `/equinet-infographic` skill draws it.
 
 - **Grey dominant.** Structure in diagram greys and borders, on white or a
   pale panel. The graphic reads as calm and technical.
-- **One accent.** Orange appears once or twice, marking the outcome or the key
-  element — never as decoration.
+- **Navy for the point, orange for the problem.** One navy box marks the
+  answer or outcome; a dashed pale-orange box marks where the problem starts.
 - **Blue for data.** The chart blues carry quantities; they don't decorate.
-- **Consistent weight.** Connectors and borders at one weight throughout a
-  graphic; Lucide icons at `stroke-width="1"`.
+- **Consistent weight.** 1 px borders, one connector weight throughout a
+  graphic; icon stroke is an open decision (see that README).
 - **Generous space.** Elements breathe; a crowded diagram reads as a
   diagram of the crowd.
 

@@ -75,3 +75,6 @@ for i in IDS:
     m=max(max(v) for v in px)
     ok(f"T5 {i}: end state matches static (max diff <= 4/255)", m<=4, "identical" if m==0 else f"max {m}/255 — below perception")
 print(f"\n{sum(R.values())}/{len(R)} passed")
+
+import sys
+sys.exit(0 if all(R.values()) else 1)   # CI: a failed check must fail the run (2026-12-01)

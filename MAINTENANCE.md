@@ -7,7 +7,7 @@ read_when: >-
   made, how a change actually travels, the gaps that make the system hard to
   maintain, and the open decisions.
 depends_on: README.md, CHANGELOG.md, METHODOLOGY.md, TYPE-ROLES.md, HANDOFF.md
-verified: 2026-10-22
+verified: 2026-12-01
 ---
 
 # MAINTENANCE.md
@@ -19,6 +19,25 @@ Every number below was measured from the repository on this date, not
 recalled. Where something could not be verified, the last section says so.
 
 ---
+
+## Update, 2026-12-01
+
+The survey below is dated 22 October and its figures are kept as measured
+then. Since then, for the gaps in section 3:
+
+| Gap | Status |
+| --- | --- |
+| 4 — nothing runs unless someone remembers | **Partly closed.** `.github/workflows/checks.yml` runs the doc, token, manifest and skill checks, all five suites and the infographic skill's verify on every push; two suites that always exited 0 now fail on a failed check. Still open: branch protection, tags, CODEOWNERS |
+| 6 — the handoff is unversioned | **Partly closed.** `VERSION` holds a date, bumped with every CHANGELOG entry; `CLAUDE.md` asks builds to echo it; `tools/package-skills.py` stamps it. Still open: the zip for Claude Design is assembled by hand |
+| 7 — the module generator's contract | Unchanged: `PROMPT.md` is still outside the repo. `CLAUDE.md` now says so, so a session does not mistake `PROMPT-TEMPLATE.md` for it |
+| 8 — reading load | **Routing added, budget not.** `CLAUDE.md` maps each task to the files it needs, so no session has to read every document. No byte budget yet |
+| 10 — fonts not in the repo | Partly: Source Sans Pro statics ship inside `skills/equinet-infographic/scripts/fonts/` for the infographic builds. Components still load fonts from Google |
+
+Added the same day: `assets/infographics/` (22 reference files), two diagram
+tokens, and `skills/equinet-infographic/` in the repo, with
+`tools/install-skills.sh` to expose both skills to Claude Code.
+Measured on 2026-12-01: 255 variables in `tokens.css`, 149 manifest assets,
+eight tools, five suites (97 + 37 + 14 + 15 + 13 checks).
 
 ## 1. State of the system
 

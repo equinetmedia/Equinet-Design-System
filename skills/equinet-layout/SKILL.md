@@ -1,6 +1,6 @@
 ---
 name: equinet-layout
-description: Plan and build visually rich Equinet pages from content — turns copy, research or a topic into a section-by-section layout brief, then a finished page built from the Equinet design system's full asset kit — illustrations (whole, or recomposed into bespoke infographics), icons including Lucide, module comps as layout patterns, marketing infographics as style reference, stat blocks, charts, flowcharts, comparisons and HubSpot elements. Use this whenever the user wants an Equinet page, pillar page, landing page, infographic or layout; asks what visuals or modules suit some content; or asks how to present stats, steps, comparisons or data for Equinet — even if they don't say "layout" or "brief".
+description: Plan and build visually rich Equinet pages from content — turns copy, research or a topic into a section-by-section layout brief, then a finished page built from the Equinet design system's full asset kit — illustrations (whole, or recomposed into bespoke infographics), icons including Lucide, module comps as layout patterns, the assets/infographics/ set as style reference, stat blocks, charts, flowcharts, comparisons and HubSpot elements. Use this whenever the user wants an Equinet page, pillar page, landing page, infographic or layout; asks what visuals or modules suit some content; or asks how to present stats, steps, comparisons or data for Equinet — even if they don't say "layout" or "brief".
 ---
 
 # Equinet layout
@@ -53,10 +53,13 @@ methodology, three-column case study. Use them as blueprints: reproduce their
 structure, spacing and hierarchy with live components and this page's
 content. (Don't embed a comp as a flat image — rebuild what it shows.)
 
-**4. Match the style of `assets/marketing/`.** Seventeen published Equinet
-infographics show how the brand builds diagrams: grey line-work, pale panels,
-an orange accent used once or twice, blue for data. When composing a graphic
-in step 2, make it look like it belongs in that folder.
+**4. Match the style of `assets/infographics/`.** Twenty-two Equinet
+infographics (2026-12-01) are the current style: 1200 px wide, navy for the
+point of a graphic, dashed pale orange for the problem or starting point,
+grey cards and dashed containers, connectors running port tab → arrowhead →
+node dot. Build composed graphics with the `/equinet-infographic` skill, which
+draws exactly that style; `assets/infographics/README.md` maps each file to a
+recipe. `assets/marketing/` is the older set, kept for token provenance.
 
 **Icons — use Lucide freely.** Any section, list item, card, stat or step can
 carry an icon. Where Equinet has no geometry of its own, use Lucide as the

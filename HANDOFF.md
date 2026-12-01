@@ -5,7 +5,7 @@ read_when: >-
   Importing this system into Claude Design, or working out how a change gets
   from a Claude session into this repo and back out.
 depends_on: README.md, tokens.css, assets/manifest.json
-verified: 2026-10-13
+verified: 2026-12-01
 ---
 
 # Equinet design system — export for Claude Design import
@@ -60,14 +60,19 @@ chat each time, not pulled automatically.
 | `tokens.json` | **Generated** from `tokens.css` by `tools/build-tokens-json.py`. Claude Design's own Design System schema — a top-level object with `color`, `type`, `spacing`, `duration`, `radius`, `size` and `shadow` families, each holding `{name, value, usage}` entries. Never hand-edit it | If the import flow asks for this shape instead of CSS. Read `tools/tokens-unrepresentable.md` for what the schema can't carry |
 | `README.md` | Opens with a rules digest — the binding rules in one scannable table — then the full brand book: consumption pattern, colour, type, spacing, breakpoints, motion, buttons, cards, backgrounds/parallax, editor-controlled styling, icons, accessibility, the engineering contract, component inventory, and open decisions | Read first — everything else assumes it |
 | `CHANGELOG.md` | Dated log of every reconciliation pass, what it resolved, and what it newly surfaced | Tracing when and why a value or decision changed |
-| `skills/equinet-layout/` | A two-phase skill: content → approved layout brief → build. Maps content shapes to formats, assets and HubSpot elements | Planning any page from content; packaged as `equinet-layout.skill` for Claude chat |
+| `skills/equinet-layout/` | A two-phase skill: content → approved layout brief → build. Maps content shapes to formats, assets and HubSpot elements | Planning any page from content |
+| `skills/equinet-infographic/` | Builds infographics in the 2026-12 style (1200 px and 360 px), with worked examples and its own verify | Any composed infographic or diagram |
+| `tools/install-skills.sh` / `tools/package-skills.py` | Link the skills into `.claude/skills/` for Claude Code; package them as `dist/<name>.skill` for claude.ai | After pulling, and before uploading a skill to claude.ai |
 | `PROMPT-TEMPLATE.md` | A ready prompt for generating pages in Claude Design, with the reasoning behind each constraint | Starting a new page; adapting the wording for a different brief |
 | `components/bundle.css` | The pure-CSS component layer — three button variants with every state, plus `.eq-stagger` alternating content rows sized to the illustration ratios | The actual CSS; loads after `tokens.css` |
 | `assets/icons/` | Four groups — root control icons, `nodes/`, `service-tiles/`, `service-marks/` — plus `ICON-REFERENCE.md` — the measured house style and how to match a Lucide or Phosphor substitute to it | Inlining an icon into a module |
 | `assets/buttons/` | The ten Figma button exports, kept as the measurement source of record | Verifying a geometry claim against its origin |
 | `assets/brand/` | Wordmark, light and dark variants | Any use of the logo |
 | `components/motion.js` | Entrance motion for inline annotated graphics; pairs with "GRAPHIC MOTION" in `bundle.css` | Animating any graphic — no per-file code |
-| `tests/components-test.py` | 19 browser checks for `.eq-card`, `.eq-faq` and `[data-reveal]` | Re-verifying after changing components |
+| `CLAUDE.md` | The entry point Claude Code loads every session: read order by task, files never hand-edited, the checks before a commit | Start of any Claude Code session; also a quick map for a person |
+| `VERSION` | The design system's version, a date. Bumped with every CHANGELOG entry; builds echo it | Telling which version a build used (MAINTENANCE gap 6) |
+| `.github/workflows/checks.yml` | CI: the doc, token, manifest and skill checks, all five browser suites and the infographic skill's own verify, on every push | Nothing to run by hand: read the result on GitHub |
+| `tests/components-test.py` | 97 browser checks for `.eq-card`, `.eq-faq` and `[data-reveal]` | Re-verifying after changing components |
 | `tests/motion-test.py` | 14 browser checks for the motion layer | Re-verifying after changing motion code or graphics |
 | `assets/illustrations/heroes/` | Four service-page hero compositions; card labels baked in | Page heroes — read the HubSpot-logo note first |
 | `assets/charts/` | Seven sourced data charts, plus `data.json` holding every figure with source and verification status | Any page using statistics; rebuild charts live from `data.json` |
@@ -86,6 +91,7 @@ chat each time, not pulled automatically.
 | `assets/RENAMES.md` | Old → new filename map from the 2026-09-26 rename | Resolving older references |
 | `assets/comps/` | Five 1920px Figma comps — four complete modules plus the global navigation | Layout blueprints and parity QA; rebuild with live components, never embed as artwork |
 | `assets/marketing/` | Seventeen infographics, with a per-file audit index | Provenance for the chart and diagram token categories |
+| `assets/infographics/` | Twenty-two infographics (2026-12-01): the current infographic style, with measurements, recipes and an arrival audit | The style any new infographic matches |
 | `assets/illustrations/` | Standalone graphics in six subgroups — `pictonodes/`, `scenes/`, `sectors/`, `systems/`, `flows/`, `heroes/` — plus `INDEX.md` — the per-file subject index an agent reads to choose artwork | Standalone graphics — not icons; one file has an unguarded infinite animation, see that folder's README |
 
 ## Why this isn't already in Claude Design

@@ -382,3 +382,6 @@ with sync_playwright() as p:
     ok("F7 reduced motion: FAQ opens instantly", pg.evaluate("document.querySelector('.eq-faq__item').open"))
     c.close(); b.close()
 print(f"\n{sum(R.values())}/{len(R)} passed")
+
+import sys
+sys.exit(0 if all(R.values()) else 1)   # CI: a failed check must fail the run (2026-12-01)
