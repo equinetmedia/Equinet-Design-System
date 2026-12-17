@@ -292,6 +292,11 @@ in a group**. A tag is not a
 control: no hover, no cursor change. One that genuinely filters is a
 `<button>`.
 
+**A tinted panel takes its ground and lines from one ramp.** The 100 step for
+the ground, 300 for rules and dividers: teal for what is proven or in place,
+amber for what is new or changing. Never a grey line on a tint, and each panel
+keeps a text label so colour is never the only signal. README rule 10m.
+
 **Mark what is included, approved or achieved with a check.** In a
 comparison table, a table, a bullet list or a chart, where something is
 *included, approved, achieved or true*: `.eq-check` in a cell,

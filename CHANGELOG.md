@@ -28,6 +28,11 @@ Project. Every entry below represents a manual reconciliation pass — someone
 asked Claude, in that Project, to fold new development work into
 `tokens.css` / `README.md`, then committed the result here.
 
+## 2026-12-17 — Rule 10m: a tinted panel takes its lines from the same ramp
+
+New binding rule (owner instruction, Paul, 2026-12-17). Teal panels: teal-100 ground, teal-300 lines.
+Amber panels: amber-100 ground, amber-300 lines. Grey lines on a tint are a defect. No new tokens.
+
 ## 2026-12-17
 **Typography follows the Figma foundations frame (node 1157:31062).** Changed values:
 body font `'Source Sans Pro', 'Source Sans 3'` (Myriad Pro removed); caps tracking -0.04em to -0.07em;
