@@ -1807,27 +1807,42 @@
    "Scoped before set-up" is a tag. "PRICING" is an eyebrow. If the words
    would read oddly in capitals, it is a tag.
 
-   FOUR VARIANTS, in ascending weight. The discretion rule is the one that
-   applies everywhere else in this system: at most one emphasised tag in a
-   group. Four blue tags in a row have emphasised nothing.
+   SEVEN VARIANTS. Three are pale, four are filled. The discretion rule is
+   the one that applies everywhere else in this system: at most one FILLED
+   tag in a group. Four filled tags in a row have emphasised nothing.
 
-     .eq-tag              pale fill + border. The default, a neutral fact.
+     PALE
+     .eq-tag              pale grey fill + border. The default, a neutral fact.
      .eq-tag--outline     border only. For several tags together, where four
                           filled pills become a block of colour.
-     .eq-tag--solid       grey fill. The one tag that matters among several.
+     .eq-tag--amber       pale amber fill, amber-600 border and label. A fact
+                          that needs attention but is not a warning.
+     FILLED
+     .eq-tag--solid       grey fill, white label. The one tag that matters
+                          among several.
+     .eq-tag--teal        teal fill, white label. A positive or in-progress
+                          state.
+     .eq-tag--amber-solid amber fill, night label. The one tag to see first.
      .eq-tag--blue        navy fill, amber label. A commercial claim. Rare.
+
+   FIGMA SOURCE (2026-12-17): EQ Design System, frame "pills" 1159:33006 —
+   Default, Variant2, Variant3, Variant4, Variant5 map to .eq-tag, --solid,
+   --amber, --teal, --amber-solid. --outline and --blue are not in that frame;
+   they ship from the 2026-10-17 exports and are unchanged.
 
    MEASURED: 162 x 32 frame, text inset 24, rx 4 (the export draws rx 3.5 on
    a rect inset 0.5, which is a 4px outer radius with a crisp 1px stroke),
    12px / 600 / +0.02em, Source Sans.
 
-   CONTRAST — three of the four sit just under the line, and 12px at 600 is
-   not large text, so the threshold is 4.5:1:
-     .eq-tag          charade-500 on night-100   4.46:1   short by 0.04
-     .eq-tag--outline charade-500 on white       4.78:1   passes
-                      charade-500 on surface--alt 4.39:1  short by 0.11
-     .eq-tag--solid   night-100 on charade-500   4.46:1   short by 0.04
-     .eq-tag--blue    amber-400 on blue-default  4.15:1   short by 0.35
+   CONTRAST — 12px at 600 is not large text, so the threshold is 4.5:1:
+     .eq-tag              charade-500 on charade-50   4.46:1  short by 0.04
+     .eq-tag--outline     charade-500 on white        4.78:1  passes
+                          charade-500 on surface--alt 4.39:1  short by 0.11
+     .eq-tag--amber       amber-600 on amber-100      3.72:1  short by 0.78
+     .eq-tag--solid       white on charade-500        4.78:1  passes
+     .eq-tag--teal        white on teal-500           3.61:1  short by 0.89
+     .eq-tag--amber-solid night on amber-400          5.94:1  passes
+     .eq-tag--blue        amber-400 on blue-default   4.15:1  short by 0.35
    A 0.04 miss is a rounding artifact and a 0.35 one is not, but all four are
    misses. --equinet-color-muted (#5D6375) clears 5.59:1 and 5.50:1 on both
    pale grounds, is visually a half-step darker, and already exists for
@@ -1863,7 +1878,25 @@
 .eq-tag--solid {
   background: var(--equinet-color-charade-500, #68728F);
   border-color: var(--equinet-color-charade-500, #68728F);
-  color: var(--equinet-color-charade-50, #F6F7F9);
+  color: var(--equinet-color-surface-100, #FFFFFF);   /* was charade-50 (4.46:1); Figma 2026-12-17 is white, 4.78:1 */
+}
+
+.eq-tag--amber {
+  background: var(--equinet-color-amber-100, #FCE9E0);
+  border-color: var(--equinet-color-amber-600, #D04F14);
+  color: var(--equinet-color-amber-600, #D04F14);
+}
+
+.eq-tag--teal {
+  background: var(--equinet-color-teal-500, #4691A0);
+  border-color: var(--equinet-color-teal-500, #4691A0);
+  color: var(--equinet-color-surface-100, #FFFFFF);
+}
+
+.eq-tag--amber-solid {
+  background: var(--equinet-color-amber-400, #F5844D);
+  border-color: var(--equinet-color-amber-400, #F5844D);
+  color: var(--equinet-color-night-default, #242630);
 }
 
 .eq-tag--blue {
@@ -1876,6 +1909,15 @@
    values ship, the numbers are stated, and swapping a colour to satisfy
    contrast is a decision someone makes rather than a build takes. */
 .eq-tag--aa { color: var(--equinet-color-muted, #5D6375); }
+/* --aa on the two comp variants that miss by more than rounding. Amber: label
+   to night (12.81:1). Teal: fill and border to teal-600, white label (5.01:1).
+   Use --aa on .eq-tag, --outline, --amber and --teal only. */
+.eq-tag--amber.eq-tag--aa { color: var(--equinet-color-night-default, #242630); }
+.eq-tag--teal.eq-tag--aa {
+  background: var(--equinet-color-teal-600, #2A7989);
+  border-color: var(--equinet-color-teal-600, #2A7989);
+  color: var(--equinet-color-surface-100, #FFFFFF);
+}
 
 /* A tag states a fact; it is not a control. No hover, no cursor change, no
    lift — the same promise rule as everywhere else. A tag that genuinely

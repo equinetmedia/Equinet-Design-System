@@ -6,7 +6,7 @@ read_when: >-
   exports these components were measured from, the measurements, when the
   solid eyebrow is allowed, and the contrast limits on both.
 depends_on: components/bundle.css
-verified: 2026-10-16
+verified: 2026-12-17
 ---
 
 # `components/` — Figma exports of components, not artwork
@@ -126,17 +126,37 @@ Both are 12px pills and they do opposite jobs:
 "Scoped before set-up" is a tag. "PRICING" is an eyebrow. If the words would
 read oddly in capitals, it is a tag.
 
-### Four variants, ascending weight
+### Seven variants — three pale, four filled
 
-| Class | Ground | Border | Label | For |
-| --- | --- | --- | --- | --- |
-| `.eq-tag` | `charade-50` | `charade-300` | `charade-500` | the default, a neutral fact |
-| `.eq-tag--outline` | none | `charade-300` | `charade-500` | several together, where filled pills become a block of colour |
-| `.eq-tag--solid` | `charade-500` | same | `charade-50` | the one tag that matters among several |
-| `.eq-tag--blue` | `blue-default` | same | `amber-400` | a commercial claim. Rare. |
+Figma source: **EQ Design System, frame `pills` (node 1159:33006)**, five
+variants read 2026-12-17. Figma names them `Default` and `Variant2`–`Variant5`;
+the class names below are this repo's. `--outline` and `--blue` are not in that
+frame; they ship from the 2026-10-17 exports and are unchanged.
 
-**At most one emphasised tag in a group** — the same discretion rule as the
-spotlight. Four blue tags in a row have emphasised nothing.
+| Class | Figma variant | Ground | Border | Label | For |
+| --- | --- | --- | --- | --- | --- |
+| `.eq-tag` | Default | `charade-50` | `charade-300` | `charade-500` | the default, a neutral fact |
+| `.eq-tag--outline` | — | none | `charade-300` | `charade-500` | several together, where filled pills become a block of colour |
+| `.eq-tag--amber` | Variant3 | `amber-100` | `amber-600` | `amber-600` | a fact that needs attention, not a warning |
+| `.eq-tag--solid` | Variant2 | `charade-500` | same | `surface-100` | the one tag that matters among several |
+| `.eq-tag--teal` | Variant4 | `teal-500` | same | `surface-100` | a positive or in-progress state |
+| `.eq-tag--amber-solid` | Variant5 | `amber-400` | same | `night-default` | the one tag to see first |
+| `.eq-tag--blue` | — | `blue-default` | same | `amber-400` | a commercial claim. Rare. |
+
+All seven share the geometry: 32px high, 24px side padding, 4px radius, 1px
+border, Source Sans 12px / 600 / +0.02em. Only colour changes between variants.
+
+**Corners.** A tag has its stroke on all four sides, so all four corners stay
+rounded — rule 10l (square the corners on a one-edge stroke) does not apply.
+
+**At most one filled tag in a group** (`--solid`, `--teal`, `--amber-solid`,
+`--blue`) — the same discretion rule as the spotlight. Four filled tags in a
+row have emphasised nothing. Pale tags (`.eq-tag`, `--outline`, `--amber`) can
+sit in numbers.
+
+**Colour is not the only signal.** `--amber` and `--teal` say nothing by colour
+alone: the tag's words carry the meaning, and a state that matters ("Overdue")
+also takes an icon or the word itself.
 
 **A tag states a fact; it is not a control.** No hover, no cursor change, no
 lift. A tag that genuinely filters something is a `<button>` and takes button
@@ -152,15 +172,21 @@ The export's 32px frame **includes** its 1px stroke, so the CSS subtracts the
 border from the vertical padding. Without that the tag renders 34px and sits
 a shade taller than the eyebrow it so often stands beside.
 
-### Contrast — three of the four sit just under the line
+### Contrast — four of the seven miss on their usual ground
 
 | | | |
 | --- | --- | --- |
 | `.eq-tag` | 4.46:1 | short by 0.04 |
 | `.eq-tag--outline` **on white** | 4.78:1 | passes |
 | `.eq-tag--outline` **on `surface--alt`** | 4.39:1 | short by 0.11 |
-| `.eq-tag--solid` | 4.46:1 | short by 0.04 |
+| `.eq-tag--amber` | 3.72:1 | short by 0.78 |
+| `.eq-tag--solid` (white label, 2026-12-17) | 4.78:1 | passes |
+| `.eq-tag--teal` | 3.61:1 | short by 0.89 |
+| `.eq-tag--amber-solid` | 5.94:1 | passes |
 | `.eq-tag--blue` | 4.15:1 | short by 0.35 |
+
+**Changed 2026-12-17:** `.eq-tag--solid`'s label went from `charade-50`
+(4.46:1) to `surface-100` (4.78:1), to match the Figma pill. It now passes.
 
 12px at 600 is not large text, so the threshold is 4.5:1.
 
@@ -175,6 +201,12 @@ misses, and **the fix here is close to free**: `--equinet-color-muted`
 half-step darker, and already exists in this system described as "secondary
 text" — which is exactly what a tag label is. `.eq-tag--aa` applies it,
 opt-in. The comp values ship as drawn.
+
+`--amber` and `--teal` miss by too much for a rounding excuse. Not yet raised
+with the client; not an accepted exception. Their `--aa` forms are measured
+and available: `--amber` takes a `night-default` label (12.81:1), `--teal` a
+`teal-600` fill with the white label (5.01:1). Use `--aa` on `.eq-tag`,
+`--outline`, `--amber` and `--teal` only.
 
 ## Contrast — three components now carry the same failure
 

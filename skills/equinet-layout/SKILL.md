@@ -286,8 +286,9 @@ rather than an omission. Full scale in `assets/type/README.md`.
 **A fact about an item is a `.eq-tag`, not an eyebrow.** Sentence case,
 grey, 4px radius — "Scoped before set-up". An eyebrow is UPPERCASE and names
 what a *section* is — "PRICING". If the words would read oddly in capitals,
-it is a tag. Four variants in ascending weight (`--outline`, `--solid`,
-`--blue`), and **at most one emphasised tag in a group**. A tag is not a
+it is a tag. Seven variants: pale (`.eq-tag`, `--outline`, `--amber`) and filled
+(`--solid`, `--teal`, `--amber-solid`, `--blue`), and **at most one filled tag
+in a group**. A tag is not a
 control: no hover, no cursor change. One that genuinely filters is a
 `<button>`.
 

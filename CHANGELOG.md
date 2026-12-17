@@ -28,6 +28,16 @@ Project. Every entry below represents a manual reconciliation pass — someone
 asked Claude, in that Project, to fold new development work into
 `tokens.css` / `README.md`, then committed the result here.
 
+## 2026-12-17 — Tags: three new variants from the Figma `pills` frame
+
+Read Figma EQ Design System, frame `pills` (1159:33006): five variants, all 32px high, 4px radius, 1px border,
+Source Sans 12/600. `Default` is `.eq-tag`, unchanged. `Variant2` is `.eq-tag--solid`, whose label is now `surface-100`
+(was `charade-50`; 4.46:1 to 4.78:1, now passes). New: `.eq-tag--amber` (Variant3), `.eq-tag--teal` (Variant4),
+`.eq-tag--amber-solid` (Variant5), all from existing tokens. `--amber` (3.72:1) and `--teal` (3.61:1) miss AA; opt-in
+`--aa` forms added, not raised with the client. `--outline` and `--blue` are not in that frame and are unchanged. README
+rule 10i updated to seven variants and "one filled per group"; rule 10l notes that a fully stroked tag keeps all four
+corners. No new tokens; SVG exports for the new variants not added to `assets/components/`.
+
 ## 2026-12-17 — Rule 10l: a stroke on one card edge squares that edge
 
 New binding rule (owner instruction, Paul, 2026-12-17). Any rounded card with a stroke along one side has square
