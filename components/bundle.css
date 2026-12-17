@@ -1030,6 +1030,7 @@
            var(--equinet-space-md, 24px);
   border-radius: var(--equinet-radius-pill, 8px);
   background: var(--equinet-color-orange--pale, #FCE9E0);
+  color: var(--equinet-color-orange--dark, #D04F14); /* rule 10n: amber on amber · 3.72:1 */
 }
 
 /* Kept for existing markup. Since 2026-12-17 the default is already dark. */
