@@ -57,7 +57,7 @@ see `CHANGELOG.md` for the full list. The short version:
 
 The one thing still not readable: these comps use **Myriad Pro**, the licensed
 Adobe face that can't render in a browser. The live text confirms it as the
-design-level intent — but the substitution to Source Sans 3 in `tokens.css`
+design-level intent — but the substitution to Source Sans Pro in `tokens.css`
 stands, for the same reason as always.
 
 ## Colour audit

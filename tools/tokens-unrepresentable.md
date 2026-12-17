@@ -21,8 +21,8 @@ is therefore not evidence that it is unimportant — read `tokens.css`.
 | Token | Value | Why it isn't in tokens.json |
 | --- | --- | --- |
 | `--equinet-font-heading` | `'Open Sans', sans-serif` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
-| `--equinet-font-body` | `'Source Sans Pro', 'Source Sans 3', sans-serif` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
-| `--equinet-font-heading-light` | `'Source Sans Pro', 'Source Sans 3', sans-serif` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
+| `--equinet-font-body` | `'Source Sans Pro', sans-serif` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
+| `--equinet-font-heading-light` | `'Source Sans Pro', sans-serif` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-fontweight-light` | `300` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-fontweight-body` | `400` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-fontweight-btn` | `600` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
