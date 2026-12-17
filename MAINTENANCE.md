@@ -153,7 +153,7 @@ step 3, 4, 6 or 7.
 | # | Gap | Evidence | Fix |
 | --- | --- | --- | --- |
 | 9 | The builder grades itself | Phase 3 is answered by the same session that built the page. Every serious miss so far (no motion, no icons, inert cards) was invisible to that session | Make the auditor an acceptance gate run outside the builder. Add automated accessibility and screenshot comparison, with the GEO page as the first golden |
-| 10 | Typography is tested without the fonts | The sandbox has no network, so web fonts never load; tests confirm declared values, not rendered glyphs. Whether Source Sans 3 exposes old-style figures is unverified. Fonts load from Google's CDN at runtime | Self-host WOFF2 files in the repo. It makes the tests true and removes a runtime dependency |
+| 10 | Typography is tested without the fonts | The sandbox has no network, so web fonts never load; tests confirm declared values, not rendered glyphs. Whether Source Sans Pro exposes old-style figures is unverified. Fonts load from Google's CDN at runtime | Self-host WOFF2 files in the repo. It makes the tests true and removes a runtime dependency |
 
 **Governance**
 

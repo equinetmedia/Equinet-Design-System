@@ -10,7 +10,7 @@ AI-generated design**.
 | --- | --- |
 | 1 | **Tokens only.** Every colour, size, weight, tracking, spacing, radius and shadow comes from `tokens.css`. A value not in there is a defect, not a choice. |
 | 2 | **No invented hues.** The palette is complete for UI. Distinguish items by position, weight, icon or an existing tint pairing — never a new colour. Two named exceptions: the chart and diagram categories, for marketing artwork only. |
-| 3 | **Three typefaces, no fourth.** Open Sans headings, Source Sans 3 body, Playfair Display as an optional accent. Infographic SVGs name the family by its earlier name, Source Sans Pro (owner instruction 2026-11-20): the same family, not a fourth face. |
+| 3 | **Three typefaces, no fourth.** Open Sans headings, Source Sans Pro body, Playfair Display as an optional accent. **`Source Sans 3` must never be used** (owner instruction, Paul, 2026-12-17): not as a primary face, a fallback or an import. |
 | 4 | **Section headings**: `--equinet-fontsize-section-heading` (36px), uppercase, with `--equinet-shadow-heading`. Weight follows family — 800 Open Sans, 900 body family. Not `--equinet-fontsize-h2` (48px, canonical but applied nowhere). |
 | 5 | **Padding and background are the editor's.** Never hardcoded past override. Exposed in Module Style settings, injected at render. |
 | 6 | **Full-bleed background image ⇒ parallax**, via `IntersectionObserver` + `requestAnimationFrame`. Never `background-attachment: fixed`. |
@@ -255,15 +255,15 @@ on its own).
 ## Type
 
 Three families, each with a fixed job. Open Sans sets headings. Source Sans Pro
-(Source Sans 3 on the web) sets body, UI text and button labels. Playfair Display is an optional italic
+sets body, UI text and button labels. Playfair Display is an optional italic
 accent line, used to offset a heavy Open Sans heading beneath it.
 
 **Myriad Pro is gone from the stack as of 2026-09-23**, not just deprioritized.
 It was originally kept first as a placeholder for a licensed embed that never
 arrived — Myriad Pro is an Adobe face and never rendered in a browser. Claude
 Design hit this same wall independently while building from this system,
-asked for a font file, got none, and fell back to Source Sans 3 permanently.
-`tokens.css` matches that since 2026-12-17: `'Source Sans Pro', 'Source Sans 3',
+asked for a font file, got none, and substituted another face.
+`tokens.css` matches that since 2026-12-17: `'Source Sans Pro',
 sans-serif`, no Myriad Pro reference at all. If a licensed embed ever does arrive, it goes back in as a
 deliberate re-addition, not a silent restoration of dead weight.
 
@@ -301,7 +301,7 @@ comps carrying a section heading set 36px at weight 900, matching what
 definition but is applied nowhere, so it's the exception, not the default.
 
 **Weight is family-dependent, and always was.** Open Sans headings take 800
-(`--equinet-fontweight-display`), Myriad Pro / Source Sans 3 headings take 900
+(`--equinet-fontweight-display`), Source Sans Pro headings take 900
 (`--equinet-fontweight-black`). The long-standing "cagr uses 800 but sector
 hardcodes 900" open item was comparing two different families, not catching
 drift.
@@ -943,7 +943,7 @@ of them, just the mandate to use them.
   **Diagram illustration**).
 
 **Typography — the two families, the real scale, nothing else.**
-Open Sans for headings, Source Sans 3 for body, Playfair Display only as the
+Open Sans for headings, Source Sans Pro for body, Playfair Display only as the
 already-established optional accent (see **Type**). No third typeface. No
 size outside `equinet-fontsize-*`. Section headings are
 `--equinet-fontsize-section-heading` (36px), not `--equinet-fontsize-h2`

@@ -28,6 +28,13 @@ Project. Every entry below represents a manual reconciliation pass — someone
 asked Claude, in that Project, to fold new development work into
 `tokens.css` / `README.md`, then committed the result here.
 
+## 2026-12-17 — Source Sans 3 removed; it must never be used
+
+Owner instruction (Paul). The body face is `Source Sans Pro` only. The Google Fonts `@import` in `tokens.css` now
+requests Source Sans Pro (300, 400, 600, 700, 900, italic 400). The fallback is gone from both font tokens,
+`components/bundle.css`, `tokens.json` and the infographic skill's text measuring. `tools/check-docs.py` now fails
+if a code file names it. Earlier entries below are left as written and are not current.
+
 ## 2026-12-17 — Rule 10m: a tinted panel takes its lines from the same ramp
 
 New binding rule (owner instruction, Paul, 2026-12-17). Teal panels: teal-100 ground, teal-300 lines.

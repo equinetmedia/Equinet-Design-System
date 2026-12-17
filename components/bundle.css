@@ -28,7 +28,7 @@
   align-items: center;
   justify-content: flex-start;
   box-sizing: border-box;
-  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
   font-size: var(--equinet-fontsize-btn, 16px);
   font-weight: var(--equinet-fontweight-btn, 600);
   line-height: 1.1;
@@ -364,7 +364,7 @@
 
 .eq-stagger__eyebrow {
   margin: 0;
-  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
   font-size: var(--equinet-fontsize-kicker, 12px);
   font-weight: var(--equinet-fontweight-kicker, 700);
   letter-spacing: var(--equinet-letterspacing-kicker, 0.2em);
@@ -393,7 +393,7 @@
 
 .eq-stagger__text {
   margin: 0;
-  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
   font-size: var(--equinet-fontsize-body, 16px);
   font-weight: var(--equinet-fontweight-body, 400);
   line-height: var(--equinet-lineheight-body, 1.4);
@@ -462,7 +462,7 @@
 .eq-lead {
   margin: 0;
   max-width: 62ch;                              /* a lead is read, not scanned */
-  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
   font-size: var(--equinet-fontsize-lead, 20px);
   font-style: var(--equinet-fontstyle-lead, italic);
   font-weight: var(--equinet-fontweight-body, 400);
@@ -614,7 +614,7 @@
 
 .eq-card__title {
   margin: 0;
-  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
   font-size: var(--equinet-fontsize-card-heading, 24px);
   font-weight: var(--equinet-fontweight-bold, 700);
   line-height: var(--equinet-lineheight-card-heading, 1.2);
@@ -625,7 +625,7 @@
 
 .eq-card__text {
   margin: 0;
-  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
   font-size: var(--equinet-fontsize-body, 16px);
   line-height: var(--equinet-lineheight-body, 1.4);
   color: var(--equinet-color-body, #3B3F51);
@@ -752,7 +752,7 @@
 .eq-faq__answer {
   max-width: 68ch;
   padding: 0 0 var(--equinet-space-md, 24px);
-  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
   font-size: var(--equinet-fontsize-body, 16px);
   line-height: 1.5;
   color: var(--equinet-color-body, #3B3F51);
@@ -1007,7 +1007,7 @@
 .eq-eyebrow {
   display: inline-block;
   margin: 0;
-  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
   font-size: var(--equinet-fontsize-kicker, 12px);
   font-weight: var(--equinet-fontweight-kicker, 700);
   letter-spacing: var(--equinet-letterspacing-kicker, 0.2em);
@@ -1126,14 +1126,14 @@
 .eq-card__stat + .eq-card__stat { margin-top: var(--equinet-space-2xs, 8px); }
 
 .eq-card__stat dt {
-  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
   font-size: var(--equinet-fontsize-body, 16px);
   color: var(--equinet-color-body, #3B3F51);
 }
 
 .eq-card__stat dd {
   margin: 0;
-  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
   font-size: var(--equinet-fontsize-stat, 18px);
   font-weight: var(--equinet-fontweight-semibold, 600);
   color: var(--equinet-color-orange, #E06730);   /* 3.41:1 — see the note above */
@@ -1153,7 +1153,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--equinet-space-sm, 16px);
-  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
   font-size: var(--equinet-fontsize-caption, 11px);
   color: var(--equinet-color-body, #3B3F51);
   text-decoration: none;
@@ -1174,7 +1174,7 @@
   justify-content: space-between;
   gap: var(--equinet-space-sm, 16px);
   margin-top: auto;
-  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
   font-size: var(--equinet-fontsize-body, 16px);
   font-weight: var(--equinet-fontweight-semibold, 600);
   color: var(--equinet-color-orange, #E06730);   /* 3.41:1 — see the note above */
@@ -1452,7 +1452,7 @@
 /* Card heading — Source Sans, sentence case, barely tracked. A different
    tier from .eq-h3 despite the name they share in Figma. */
 .eq-h3-card {
-  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
   font-size: var(--equinet-fontsize-card-heading, 24px);
   font-weight: var(--equinet-fontweight-bold, 700);
   letter-spacing: var(--equinet-letterspacing-card-heading, -0.01em);
@@ -1462,7 +1462,7 @@
 }
 
 .eq-h4 {
-  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
   font-size: var(--equinet-fontsize-h5, 20px);
   font-weight: var(--equinet-fontweight-semibold, 600);
   letter-spacing: var(--equinet-letterspacing-h4, -0.015em);
@@ -1474,7 +1474,7 @@
 /* Lead and body share everything but size and leading, and both sit in
    --equinet-color-body, a step lighter than the headings. */
 .eq-lead, .eq-body {
-  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
   font-weight: var(--equinet-fontweight-body, 400);
   letter-spacing: var(--equinet-letterspacing-body, 0em);
   color: var(--equinet-color-body, #3B3F51);
@@ -1842,7 +1842,7 @@
 .eq-tag {
   display: inline-flex;
   align-items: center;
-  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
   font-size: var(--equinet-fontsize-kicker, 12px);
   font-weight: var(--equinet-fontweight-semibold, 600);
   letter-spacing: var(--equinet-letterspacing-tag, 0.02em);
@@ -2042,7 +2042,7 @@
    different component from this one.
 
    NOT VERIFIED HERE. This container cannot reach fonts.googleapis.com, so
-   whether Google's served Source Sans 3 exposes `onum` and `pnum` could not
+   whether Google's served Source Sans Pro exposes `onum` and `pnum` could not
    be tested — the first attempt fell back to a serif and reported a false
    positive. The desktop family has both. If the web font does not, the
    declaration is inert and the figures render lining; it fails safe. Worth
@@ -2051,7 +2051,7 @@
 
 .eq-price {
   margin: 0;
-  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
   font-size: var(--equinet-fontsize-price, 48px);
   font-weight: var(--equinet-fontweight-black, 900);
   letter-spacing: var(--equinet-letterspacing-price, -0.05em);

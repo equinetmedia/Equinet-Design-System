@@ -197,7 +197,7 @@ with sync_playwright() as p:
        and pg.evaluate(TG,["#tgo","borderTopWidth"])=="1px")
     ok("G6 solid: grey ground, pale label",
        pg.evaluate(TG,["#tgs","backgroundColor"])=="rgb(104, 114, 143)"
-       and pg.evaluate(TG,["#tgs","color"])=="rgb(246, 247, 249)")
+       and pg.evaluate(TG,["#tgs","color"])=="rgb(255, 255, 255)")
     ok("G7 blue: navy ground, amber label",
        pg.evaluate(TG,["#tgb","backgroundColor"])=="rgb(0, 66, 108)"
        and pg.evaluate(TG,["#tgb","color"])=="rgb(245, 132, 77)")

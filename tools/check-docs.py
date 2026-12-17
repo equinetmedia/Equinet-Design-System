@@ -362,6 +362,24 @@ def check_readme_no_rules():
 
 
 # --------------------------------------------------------------------------
+# Banned typeface (owner instruction, 2026-12-17)
+# --------------------------------------------------------------------------
+def check_banned_fonts():
+    banned = re.compile(r"source[ +_-]*sans[ +_-]*3", re.I)
+    code = (".css", ".js", ".json", ".py", ".svg", ".html")
+    for folder, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in (".git", ".claude", "dist", "node_modules")]
+        for name in files:
+            rel = os.path.relpath(os.path.join(folder, name), ROOT)
+            if not name.endswith(code) or rel == os.path.join("tools", "check-docs.py"):
+                continue
+            for line_no, line in enumerate(read(rel).split("\n"), 1):
+                if banned.search(line):
+                    fail("banned font", f"{rel}:{line_no} names a typeface that must never be used; "
+                                        "use Source Sans Pro")
+
+
+# --------------------------------------------------------------------------
 # 10. Every asset must be reachable by subject, not just by filename
 # --------------------------------------------------------------------------
 def check_asset_discoverability():
@@ -399,6 +417,7 @@ def main():
     check_frontmatter()
     check_asset_discoverability()
     check_readme_no_rules()
+    check_banned_fonts()
 
     if problems:
         grouped = {}

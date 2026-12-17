@@ -30,9 +30,7 @@ FONT_DIR = os.environ.get('EQG_FONT_DIR', os.path.join(os.path.dirname(os.path.a
 def _font_file(w):
     p = os.path.join(FONT_DIR, f'SourceSansPro-{w}.ttf')
     if os.path.exists(p): return p, None
-    for h in glob.glob('/usr/share/fonts/**/SourceSans3*wght*.ttf', recursive=True):   # fall back: Source Sans 3 variable
-        if 'Italic' not in h: return h, w
-    raise SystemExit('No Source Sans font found for measuring text. Run scripts/setup_fonts.py first.')
+    raise SystemExit('No Source Sans Pro font found for measuring text. Run scripts/setup_fonts.py first.')
 
 def fontface_css():
     """@font-face for preview and PDF pages only. Never inside an SVG: it would redeclare once per graphic."""

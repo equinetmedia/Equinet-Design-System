@@ -1,12 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400&display=swap');
-/* 2026-10-18: added Open Sans 600 + 700 and Source Sans 3 900.
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400&display=swap');
+/* 2026-10-18: added Open Sans 600 + 700 and body-face 900.
    The previous import loaded Open Sans 300/400/800 only, so every
    --equinet-fontweight-semibold (600), -btn (600), -bold (700) and
    -kicker (700) reference had no real face and was synthesised by the
-   browser. Source Sans 3 900 backs --equinet-fontweight-black, used by
+   browser. Source Sans Pro 900 backs --equinet-fontweight-black, used by
    the 36px section sub-heading. Open Sans italic 400 is included because
    the Claude Design export shipped it. */
-/* 2026-10-19: added Source Sans 3 300. --equinet-fontweight-light (300) has
+/* 2026-10-19: added body-face 300. --equinet-fontweight-light (300) has
    existed since the original file but the import never loaded a 300 face, so
    every reference to it was browser-synthesised. Surfaced by hero-form-banner,
    whose name block sets the "KNIGHT" line at 300 (Figma font-weight="300").
@@ -336,10 +336,10 @@
      See README.md "Type" for full history.
      ========================================================================== */
   --equinet-font-heading:       'Open Sans', sans-serif;
-  /* Figma sets body text in Source Sans Pro. Source Sans 3 is its renamed web
-     release, loaded by the @import above. */
-  --equinet-font-body:          'Source Sans Pro', 'Source Sans 3', sans-serif;  /* Myriad Pro removed · Figma 1157:31062 · 2026-12-17 */
-  --equinet-font-heading-light: 'Source Sans Pro', 'Source Sans 3', sans-serif;  /* Source Sans Pro first · Figma 1157:31062 · 2026-12-17 */
+  /* Figma sets body text in Source Sans Pro, loaded by the @import above.
+     It is the only body face: no later release or renamed variant of it. */
+  --equinet-font-body:          'Source Sans Pro', sans-serif;  /* Myriad Pro removed · Figma 1157:31062 · 2026-12-17 */
+  --equinet-font-heading-light: 'Source Sans Pro', sans-serif;  /* Source Sans Pro first · Figma 1157:31062 · 2026-12-17 */
 
   /* ==========================================================================
      TYPOGRAPHY — FONT WEIGHTS            [Figma: brand/type/font weight/*]
@@ -762,7 +762,7 @@
   /* ==========================================================================
      PRICING CARDS                             [Module: pricing-hero-banner]
      Added 2026-11-12 from module__pricing-hero-banner.svg. Additive only —
-     nothing above is revalued. No new font weights required (Source Sans 3
+     nothing above is revalued. No new font weights required (Source Sans Pro
      400/400i/600/700 and Open Sans 800 were already imported).
 
      Deliberately NOT added — the value already exists under another name, so
