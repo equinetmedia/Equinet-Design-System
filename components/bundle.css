@@ -28,7 +28,7 @@
   align-items: center;
   justify-content: flex-start;
   box-sizing: border-box;
-  font-family: var(--equinet-font-body, 'Myriad Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
   font-size: var(--equinet-fontsize-btn, 16px);
   font-weight: var(--equinet-fontweight-btn, 600);
   line-height: 1.1;
@@ -364,7 +364,7 @@
 
 .eq-stagger__eyebrow {
   margin: 0;
-  font-family: var(--equinet-font-body, 'Myriad Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
   font-size: var(--equinet-fontsize-kicker, 12px);
   font-weight: var(--equinet-fontweight-kicker, 700);
   letter-spacing: var(--equinet-letterspacing-kicker, 0.2em);
@@ -393,10 +393,10 @@
 
 .eq-stagger__text {
   margin: 0;
-  font-family: var(--equinet-font-body, 'Myriad Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
   font-size: var(--equinet-fontsize-body, 16px);
   font-weight: var(--equinet-fontweight-body, 400);
-  line-height: 1.375;
+  line-height: var(--equinet-lineheight-body, 1.4);
   color: var(--equinet-color-body, #3B3F51);
   text-wrap: pretty;
 }
@@ -462,7 +462,7 @@
 .eq-lead {
   margin: 0;
   max-width: 62ch;                              /* a lead is read, not scanned */
-  font-family: var(--equinet-font-body, 'Myriad Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
   font-size: var(--equinet-fontsize-lead, 20px);
   font-style: var(--equinet-fontstyle-lead, italic);
   font-weight: var(--equinet-fontweight-body, 400);
@@ -614,19 +614,20 @@
 
 .eq-card__title {
   margin: 0;
-  font-family: var(--equinet-font-heading, 'Open Sans', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
   font-size: var(--equinet-fontsize-card-heading, 24px);
-  font-weight: var(--equinet-fontweight-semibold, 600);
-  line-height: 1.2;
+  font-weight: var(--equinet-fontweight-bold, 700);
+  line-height: var(--equinet-lineheight-card-heading, 1.2);
+  letter-spacing: var(--equinet-letterspacing-card-heading, -0.01em);
   color: var(--equinet-color-heading, #242630);
   text-wrap: balance;
 }
 
 .eq-card__text {
   margin: 0;
-  font-family: var(--equinet-font-body, 'Myriad Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
   font-size: var(--equinet-fontsize-body, 16px);
-  line-height: 1.375;
+  line-height: var(--equinet-lineheight-body, 1.4);
   color: var(--equinet-color-body, #3B3F51);
   text-wrap: pretty;
 }
@@ -751,7 +752,7 @@
 .eq-faq__answer {
   max-width: 68ch;
   padding: 0 0 var(--equinet-space-md, 24px);
-  font-family: var(--equinet-font-body, 'Myriad Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
   font-size: var(--equinet-fontsize-body, 16px);
   line-height: 1.5;
   color: var(--equinet-color-body, #3B3F51);
@@ -991,31 +992,22 @@
    variant.
 
    TWO VARIANTS, AND THE SECOND IS RATIONED:
-     .eq-eyebrow          plain orange text, #E06730. The default, the
-                          ruling of 2026-10-17, and almost always the right
-                          one. Never substitute the heading colour for it.
+     .eq-eyebrow          plain dark text, #242630. The default, the
+                          Figma foundations frame (2026-12-17), and almost
+                          always the right one.
      .eq-eyebrow--solid   the same label in a pale pill. Hero banners, CTA
                           banners, and modules carrying exceptional value —
                           nothing else. It reads as emphasis, and emphasis
                           that appears on every section is not emphasis.
 
-   CONTRAST, MEASURED — READ THIS BEFORE USING ORANGE ON ANY GROUND:
-     orange on orange--pale   2.90:1
-     orange on white          3.41:1
-     orange on surface--alt   3.14:1
-     orange on navy           3.08:1
-   12px at weight 700 is NOT large text (that needs 18.66px bold or 24px
-   regular), so the threshold is 4.5:1 and every one of those fails. This is
-   the "One unresolved" item in README.md, and these assets are what it was
-   about. Until it is ruled on, --solid-safe and --on-dark below are the
-   compliant forms and the orange ones are the client's risk, not an
-   oversight.
+   CONTRAST: #242630 passes AA on white, surface--alt and the pale pill.
+   --on-dark is the form for dark grounds.
    ========================================================================== */
 
 .eq-eyebrow {
   display: inline-block;
   margin: 0;
-  font-family: var(--equinet-font-body, 'Myriad Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
   font-size: var(--equinet-fontsize-kicker, 12px);
   font-weight: var(--equinet-fontweight-kicker, 700);
   letter-spacing: var(--equinet-letterspacing-kicker, 0.2em);
@@ -1025,7 +1017,7 @@
   text-indent: var(--equinet-letterspacing-kicker, 0.2em);
   line-height: 1;
   text-transform: uppercase;
-  color: var(--equinet-color-orange, #E06730);
+  color: var(--equinet-color-eyebrow, #242630);
 }
 
 /* The pill: 115 x 32 frame, text inset 24, rx 8. The vertical padding is
@@ -1040,17 +1032,12 @@
   background: var(--equinet-color-orange--pale, #FCE9E0);
 }
 
-/* Compliant alternative, OPT-IN ONLY. RULED 2026-10-17: the eyebrow is
-   orange, #E06730, on every light ground. assets/type/eyebrow-fontstyle.svg
-   shows it in #242630; that export is superseded on colour. A build must not
-   reach for --solid-safe on its own initiative to satisfy contrast — the
-   3.41:1 is a known, accepted cost, not a defect to route around. */
+/* Kept for existing markup. Since 2026-12-17 the default is already dark. */
 .eq-eyebrow--solid-safe {
   color: var(--equinet-color-text, #242530);   /* 12.93:1 on the pale pill */
 }
 
-/* On a dark module ground, orange fails against both navy and night. The
-   pale amber passes comfortably on either. */
+/* On a dark module ground the dark default is unreadable; use the light amber. */
 .eq-eyebrow--on-dark {
   color: var(--equinet-color-orange--light, #F5844D);   /* 4.15:1 light end, 7.39:1 dark */
 }
@@ -1139,14 +1126,14 @@
 .eq-card__stat + .eq-card__stat { margin-top: var(--equinet-space-2xs, 8px); }
 
 .eq-card__stat dt {
-  font-family: var(--equinet-font-body, 'Myriad Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
   font-size: var(--equinet-fontsize-body, 16px);
   color: var(--equinet-color-body, #3B3F51);
 }
 
 .eq-card__stat dd {
   margin: 0;
-  font-family: var(--equinet-font-body, 'Myriad Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
   font-size: var(--equinet-fontsize-stat, 18px);
   font-weight: var(--equinet-fontweight-semibold, 600);
   color: var(--equinet-color-orange, #E06730);   /* 3.41:1 — see the note above */
@@ -1166,7 +1153,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--equinet-space-sm, 16px);
-  font-family: var(--equinet-font-body, 'Myriad Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
   font-size: var(--equinet-fontsize-caption, 11px);
   color: var(--equinet-color-body, #3B3F51);
   text-decoration: none;
@@ -1187,7 +1174,7 @@
   justify-content: space-between;
   gap: var(--equinet-space-sm, 16px);
   margin-top: auto;
-  font-family: var(--equinet-font-body, 'Myriad Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
   font-size: var(--equinet-fontsize-body, 16px);
   font-weight: var(--equinet-fontweight-semibold, 600);
   color: var(--equinet-color-orange, #E06730);   /* 3.41:1 — see the note above */
@@ -1438,19 +1425,19 @@
 
 .eq-h1 {
   font-size: var(--equinet-fontsize-display, 60px);
-  line-height: var(--equinet-lineheight-display, 0.91667);
+  line-height: var(--equinet-lineheight-display, 0.91);
   text-shadow: var(--equinet-shadow-heading, -2px 2px 4px rgba(0, 0, 0, 0.15));
 }
 
 .eq-h2 {
   font-size: var(--equinet-fontsize-h2, 40px);
-  line-height: var(--equinet-lineheight-h2--ratio, 0.9);
+  line-height: var(--equinet-lineheight-h2--ratio, 0.91);
   text-shadow: var(--equinet-shadow-heading, -2px 2px 4px rgba(0, 0, 0, 0.15));
 }
 
 .eq-h3 {
   font-size: var(--equinet-fontsize-h3, 32px);
-  line-height: var(--equinet-lineheight-h3--ratio, 0.90625);
+  line-height: var(--equinet-lineheight-h3--ratio, 0.91);
   letter-spacing: var(--equinet-letterspacing-h3, -0.07em);
   text-shadow: var(--equinet-shadow-heading--h3, -1px 1px 1px rgba(0, 0, 0, 0.15));
 }
@@ -1465,7 +1452,7 @@
 /* Card heading — Source Sans, sentence case, barely tracked. A different
    tier from .eq-h3 despite the name they share in Figma. */
 .eq-h3-card {
-  font-family: var(--equinet-font-body, 'Myriad Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
   font-size: var(--equinet-fontsize-card-heading, 24px);
   font-weight: var(--equinet-fontweight-bold, 700);
   letter-spacing: var(--equinet-letterspacing-card-heading, -0.01em);
@@ -1475,7 +1462,7 @@
 }
 
 .eq-h4 {
-  font-family: var(--equinet-font-body, 'Myriad Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
   font-size: var(--equinet-fontsize-h5, 20px);
   font-weight: var(--equinet-fontweight-semibold, 600);
   letter-spacing: var(--equinet-letterspacing-h4, -0.015em);
@@ -1487,7 +1474,7 @@
 /* Lead and body share everything but size and leading, and both sit in
    --equinet-color-body, a step lighter than the headings. */
 .eq-lead, .eq-body {
-  font-family: var(--equinet-font-body, 'Myriad Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
   font-weight: var(--equinet-fontweight-body, 400);
   letter-spacing: var(--equinet-letterspacing-body, 0em);
   color: var(--equinet-color-body, #3B3F51);
@@ -1501,7 +1488,7 @@
 
 .eq-body {
   font-size: var(--equinet-fontsize-body, 16px);
-  line-height: var(--equinet-lineheight-body, 1.375);
+  line-height: var(--equinet-lineheight-body, 1.4);
 }
 
 
@@ -1796,7 +1783,7 @@
    A TAG IS NOT AN EYEBROW. They are both small 12px pills and they do
    opposite jobs:
 
-     .eq-eyebrow   UPPERCASE, 0.2em tracked, orange. Names what a SECTION
+     .eq-eyebrow   UPPERCASE, 0.2em tracked, dark. Names what a SECTION
                    is, one per section, above the heading. It is a label on
                    a container.
      .eq-tag       Sentence case, 0.02em, grey or blue. Carries a FACT about
@@ -1855,7 +1842,7 @@
 .eq-tag {
   display: inline-flex;
   align-items: center;
-  font-family: var(--equinet-font-body, 'Myriad Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
   font-size: var(--equinet-fontsize-kicker, 12px);
   font-weight: var(--equinet-fontweight-semibold, 600);
   letter-spacing: var(--equinet-letterspacing-tag, 0.02em);
@@ -1934,10 +1921,8 @@
    in any other host. !important is used because there is no field behind these
    values and the theme's selectors are outside our control.
 
-   Caps need their own metrics. --equinet-letterspacing-display (-0.07em) and
-   --equinet-lineheight-h2--ratio (0.9) are both tuned for sentence case with
-   descenders; on caps they crush and clip respectively. The caps tokens
-   replace them for h1/h2 only.
+   Caps metrics follow the Figma foundations frame (2026-12-17):
+   -0.07em tracking and 0.91 line height, set by the caps tokens.
 
    Source copy stays sentence case. text-transform is presentational, so
    screen readers announce the authored text, not the shouted version.
@@ -1951,8 +1936,8 @@
      descendant selector there (.pp-head .eq-h1 and the like) outranks a bare
      class. On the first render that silently killed the caps line-height.
      The case ruling's metrics are not negotiable by a page layer. */
-  letter-spacing: var(--equinet-letterspacing-caps, -0.04em) !important;
-  line-height: var(--equinet-lineheight-caps, 1.0) !important;
+  letter-spacing: var(--equinet-letterspacing-caps, -0.07em) !important;
+  line-height: var(--equinet-lineheight-caps, 0.91) !important;
   font-style: normal !important;
   font-variant: normal !important;
   text-decoration: none !important;
@@ -1978,7 +1963,7 @@
 .eq-h2--sentence {
   text-transform: none !important;
   letter-spacing: var(--equinet-letterspacing-display, -0.07em) !important;
-  line-height: var(--equinet-lineheight-h2--ratio, 0.9) !important;
+  line-height: var(--equinet-lineheight-h2--ratio, 0.91) !important;
 }
 
 /* Body copy is equally exposed to a theme that sets case on paragraphs. */
@@ -2066,11 +2051,11 @@
 
 .eq-price {
   margin: 0;
-  font-family: var(--equinet-font-body, 'Myriad Pro', 'Source Sans 3', sans-serif);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', 'Source Sans 3', sans-serif);
   font-size: var(--equinet-fontsize-price, 48px);
   font-weight: var(--equinet-fontweight-black, 900);
   letter-spacing: var(--equinet-letterspacing-price, -0.05em);
-  line-height: var(--equinet-lineheight-h2--ratio, 0.9);
+  line-height: var(--equinet-lineheight-h2--ratio, 0.91);
   color: var(--equinet-color-heading, #242630);
   text-shadow: var(--equinet-shadow-heading--price, -1px 1px 3px rgba(0, 0, 0, 0.15));
   font-variant-numeric: oldstyle-nums proportional-nums;

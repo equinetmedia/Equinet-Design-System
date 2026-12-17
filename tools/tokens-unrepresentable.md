@@ -9,8 +9,8 @@ depends_on: tokens.css
 
 # Tokens that cannot be expressed in tokens.json
 
-`tokens.css` declares **255** variables. **171** are emitted as
-tokens; **84** have no representation in Claude Design's schema
+`tokens.css` declares **271** variables. **186** are emitted as
+tokens; **85** have no representation in Claude Design's schema
 and are listed below with the reason.
 
 This file exists because the schema fails *silently*: an unsupported family or
@@ -21,8 +21,8 @@ is therefore not evidence that it is unimportant — read `tokens.css`.
 | Token | Value | Why it isn't in tokens.json |
 | --- | --- | --- |
 | `--equinet-font-heading` | `'Open Sans', sans-serif` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
-| `--equinet-font-body` | `'Myriad Pro', 'Source Sans 3', sans-serif` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
-| `--equinet-font-heading-light` | `'Source Sans 3', sans-serif` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
+| `--equinet-font-body` | `'Source Sans Pro', 'Source Sans 3', sans-serif` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
+| `--equinet-font-heading-light` | `'Source Sans Pro', 'Source Sans 3', sans-serif` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-fontweight-light` | `300` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-fontweight-body` | `400` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-fontweight-btn` | `600` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
@@ -51,7 +51,7 @@ is therefore not evidence that it is unimportant — read `tokens.css`.
 | `--equinet-fontsize-small` | `14px` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-fontsize-caption` | `11px` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-lineheight-body-sm` | `20px` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
-| `--equinet-lineheight-body` | `1.375` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
+| `--equinet-lineheight-body` | `1.4` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-lineheight-body-lg` | `32px` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-lineheight-h1` | `56px` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-lineheight-h2` | `48px` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
@@ -59,7 +59,7 @@ is therefore not evidence that it is unimportant — read `tokens.css`.
 | `--equinet-lineheight-h4` | `24px` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-lineheight-h5` | `20px` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-lineheight-h6` | `16px` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
-| `--equinet-lineheight-display` | `0.91667` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
+| `--equinet-lineheight-display` | `0.91` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-lineheight-lead` | `1.3` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-fontstyle-lead` | `italic` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-letterspacing-h1` | `-2px` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
@@ -97,11 +97,12 @@ is therefore not evidence that it is unimportant — read `tokens.css`.
 | `--equinet-letterspacing-body` | `0em` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-letterspacing-tag` | `0.02em` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-letterspacing-price` | `-0.05em` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
-| `--equinet-letterspacing-caps` | `-0.04em` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
-| `--equinet-lineheight-caps` | `1.0` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
-| `--equinet-lineheight-h2--ratio` | `0.9` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
-| `--equinet-lineheight-h3--ratio` | `0.90625` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
+| `--equinet-letterspacing-caps` | `-0.07em` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
+| `--equinet-lineheight-caps` | `0.91` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
+| `--equinet-lineheight-h2--ratio` | `0.91` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
+| `--equinet-lineheight-h3--ratio` | `0.91` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-font-mono` | `'IBM Plex Mono', ui-monospace, 'SF Mono', Men…` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-fontweight-medium` | `500` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 | `--equinet-lineheight-heading` | `0.91` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
+| `--equinet-lineheight-card-heading` | `1.2` | typography — carried by the `type` block's named styles, which have no token-array equivalent |
 

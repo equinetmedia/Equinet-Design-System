@@ -75,9 +75,9 @@ with sync_playwright() as p:
     # ---------- type scale, measured against assets/type/
     TYPO="([s,p])=>getComputedStyle(document.querySelector(s))[p]"
     for sel,size,weight,fam in [("#t1","60px","800","Open Sans"),("#t2","40px","800","Open Sans"),
-                                ("#t3","32px","800","Open Sans"),("#t3c","24px","700","Myriad Pro"),
-                                ("#t4","20px","600","Myriad Pro"),("#tl","20px","400","Myriad Pro"),
-                                ("#tb","16px","400","Myriad Pro")]:
+                                ("#t3","32px","800","Open Sans"),("#t3c","24px","700","Source Sans Pro"),
+                                ("#t4","20px","600","Source Sans Pro"),("#tl","20px","400","Source Sans Pro"),
+                                ("#tb","16px","400","Source Sans Pro")]:
         ok(f"T {sel}: {size} / {weight} / {fam.split()[0]}",
            pg.evaluate(TYPO,[sel,"fontSize"])==size and pg.evaluate(TYPO,[sel,"fontWeight"])==weight
            and pg.evaluate(TYPO,[sel,"fontFamily"]).replace(chr(34),"").startswith(fam.split()[0]),
@@ -112,12 +112,12 @@ with sync_playwright() as p:
        pg.evaluate(TYPO,["#tb","color"])=="rgb(59, 63, 81)"
        and pg.evaluate(TYPO,["#t2","color"])=="rgb(36, 38, 48)")
     # Superseded 2026-10-18: uppercase h1/h2 take --letterspacing-caps
-    # (-0.04em), not the -0.07em of the type export. Capitals need the air.
+    # (-0.07em since 2026-12-17, the Figma value).
     ok("T uppercase h1/h2 track at the caps value, not the display value",
-       abs(float(pg.evaluate(TYPO,["#t2","letterSpacing"]).replace("px",""))-(-0.04*40))<0.1,
+       abs(float(pg.evaluate(TYPO,["#t2","letterSpacing"]).replace("px",""))-(-0.07*40))<0.1,
        pg.evaluate(TYPO,["#t2","letterSpacing"]))
-    ok("T caps take the full em box — 0.9 clips them",
-       pg.evaluate(TYPO,["#t2","lineHeight"])=="40px", pg.evaluate(TYPO,["#t2","lineHeight"]))
+    ok("T caps take 0.91, as in Figma",
+       pg.evaluate(TYPO,["#t2","lineHeight"])=="36.4px", pg.evaluate(TYPO,["#t2","lineHeight"]))
 
     # ---------- card ground: white at 80%, full white on a linked card's hover
     CG="([s,p])=>getComputedStyle(document.querySelector(s))[p]"
@@ -303,9 +303,9 @@ with sync_playwright() as p:
        pg.evaluate(TYPO,["#ebi .eq-eyebrow__icon","width"])=="18px",
        pg.evaluate(TYPO,["#ebi .eq-eyebrow__icon","width"]))
     ok("E8 eyebrow icon takes currentColor, so it follows onto a dark surface",
-       pg.evaluate("()=>getComputedStyle(document.querySelector('#ebi .eq-eyebrow__icon path')).stroke")=="rgb(224, 103, 48)",
+       pg.evaluate("()=>getComputedStyle(document.querySelector('#ebi .eq-eyebrow__icon path')).stroke")=="rgb(36, 38, 48)",
        pg.evaluate("()=>getComputedStyle(document.querySelector('#ebi .eq-eyebrow__icon path')).stroke"))
-    ok("E2 eyebrow: orange label", pg.evaluate(EB,["#ebp","color"])=="rgb(224, 103, 48)",
+    ok("E2 eyebrow: dark label", pg.evaluate(EB,["#ebp","color"])=="rgb(36, 38, 48)",
        pg.evaluate(EB,["#ebp","color"]))
     ok("E3 solid: pale pill, 8px radius, 24px side padding",
        pg.evaluate(EB,["#ebs","backgroundColor"])=="rgb(252, 233, 224)"

@@ -25,12 +25,12 @@ AI-generated design**.
 | 10k | **Included, approved or achieved is marked with a check** — `.eq-check`, `.eq-list--check`, a chart annotation. A signal, never decoration. Absence is `.eq-check--none`, never a blank cell. The ground picks the variant (a dark surface forces the fill form; a card on one resets to light). A check that is the only indicator carries `role="img"` and an `aria-label`. |
 | 10l | **A card with a stroke on one edge is square on that edge.** Where a rounded card carries a stroke along one side — an accent rule, a callout bar, a left or top border — the two corners on that side are `0`; the other two keep the card radius. Never a rounded corner curling off the end of a straight rule. Applies to every card, panel, callout and quote, in CSS, in Figma and in infographic SVGs. A stroke around all four sides keeps all four corners rounded (a tag or pill, `.eq-tag`, is the case). See **Cards**. |
 | 10j | **A headline figure is `.eq-price`** — 48px/900 **Source Sans** at -0.05em, its own shadow, **old-style proportional figures**, and **always a `<p>`**. Never an `<hN>`: the price is a role, not an outline level. The price belongs to the reading tier, not the display tier. |
-| 10c | **Typography** is `.eq-h1`…`.eq-body`, measured from `assets/type/`. Open Sans 800 at -0.07em uppercase for h1/h2/h3-section; Source Sans for h3-card, h4, lead, body. `--light` (weight 300) is the contrast variant for h2 and h3-section and carries **no shadow** — that is the variant. |
+| 10c | **Typography** is `.eq-h1`…`.eq-body`, measured from `assets/type/`. Open Sans 800 at -0.07em, line height 0.91, uppercase for h1/h2/h3-section; Source Sans Pro for h3-card, h4, lead, body. `--light` (weight 300) is the contrast variant for h2 and h3-section and carries **no shadow** — that is the variant. |
 | 10b | **A card with an image, stats, source links and a read-more** is `.eq-card--stacked` — full-bleed 16:9 media, padding on the body not the card, 1px-ruled stat rows, and the read-more as the card's one `.eq-card__link`. |
 | 10g | **Every build runs Phase 3 before handing back** — sixteen yes/no questions grouped by NN/g (how it is read), IxDF (what things look like they do, and meaning that isn't visual) and Baymard (whether it earns the next step). A no is fixed, not reported. See the layout skill. |
 | 10i | **A fact about an item is a `.eq-tag`** — sentence case, grey, 4px — not an eyebrow, which is UPPERCASE and names a section. Seven variants — pale (`.eq-tag`, `--outline`, `--amber`) and filled (`--solid`, `--teal`, `--amber-solid`, `--blue`); at most one **filled** per group. A tag has a stroke on all four sides, so it keeps all four 4px corners (10l does not apply). A tag is not a control. Variants, Figma mapping and contrast: `assets/components/README.md`. |
 | 10f | **Every section opens with an eyebrow**, and carries an **icon** wherever it has a subject an icon can show — `.eq-eyebrow__icon` before the label, `assets/icons/` first, then **any of the 2159 Lucide glyphs vendored in `assets/icons/lucide/`** (shortlist at the top of its `INDEX.md`) — inline the file, never recall path data from memory. Cards, stat panels and steps take icons too. The limit is meaning, not quantity. |
-| 10a | **The eyebrow** is `.eq-eyebrow`, **orange `#E06730`** (ruled 2026-10-17 — the `#242630` in `assets/type/` is superseded). Never swap in a darker colour to satisfy contrast; the 3.41:1 is accepted. `--solid` (the pale pill) is for hero banners, CTA banners and modules of exceptional value only — emphasis on every section is not emphasis — and **takes no icon, plain text only**: the pill is already the emphasis. Orange on any ground fails AA at 12px/700; `--solid-safe` and `--on-dark` are the compliant forms. |
+| 10a | **The eyebrow** is `.eq-eyebrow`, **`#242630`** (`--equinet-color-eyebrow`, Figma 2026-12-17). `--solid` (the pale pill) is for hero banners, CTA banners and modules of exceptional value only, and **takes no icon, plain text only**. `--on-dark` is the form for dark grounds. |
 | 11b | **Radial surfaces:** `.eq-surface` — an off-centre white pool falling to `surface--alt`, built in CSS not placed as an SVG. Four positions; siblings rotate through them automatically, an explicit variant always wins, and a module exposes the choice with a `flat` option. Hold the 2:1 axis ratio, keep the centre off 50% 50%, and never pick one at random — a background must render the same tomorrow. `--dark` is a separate signature (inverted polarity, 2.385:1), used sparingly and never automatically; on it, orange fails at 3.08:1 and teal is the one accent that passes. |
 | 11c | **Every page carries the draughtsman's line work on 2–3 sections** — hero, a process section, a reach/results section — matched by subject. Not one, not every one. Copy in the open side of the frame; never behind a stat or chart. |
 | 11a | **Module backgrounds:** `assets/backgrounds/` is draughtsman's line work, placed as a CSS `background-image` — never inlined, never annotated with `data-asset` or `data-role`. Set copy in the open side of the frame; never behind a stat, a chart, or anything to decode. |
@@ -233,8 +233,8 @@ on its own).
 
 ## Type
 
-Three families, each with a fixed job. Open Sans sets headings. Source Sans 3
-sets body, UI text and button labels. Playfair Display is an optional italic
+Three families, each with a fixed job. Open Sans sets headings. Source Sans Pro
+(Source Sans 3 on the web) sets body, UI text and button labels. Playfair Display is an optional italic
 accent line, used to offset a heavy Open Sans heading beneath it.
 
 **Myriad Pro is gone from the stack as of 2026-09-23**, not just deprioritized.
@@ -242,8 +242,8 @@ It was originally kept first as a placeholder for a licensed embed that never
 arrived — Myriad Pro is an Adobe face and never rendered in a browser. Claude
 Design hit this same wall independently while building from this system,
 asked for a font file, got none, and fell back to Source Sans 3 permanently.
-`tokens.css` now matches that: `'Source Sans 3', sans-serif`, no Myriad Pro
-reference at all. If a licensed embed ever does arrive, it goes back in as a
+`tokens.css` matches that since 2026-12-17: `'Source Sans Pro', 'Source Sans 3',
+sans-serif`, no Myriad Pro reference at all. If a licensed embed ever does arrive, it goes back in as a
 deliberate re-addition, not a silent restoration of dead weight.
 
 This is a web-rendering fact, not a claim about brand intent — the second

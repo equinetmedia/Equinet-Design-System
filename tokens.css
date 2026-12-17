@@ -332,19 +332,14 @@
   /* ==========================================================================
      TYPOGRAPHY — FONT FAMILIES          [Figma: brand/type/font family/*]
 
-     Myriad Pro is the Figma-canonical body/heading face but has no licensed
-     web embed and was removed from the stack 2026-09-23. Source Sans 3 is
-     the permanent browser substitute. Open Sans sets display headings.
+     Source Sans Pro sets body text; Open Sans sets display headings.
      See README.md "Type" for full history.
      ========================================================================== */
   --equinet-font-heading:       'Open Sans', sans-serif;
-  /* DECISION 1 — repo had 'Source Sans 3', sans-serif. Deployed keeps Myriad
-     Pro first so a licensed embed would be picked up automatically if one is
-     ever added to the theme; nothing renders differently today because the
-     face isn't present. Holding the deployed value: dropping it loses the
-     hook for no gain. */
-  --equinet-font-body:          'Myriad Pro', 'Source Sans 3', sans-serif;
-  --equinet-font-heading-light: 'Source Sans 3', sans-serif;
+  /* Figma sets body text in Source Sans Pro. Source Sans 3 is its renamed web
+     release, loaded by the @import above. */
+  --equinet-font-body:          'Source Sans Pro', 'Source Sans 3', sans-serif;  /* Myriad Pro removed · Figma 1157:31062 · 2026-12-17 */
+  --equinet-font-heading-light: 'Source Sans Pro', 'Source Sans 3', sans-serif;  /* Source Sans Pro first · Figma 1157:31062 · 2026-12-17 */
 
   /* ==========================================================================
      TYPOGRAPHY — FONT WEIGHTS            [Figma: brand/type/font weight/*]
@@ -360,7 +355,7 @@
   /* RESOLVED 2026-09-24 — heading weight is FAMILY-DEPENDENT, not drift.
      The live-text comps are unambiguous:
        Open Sans headings  -> 800  (hero 60px, methodology 56px)
-       Myriad Pro headings -> 900  (comparison 36px, sector 36px)
+       Source Sans headings -> 900  (comparison 36px, sector 36px)
      The long-standing "cagr-four-column uses 800 but sector hardcodes 900"
      open item was comparing two different families. Use -display with
      --equinet-font-heading, -black with --equinet-font-body. */
@@ -443,7 +438,7 @@
   --equinet-lineheight-body-sm: 20px;
   /* DECISION 4 — RESOLVED 2026-10-16 by assets/type/body-fontstyle.svg:
      baselines 22px apart on 16px = 1.375. Repo had 24px, deployment 1.4. */
-  --equinet-lineheight-body:    1.375; /* body-fontstyle.svg · 2026-10-16 (was 1.4 deployed / 24px repo) */
+  --equinet-lineheight-body:    1.4;  /* was 1.375 · Figma 1157:31062 · 2026-12-17 */
   --equinet-lineheight-body-lg: 32px;
   --equinet-lineheight-h1:      56px;
   --equinet-lineheight-h2:      48px;
@@ -453,7 +448,7 @@
   --equinet-lineheight-h6:      16px;
 
   /* -- module overrides -- */
-  --equinet-lineheight-display: 0.91667; /* 55/60 baseline ratio · 2-column-hero-banner · 2026-08-07 */
+  --equinet-lineheight-display: 0.91;  /* was 0.91667 · Figma 1157:31062 · 2026-12-17 */
   --equinet-lineheight-lead:    1.3;     /* 26/20 · 2-column-hero-banner · 2026-08-07 */
   --equinet-fontstyle-lead: italic;      /* NEW 2026-09-23: hardcoded in plain_hero_banner's CSS
                                              (font-style: italic) but was never a token anywhere —
@@ -640,14 +635,11 @@
      (-0.07em) crushes them. These two are the caps-specific replacements and
      are used ONLY by .eq-h1 / .eq-h2. Sentence-case roles keep their own
      values. */
-  --equinet-letterspacing-caps:         -0.04em;  /* h1/h2 uppercase · 2026-10-18.
-                                                     Was -0.02em on first render — too open
-                                                     against the brand's -0.07em sentence-case
-                                                     display tracking. -0.04em at 60px = -2.4px. */
-  --equinet-lineheight-caps:             1.0;     /* caps fill the em box; 0.9 clips · 2026-10-18 */
+  --equinet-letterspacing-caps:         -0.07em;  /* was -0.04em · Figma 1157:31062 · 2026-12-17 */
+  --equinet-lineheight-caps:             0.91;  /* was 1.0 · Figma 1157:31062 · 2026-12-17 */
 
-  --equinet-lineheight-h2--ratio:        0.9;     /* 36px on 40px · h2-fontstyle.svg · 2026-10-16 */
-  --equinet-lineheight-h3--ratio:        0.90625; /* 29px on 32px · h3-fontstyle-section-heading.svg · 2026-10-16 */
+  --equinet-lineheight-h2--ratio:        0.91;  /* was 0.9 · Figma 1157:31062 · 2026-12-17 */
+  --equinet-lineheight-h3--ratio:        0.91;  /* was 0.90625 · Figma 1157:31062 · 2026-12-17 */
 
   --equinet-shadow-heading--h3: -1px 1px 1px rgba(0, 0, 0, 0.15);
                                    /* both h3 styles; dx-1 dy1 std0.5 alpha .15 · 2026-10-16 */
@@ -814,4 +806,60 @@
                                       effect style (blur 10) that the SHADOWS note above
                                       says never shipped; --equinet-shadow-card (blur 5)
                                       is unchanged · pricing-hero-banner · 2026-11-12 */
+
+  /* ==========================================================================
+     MAUVE & GREEN RAMPS + TEAL-850                [Module: where-to-start]
+     Added 2026-11-24. Additive only — nothing above is revalued. No new font
+     weights required. Values are those the module shipped as "Ready To Talk 2025"
+     (gradient stops, card default, button fills and hovers). They were previously
+     hard-coded in the module, with the gradients also read from --wacg-gradient-*
+     properties that exist in no tokens.css.
+
+     Deliberately NOT added — the value already exists under another name:
+       blue button fill   #00426C → --equinet-color-blue-default
+       blue gradient      #265D94 → --equinet-color-blue-700 · #002E4A → --equinet-color-blue-900
+       teal gradient      #6BBFC6 → --equinet-color-teal-default · #004754 → --equinet-color-teal-800
+       teal button fill   #135C6B → --equinet-color-teal-700
+       amber button       #E06730 / #D04F14 → --equinet-btn-fill--primary / --hover-dark
+
+     CONTRAST (white label/text): mauve-400 3.09:1, green-400 1.79:1 and teal-default
+     2.12:1 FAIL 4.5:1 as text grounds; mauve-500 4.39:1 fails narrowly. They are fine
+     as gradient START stops behind large type only. Needs a design-system ruling.
+     ========================================================================== */
+  --equinet-color-mauve-400:     #BD7EB3; /* gradient start · where-to-start · 2026-11-24 */
+  --equinet-color-mauve-500:     #A85F9C; /* default card fill · where-to-start · 2026-11-24 */
+  --equinet-color-mauve-default: #82317F; /* button fill · where-to-start · 2026-11-24 */
+  --equinet-color-mauve-800:     #6B1D68; /* gradient end · where-to-start · 2026-11-24 */
+  --equinet-color-mauve-950:     #481747; /* button hover · where-to-start · 2026-11-24 */
+
+  --equinet-color-green-400:     #ABCD72; /* gradient start · where-to-start · 2026-11-24 */
+  --equinet-color-green-default: #55751F; /* button fill · where-to-start · 2026-11-24 */
+  --equinet-color-green-800:     #4A6427; /* gradient end · where-to-start · 2026-11-24 */
+  --equinet-color-green-900:     #485B34; /* button hover · where-to-start · 2026-11-24 */
+
+  --equinet-color-teal-850:      #043F4A; /* teal button hover (between teal-800 #004754 and teal-900 #012B33) · where-to-start · 2026-11-24 */
+
+  /* Radial blue background · where-to-start · 2026-11-24. Stops: blue-700 (existing) 0%,
+     blue-750 44.23%, blue-925 100%. White on each stop: 6.83 / 9.84 / 18.27:1. */
+  --equinet-color-blue-750:      #13466F; /* radial mid stop, between blue-700 #265D94 and blue-default #00426C */
+  --equinet-color-blue-925:      #001725; /* radial end stop, between blue-900 #002E4A and blue-950 #011420 */
+
+  /* Primary button, light variant label · where-to-start · 2026-11-24.
+     button_primary_large_light.svg (resting look): #F5844D rect (= --equinet-btn-fill--primary--hover-light),
+     label + arrow #242630, rx 8, shadow = --equinet-shadow-btn--primary--hover-light. Label contrast 5.94:1.
+     Hover fill is --equinet-color-amber-300 #F79D72 (7.18:1 with this label). amber-bright #FA6632 passed (5.03:1) but was too harsh; #E06730 gives 4.41:1, fails.
+     Semantic alias of an existing colour, no new value. Renamed from --equinet-btn-label--primary--hover-light. */
+  --equinet-btn-label--primary-light: var(--equinet-color-night-default); /* #242630 */
+
+  /* Soft hover tint for the light primary button · where-to-start · 2026-11-24 · PROMOTION CANDIDATE.
+     25% mix of amber-400 #F5844D toward amber-100 #FCE9E0. Sits in the free 300 slot of the amber ramp.
+     #242630 on it 7.18:1; against #13466F 4.70:1. */
+  --equinet-color-amber-300:     #F79D72;
+
+  /* ==========================================================================
+     TYPOGRAPHY — FIGMA FOUNDATIONS FRAME · 2026-12-17
+     Ruled: Figma is the source of truth for typography (node 1157:31062).
+     ========================================================================== */
+  --equinet-color-eyebrow:            var(--equinet-color-heading); /* #242630 · was orange */
+  --equinet-lineheight-card-heading:  1.2;  /* card and sub headings */
 }

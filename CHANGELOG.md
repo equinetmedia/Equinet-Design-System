@@ -28,6 +28,14 @@ Project. Every entry below represents a manual reconciliation pass — someone
 asked Claude, in that Project, to fold new development work into
 `tokens.css` / `README.md`, then committed the result here.
 
+## 2026-12-17
+**Typography follows the Figma foundations frame (node 1157:31062).** Changed values:
+body font `'Source Sans Pro', 'Source Sans 3'` (Myriad Pro removed); caps tracking -0.04em to -0.07em;
+caps line height 1.0 to 0.91; display, h2 and h3 line heights to 0.91; body line height 1.375 to 1.4;
+eyebrow colour orange to `#242630` (new `--equinet-color-eyebrow`); `.eq-card__title` Open Sans 600 to
+Source Sans Pro 700. New `--equinet-lineheight-card-heading`. Mauve, green, teal-850, blue-750/925,
+amber-300 and light-button label tokens (2026-11-24) folded back from the deployed file.
+
 ## 2026-12-17 — Tags: three new variants from the Figma `pills` frame
 
 Read Figma EQ Design System, frame `pills` (1159:33006): five variants, all 32px high, 4px radius, 1px border,
