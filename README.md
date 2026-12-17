@@ -23,6 +23,7 @@ AI-generated design**.
 | 10d | **Pointer response:** `.eq-card--spotlight` / `.eq-card--edge` track the cursor, for **one card per group** — the one carrying the decision. In 120ms, out 0.6s, transform and opacity only, fine pointers only, keyboard focus gets the same emphasis centred. Nothing lives only in hover. |
 | 10e | **Heading level and type size are independent.** `<h1>`–`<h6>` is document structure — descending, never skipping, one `<h1>` per page, a WCAG requirement. Size comes from a **role** token. Never reach for `--equinet-fontsize-h3` because the element is an `<h3>`. See `TYPE-ROLES.md`. |
 | 10k | **Included, approved or achieved is marked with a check** — `.eq-check`, `.eq-list--check`, a chart annotation. A signal, never decoration. Absence is `.eq-check--none`, never a blank cell. The ground picks the variant (a dark surface forces the fill form; a card on one resets to light). A check that is the only indicator carries `role="img"` and an `aria-label`. |
+| 10l | **A card with a stroke on one edge is square on that edge.** Where a rounded card carries a stroke along one side — an accent rule, a callout bar, a left or top border — the two corners on that side are `0`; the other two keep the card radius. Never a rounded corner curling off the end of a straight rule. Applies to every card, panel, callout and quote, in CSS, in Figma and in infographic SVGs. A stroke around all four sides keeps all four corners rounded. See **Cards**. |
 | 10j | **A headline figure is `.eq-price`** — 48px/900 **Source Sans** at -0.05em, its own shadow, **old-style proportional figures**, and **always a `<p>`**. Never an `<hN>`: the price is a role, not an outline level. The price belongs to the reading tier, not the display tier. |
 | 10c | **Typography** is `.eq-h1`…`.eq-body`, measured from `assets/type/`. Open Sans 800 at -0.07em uppercase for h1/h2/h3-section; Source Sans for h3-card, h4, lead, body. `--light` (weight 300) is the contrast variant for h2 and h3-section and carries **no shadow** — that is the variant. |
 | 10b | **A card with an image, stats, source links and a read-more** is `.eq-card--stacked` — full-bleed 16:9 media, padding on the body not the card, 1px-ruled stat rows, and the read-more as the card's one `.eq-card__link`. |
@@ -463,6 +464,34 @@ Cards clip with `overflow: clip`, never `overflow: hidden`: `clip` does not
 create a scroll container, so it will not swallow a focus ring or trap a sticky
 child.
 
+**A stroke on one edge squares that edge.** A card with a rule down one side
+(`.eq-graphic__panel`, `.eq-quote`, a callout, an accent-bar card) has no radius
+on the two corners that rule touches; the opposite two keep
+`--equinet-radius-card`. A rounded corner at the end of a straight stroke leaves
+a notch where the stroke should meet the corner, and the stroke looks bolted on.
+
+| Stroke on | `border-radius` (card radius = `--equinet-radius-card`) |
+| --- | --- |
+| Left | `0 R R 0` |
+| Right | `R 0 0 R` |
+| Top | `0 0 R R` |
+| Bottom | `R R 0 0` |
+| All four sides | `R` (all corners stay rounded) |
+| Two opposite sides (left and right, top and bottom) | `0` |
+| Two adjacent sides (for example top and left) | `0` on the corner they share and the two corners they touch, `R` only on the far corner |
+
+- **CSS:** write the four-value shorthand with the token, for example
+  `border-left: var(--equinet-border-width-lg, 4px) solid var(--equinet-color-navy);
+  border-radius: 0 var(--equinet-radius-card, 7px) var(--equinet-radius-card, 7px) 0;`.
+  A rule drawn as a gradient or pseudo-element bar (as `.eq-quote` does) follows the same table.
+- **Figma:** set per-corner radius, not a single radius, and name the stroke layer for its side.
+  The stroke is the card's own edge, not a separate rectangle laid over a rounded card.
+- **Infographic SVGs:** draw the card as a `<path>` with the square corners on the stroke side;
+  a single `rx` cannot do this, so a card with a one-edge stroke is never a plain `<rect rx>`.
+- **Clickable cards:** the overlay anchor's `border-radius: inherit` picks this up with no extra work.
+- **Does not apply** to a full outline (`border: 1px solid` all round), to a divider *between*
+  cards or rows, or to a shadow. Those do not sit on one edge of the card.
+
 A clickable card is a link or a button in the markup, not a `div` with a handler.
 The reference approach is a stretched overlay anchor at `inset: 0` with
 `border-radius: inherit`, so the whole card is the target and the focus ring
@@ -885,6 +914,7 @@ of them, just the mandate to use them.
   pixel value not on that scale is a promotion candidate, not a free choice.
 - Corners: `equinet-radius-card` (7px) or `equinet-btn-radius` (7px, growing
   to 8px on primary hover only) — both defined in `tokens.css`.
+  Where a card has a stroke on one edge, that edge's two corners are square (rule 10l).
 - Elevation: `equinet-shadow-*`, matched to the resolved card-lift pattern
   (see **Cards**) — not a new shadow invented to taste.
 - Borders and dividers: `equinet-color-border` for UI; the `diagram-line`

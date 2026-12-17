@@ -28,6 +28,13 @@ Project. Every entry below represents a manual reconciliation pass — someone
 asked Claude, in that Project, to fold new development work into
 `tokens.css` / `README.md`, then committed the result here.
 
+## 2026-12-17 — Rule 10l: a stroke on one card edge squares that edge
+
+New binding rule (owner instruction, Paul, 2026-12-17). Any rounded card with a stroke along one side has square
+corners on that side and keeps the card radius on the other two. Added to README "Rules at a glance" (10l), the
+**Cards** section (per-side table, CSS, Figma and SVG notes) and the corners line of "Instructions for AI-generated
+design". `.eq-graphic__panel` (4px left rule, previously all four corners rounded) now uses `0 R R 0`.
+
 ## 2026-12-01 — Working with Claude: `CLAUDE.md`, `VERSION`, CI, skills in the repo
 
 A full pass over the rules, instructions and files for how Claude reads and
