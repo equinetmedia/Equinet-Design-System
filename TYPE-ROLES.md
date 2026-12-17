@@ -103,14 +103,14 @@ the heading.
 
 | Role | Token | Size | Weight | Family | Typical element |
 |---|---|---|---|---|---|
-| Price / headline figure | `--equinet-fontsize-price` | 48px | **900** | **Source Sans 3** | `<p>` — **never** an `<hN>`. Built as `.eq-price`; tracking `--equinet-letterspacing-price` (-0.05em), shadow `--equinet-shadow-heading--price`, **old-style proportional figures**. Weight and family corrected 2026-10-19 from the live-text export |
-| Lead paragraph | `--equinet-fontsize-lead` | 20px | 400 | Source Sans 3 | `<p>` after a heading |
-| Body large | `--equinet-fontsize-body-lg` | 20px | 400 | Source Sans 3 | `<p>` |
-| Body | `--equinet-fontsize-body` | 16px | 400 | Source Sans 3 | `<p>` |
+| Price / headline figure | `--equinet-fontsize-price` | 48px | **900** | **Source Sans Pro** | `<p>` — **never** an `<hN>`. Built as `.eq-price`; tracking `--equinet-letterspacing-price` (-0.05em), shadow `--equinet-shadow-heading--price`, **old-style proportional figures**. Weight and family corrected 2026-10-19 from the live-text export |
+| Lead paragraph | `--equinet-fontsize-lead` | 20px | 400 | Source Sans Pro | `<p>` after a heading |
+| Body large | `--equinet-fontsize-body-lg` | 20px | 400 | Source Sans Pro | `<p>` |
+| Body | `--equinet-fontsize-body` | 16px | 400 | Source Sans Pro | `<p>` |
 | Button label | `--equinet-fontsize-btn` | 16px | 600 | Open Sans | `<button>` / `<a>` |
-| Small | `--equinet-fontsize-small` | 14px | 400 | Source Sans 3 | `<p>`, `<figcaption>`, `<footer>` |
-| Body small | `--equinet-fontsize-body-sm` | 12px | 400 | Source Sans 3 | `<p>` |
-| Caption | `--equinet-fontsize-caption` | 11px | 600 | Source Sans 3 | `<span>` |
+| Small | `--equinet-fontsize-small` | 14px | 400 | Source Sans Pro | `<p>`, `<figcaption>`, `<footer>` |
+| Body small | `--equinet-fontsize-body-sm` | 12px | 400 | Source Sans Pro | `<p>` |
+| Caption | `--equinet-fontsize-caption` | 11px | 600 | Source Sans Pro | `<span>` |
 
 Weights and families above are what the shipped comps actually declare, not
 estimates. Where a module needs a different weight for the same role, set the
@@ -184,7 +184,7 @@ scale-numbered space tokens in one deliberate breaking change.
 **3. `h2` is being used as a kicker.** Three `<h2>` elements on the pricing
 page carry `class="pp-kicker"` rather than `.eq-h2` — the "Your first sector",
 "Each sector after" and "Running it" labels. They are `h2` in the outline and
-kicker in visual role, at 12px Source Sans 3. That is the level-versus-role
+kicker in visual role, at 12px Source Sans Pro. That is the level-versus-role
 split this document exists to describe, so it is not wrong. But it means "all
 `h2` are uppercase" is now true for two different reasons in two places:
 `.eq-h2` via the case ruling, `.pp-kicker` via its own long-standing uppercase.

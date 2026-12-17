@@ -111,7 +111,7 @@ column. A table of prices wants tabular figures, and that is a different
 component from this one.
 
 **Not verified here.** This environment cannot reach `fonts.googleapis.com`,
-so whether Google's served Source Sans 3 exposes `onum` and `pnum` could not
+so whether Google's served Source Sans Pro exposes `onum` and `pnum` could not
 be tested — a first attempt fell back to a serif and reported a false
 positive. The desktop family has both. If the web font does not, the
 declaration is inert and the figures render lining, so it fails safe. Worth

@@ -278,7 +278,7 @@ that as drift to correct, not intent to reproduce. It is the one place a comp
 is not ground truth.
 
 **Typography is `.eq-h1` … `.eq-body`**, not hand-set sizes. Open Sans 800
-at -0.07em, uppercase, for h1/h2/h3-section; Source Sans for the card
+at -0.07em, uppercase, for h1/h2/h3-section; Source Sans Pro for the card
 heading, h4, lead and body. Where two display headings would stack, make one
 `--light` (weight 300) — and leave its shadow off, which is the variant
 rather than an omission. Full scale in `assets/type/README.md`.

@@ -118,7 +118,7 @@ decide these rather than have Claude Design silently pick a side:
   `.button_textual` as parallel selectors on the same rules — sanctioned
   aliases, or drift to retire?
 - ~~Heading weight inconsistent~~ **Resolved 2026-09-24:** weight is
-  family-dependent. Open Sans headings are 800, Myriad Pro / Source Sans 3
+  family-dependent. Open Sans headings are 800, Source Sans Pro
   headings are 900. The two modules were using different families, not
   drifting. (`sector-three-column-case-study` hardcoding
   `font-family: "Open Sans" !important` alongside weight 900 is still worth
