@@ -24,6 +24,7 @@ AI-generated design**.
 | 10e | **Heading level and type size are independent.** `<h1>`–`<h6>` is document structure — descending, never skipping, one `<h1>` per page, a WCAG requirement. Size comes from a **role** token. Never reach for `--equinet-fontsize-h3` because the element is an `<h3>`. See `TYPE-ROLES.md`. |
 | 10k | **Included, approved or achieved is marked with a check** — `.eq-check`, `.eq-list--check`, a chart annotation. A signal, never decoration. Absence is `.eq-check--none`, never a blank cell. The ground picks the variant (a dark surface forces the fill form; a card on one resets to light). A check that is the only indicator carries `role="img"` and an `aria-label`. |
 | 10l | **A card with a stroke on one edge is square on that edge.** Where a rounded card carries a stroke along one side — an accent rule, a callout bar, a left or top border — the two corners on that side are `0`; the other two keep the card radius. Never a rounded corner curling off the end of a straight rule. Applies to every card, panel, callout and quote, in CSS, in Figma and in infographic SVGs. A stroke around all four sides keeps all four corners rounded (a tag or pill, `.eq-tag`, is the case). See **Cards**. |
+| 10m | **A tinted panel takes its ground and its lines from one ramp.** Ground is the 100 step, rules and dividers inside it are the 300 step: teal for what is proven or in place, amber for what is new or changing. Never a grey line on a tint. See **Tinted panels** under Colour. |
 | 10j | **A headline figure is `.eq-price`** — 48px/900 **Source Sans** at -0.05em, its own shadow, **old-style proportional figures**, and **always a `<p>`**. Never an `<hN>`: the price is a role, not an outline level. The price belongs to the reading tier, not the display tier. |
 | 10c | **Typography** is `.eq-h1`…`.eq-body`, measured from `assets/type/`. Open Sans 800 at -0.07em, line height 0.91, uppercase for h1/h2/h3-section; Source Sans Pro for h3-card, h4, lead, body. `--light` (weight 300) is the contrast variant for h2 and h3-section and carries **no shadow** — that is the variant. |
 | 10b | **A card with an image, stats, source links and a read-more** is `.eq-card--stacked` — full-bleed 16:9 media, padding on the body not the card, 1px-ruled stat rows, and the read-more as the card's one `.eq-card__link`. |
@@ -133,6 +134,26 @@ choice, however well it reads.
 because real marketing content already used it, not because the rule above
 loosened — the exception is scoped to charts specifically and does not
 license a designer or an AI reaching for a new hue anywhere else.
+
+### Tinted panels
+
+A panel with a tinted ground draws its rules, dividers and borders from the same
+ramp as the ground. A grey line on a tint reads as a different layer laid over it.
+
+| Panel says | Ground | Lines |
+| --- | --- | --- |
+| Proven, in place | `--equinet-color-teal-100` | `--equinet-color-teal-300` |
+| New, changing | `--equinet-color-amber-100` | `--equinet-color-amber-300` |
+
+- Two panels that are compared use the same structure, padding and radius, so the
+  ramp is the only difference.
+- A heading or label names each panel. Colour is never the only signal.
+- Text stays on the neutral and navy tokens (`#3B3F51`, `#242630`, `#00426C`),
+  all above 8:1 on both grounds. Ramp colours are for grounds and lines, not text.
+- The lines are decorative separators, so they carry no contrast minimum. A
+  control's boundary is not covered by this rule.
+
+`--equinet-color-amber-300` was added as a button hover; this is its second use.
 
 **Anchor colours need pinning.** A theme-level anchor rule will win on at least
 one state unless the override is applied with `!important` across base, `:hover`,
