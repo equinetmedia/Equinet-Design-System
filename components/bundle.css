@@ -959,7 +959,8 @@
   padding: var(--equinet-space-md, 24px);
   border-left: var(--equinet-border-width-lg, 4px) solid var(--equinet-color-navy, #00426C);
   background: var(--equinet-color-surface--alt, #F6F5F5);
-  border-radius: var(--equinet-radius-card, 7px);
+  /* left rule ⇒ left corners square (README rule 10l) */
+  border-radius: 0 var(--equinet-radius-card, 7px) var(--equinet-radius-card, 7px) 0;
   outline-offset: 3px;
 }
 
