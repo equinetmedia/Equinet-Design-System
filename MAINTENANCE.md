@@ -174,8 +174,6 @@ Each is open because nobody has ruled on it, not because it is hard.
 | Card heading typeface: Open Sans 600 (`.eq-card__title`) or Source Sans 700 (`.eq-h3-card`) | Both ship; a card heading changes typeface with the class chosen |
 | Does teal mean "achieved" now that checks use it, or stay a plain chart series colour? | A reader who learns teal means good may misread a teal bar |
 | `--equinet-fontsize-h1` is 56px; the display token and the spec say 60px | A stale duplicate or a role nothing uses |
-| `--equinet-font-body` keeps Myriad Pro first (the one remaining open item from the 16 Oct reconciliation) | Dropping it loses the hook for a licensed embed |
-| `--equinet-letterspacing-caps` -0.04em is "proposed, not measured" | The h1 and h2 tracking rests on a judgement pending a render check |
 | Whether WCAG 2.1 AA is a hard constraint with logged exceptions or a default | Decides whether gap 12 is a ledger or a backlog |
 | A quieter dark-ground form of the check | On dark, every variant collapses to the fill form |
 | 20px spacing, the 80px ladder gap, and role-mapped line-height | Recorded in `TYPE-ROLES.md`, unruled |

@@ -60,18 +60,12 @@ were arriving from the HubSpot theme by accident, so the same markup rendered
 differently in Claude Design and in HubSpot. Declaring it makes the rendering
 identical wherever the system loads.
 
-**Caps need their own metrics.** `--equinet-letterspacing-display` (-0.07em)
-and the 0.9 line-height are tuned for sentence case with descenders; on caps
-they crush horizontally and clip vertically. Two tokens replace them, for
-`.eq-h1` and `.eq-h2` only:
+**Caps metrics follow Figma (2026-12-17).** `.eq-h1` and `.eq-h2` take:
 
-| Token | Value | Note |
-|---|---|---|
-| `--equinet-letterspacing-caps` | -0.04em | proposed, not measured. Was -0.02em on the first render, too open against the brand's -0.07em sentence-case tracking |
-| `--equinet-lineheight-caps` | 1.0 | caps fill the em box |
-
-Both are judgement values pending a render check. Every sentence-case role
-keeps its existing tracking and leading.
+| Token | Value |
+|---|---|
+| `--equinet-letterspacing-caps` | -0.07em |
+| `--equinet-lineheight-caps` | 0.91 |
 
 **Both caps metrics carry `!important`.** `module.css` loads after
 `bundle.css`, so any descendant selector in the page layer (`.pp-head .eq-h1`

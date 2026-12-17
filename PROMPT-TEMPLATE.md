@@ -140,9 +140,8 @@ worth restating are now carried by the repo, which is the point of the
 - **Headings.** `TYPE-ROLES.md` (2026-10-17) separated heading *level* from
   type *size*, ruled h2 at 40px and section sub-headings at 36px, and retired
   48px as a heading size. The uppercase h1/h2 metrics were superseded again
-  on 2026-10-18: `--equinet-letterspacing-caps` (-0.04em) and
-  `--equinet-lineheight-caps` (1.0), because capitals need more air and 0.9
-  clips them.
+  on 2026-10-18: `--equinet-letterspacing-caps` (-0.07em) and
+  `--equinet-lineheight-caps` (0.91), the Figma values.
 - **Review.** Phase 3 in the layout skill runs sixteen checks grouped by
   NN/g, IxDF and Baymard before a build hands anything back, and a failing
   answer is fixed rather than reported. Asking a prompt for "best practice

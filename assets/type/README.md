@@ -21,16 +21,16 @@ Like `assets/components/`, they carry live `<text>` and are never placed.
 
 | Style | Family | Size | Weight | Tracking | Leading | Colour | Shadow |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| h1 | Open Sans | 60px | 800 | ~~-0.07em~~ **-0.04em** | ~~0.9167~~ **1.0** | `#242630` | -2px 2px 4px |
-| h2 | Open Sans | 40px | 800 | ~~-0.07em~~ **-0.04em** | ~~0.9~~ **1.0** | `#242630` | -2px 2px 4px |
+| h1 | Open Sans | 60px | 800 | -0.07em | 0.91 | `#242630` | -2px 2px 4px |
+| h2 | Open Sans | 40px | 800 | -0.07em | 0.91 | `#242630` | -2px 2px 4px |
 | h2 light | Open Sans | 40px | **300** | -0.07em | 36px | `#242630` | **none** |
-| h3 section | Open Sans | 32px | 800 | -0.07em | 29px (0.90625) | `#242630` | -1px 1px 1px |
+| h3 section | Open Sans | 32px | 800 | -0.07em | 0.91 | `#242630` | -1px 1px 1px |
 | h3 section light | Open Sans | 32px | **300** | -0.07em | 29px | `#242630` | **none** |
 | h3 card | Source Sans | 24px | 700 | -0.01em | — | `#242630` | -1px 1px 1px |
 | h4 | Source Sans | 20px | 600 | -0.015em | — | `#242630` | -0.5px 0.5px 1px |
 | lead | Source Sans | 20px | 400 | 0em | 26px (1.3) | `#3B3F51` | none |
-| body | Source Sans | 16px | 400 | 0em | 22px (1.375) | `#3B3F51` | none |
-| eyebrow | Source Sans | 12px | 700 | 0.2em | — | ~~`#242630`~~ **`#E06730`** | none |
+| body | Source Sans | 16px | 400 | 0em | 1.4 | `#3B3F51` | none |
+| eyebrow | Source Sans | 12px | 700 | 0.2em | — | `#242630` | none |
 
 Every shadow is `rgba(0, 0, 0, 0.15)`.
 
@@ -133,7 +133,7 @@ unchanged between the two exports.
 
 The exports above give -0.07em tracking and 0.9167/0.9 line-height for h1 and
 h2. Both are superseded for the **uppercase** forms, which is all of them:
-`--equinet-letterspacing-caps` (-0.04em) and `--equinet-lineheight-caps`
+`--equinet-letterspacing-caps` (-0.07em) and `--equinet-lineheight-caps`
 (1.0). Capitals need more air than lowercase at the same optical size, and
 0.9 clips them. Applied with `!important` in `bundle.css`, because module CSS
 loads afterwards and a descendant selector there outranks a bare class —
@@ -153,17 +153,8 @@ note the disagreement already ships, in `.eq-h3-card` against
 
 ## Two conflicts this does not resolve
 
-**1. ~~The eyebrow colour.~~ RULED 2026-10-17: `#E06730`, orange.**
-`eyebrow-fontstyle.svg` in this folder sets it in `#242630` and
-`assets/components/eyebrow-plain.svg` sets it in orange; the two exports
-disagreed and the designer has ruled for orange. **The `#242630` in this
-folder's export is superseded — do not use it.** Everything else in that file
-stands.
+**1. ~~The eyebrow colour.~~ RULED 2026-12-17: `#242630`, as in Figma (replaces the orange ruling of 2026-10-17).**
 
-The contrast cost is unchanged and accepted: orange at 12px/700 is 3.41:1 on
-white, below the 4.5:1 threshold. `.eq-eyebrow--solid-safe` still exists for
-a build that must be compliant, but it is **not** the default and must not be
-reached for on its own initiative.
 
 **2. `--equinet-fontsize-h1` is 56px** while the display token and this spec
 both say 60px. Either it is a stale duplicate or it is a role nothing uses.

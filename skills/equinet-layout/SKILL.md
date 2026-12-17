@@ -312,20 +312,11 @@ facts with checks claims all five are approvals.
 Markup, contrast figures and the open teal question are in
 `assets/icons/status/README.md`.
 
-**The eyebrow is orange, `#E06730`.** Ruled 2026-10-17. One Figma export
-(`assets/type/eyebrow-fontstyle.svg`) shows it in the heading colour; that
-export is superseded on colour. Orange measures 3.41:1 on white, below AA,
-and that is a known accepted cost — **do not substitute a darker colour to
-satisfy contrast**. `--solid-safe` exists for a build explicitly told to be
-compliant, and for nothing else.
-
-**The eyebrow above a heading is `.eq-eyebrow`.** The plain orange one is
-the default. `.eq-eyebrow--solid` — the same label in a pale pill — is
-rationed to hero banners, CTA banners and modules carrying exceptional value.
-More than one or two on a page means it is decoration and the plain variant
-was right. Orange at 12px/700 fails AA on every ground this system has, so
-where a build can't carry that, `--solid-safe` and `--on-dark` are the
-compliant forms; see `assets/components/README.md`.
+**The eyebrow is `#242630`** (`--equinet-color-eyebrow`), as in the Figma
+foundations frame (2026-12-17). The plain `.eq-eyebrow` is the default.
+`.eq-eyebrow--solid` — the same label in a pale pill — is rationed to hero
+banners, CTA banners and modules carrying exceptional value. On dark grounds
+use `--on-dark`; see `assets/components/README.md`.
 
 **A section that needs depth gets `.eq-surface`**, not a flat fill — an
 off-centre pool of white falling away to `surface--alt`, built in CSS. There
@@ -340,7 +331,7 @@ stand apart. **Sparingly** — it never joins the rotation. Content on it
 inherits white; the one accent that passes AA there is `teal-default`, and
 orange does not (3.08:1).
 
-**Every section opens with an eyebrow.** `.eq-eyebrow`, plain and orange. It
+**Every section opens with an eyebrow.** `.eq-eyebrow`, plain. It
 names what the section *is* before the heading claims anything — the pattern
 across every shipped pencilBar module. A section that opens straight into a
 heading reads as a wall; the eyebrow is what lets a scanning reader place it.
