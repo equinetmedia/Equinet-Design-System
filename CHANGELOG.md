@@ -28,6 +28,11 @@ Project. Every entry below represents a manual reconciliation pass — someone
 asked Claude, in that Project, to fold new development work into
 `tokens.css` / `README.md`, then committed the result here.
 
+## 2026-12-17 — Rule 10n: an eyebrow on light amber is amber
+
+Owner instruction, Paul, 2026-12-17. `.eq-eyebrow--solid` label `#242630` to `amber-600` (3.72:1 on amber-100,
+below AA, accepted). `--solid-safe` keeps the compliant dark label.
+
 ## 2026-12-17 — Source Sans 3 removed; it must never be used
 
 Owner instruction (Paul). The body face is `Source Sans Pro` only. The Google Fonts `@import` in `tokens.css` now
