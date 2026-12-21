@@ -1,0 +1,914 @@
+[
+  {
+    "name": "style",
+    "label": "Style",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "section_padding_desktop",
+        "label": "Desktop Spacing",
+        "required": false,
+        "locked": false,
+        "type": "spacing",
+        "display_width": null,
+        "default": {
+          "padding": {
+            "top": {
+              "value": 50,
+              "units": "px"
+            },
+            "bottom": {
+              "value": 50,
+              "units": "px"
+            },
+            "left": {
+              "value": null,
+              "units": null
+            },
+            "right": {
+              "value": null,
+              "units": null
+            }
+          }
+        },
+        "help_text": "Section padding on screens wider than 767px."
+      },
+      {
+        "name": "section_padding_mobile",
+        "label": "Mobile Spacing",
+        "required": false,
+        "locked": false,
+        "type": "spacing",
+        "display_width": null,
+        "default": {
+          "padding": {
+            "top": {
+              "value": 50,
+              "units": "px"
+            },
+            "bottom": {
+              "value": 50,
+              "units": "px"
+            },
+            "left": {
+              "value": null,
+              "units": null
+            },
+            "right": {
+              "value": null,
+              "units": null
+            }
+          }
+        },
+        "help_text": "Section padding on screens 767px and narrower."
+      },
+      {
+        "name": "background_choice",
+        "label": "Background Fill",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          [
+            "background_color",
+            "Color"
+          ],
+          [
+            "background_gradient",
+            "Linear Gradient"
+          ],
+          [
+            "radial",
+            "Radial Gradient"
+          ]
+        ],
+        "multiple": false,
+        "reordering_enabled": true,
+        "preset": null,
+        "type": "choice",
+        "display_width": null,
+        "default": "background_color",
+        "help_text": "The colour or gradient painted BEHIND the background image. Transparent parts of the image (e.g. an SVG) show it through. The fill also stays visible on phones, where the image is hidden."
+      },
+      {
+        "name": "background_color",
+        "label": "Background Color",
+        "required": false,
+        "locked": false,
+        "visibility": {
+          "controlling_field": null,
+          "controlling_field_path": "style.background_choice",
+          "controlling_value_regex": "background_color",
+          "property": null,
+          "operator": "EQUAL",
+          "access": null
+        },
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#F6F5F5",
+          "opacity": 100
+        },
+        "help_text": "Solid colour behind the background image."
+      },
+      {
+        "name": "show_background_image",
+        "label": "Background Image Hide/Show",
+        "required": false,
+        "locked": false,
+        "display": "toggle",
+        "type": "boolean",
+        "display_width": null,
+        "default": true,
+        "help_text": "Layer an image on top of the fill above. Hidden on phones."
+      },
+      {
+        "name": "background_image",
+        "label": "Background Image",
+        "required": false,
+        "locked": false,
+        "visibility": {
+          "controlling_field_path": "style.show_background_image",
+          "controlling_value_regex": "true",
+          "operator": "EQUAL"
+        },
+        "type": "backgroundimage",
+        "display_width": null,
+        "default": {
+          "background_position": "MIDDLE_CENTER",
+          "background_size": "cover",
+          "src": "https://142861.fs1.hubspotusercontent-na1.net/hubfs/142861/Website%20pages/Draftmans_Backgrounds/equinet-media-brand-development-agency-for-contract-manufacturers-b.svg"
+        },
+        "help_text": "Sits above the fill (SVG or PNG with transparent areas works best)."
+      },
+      {
+        "name": "background_parallax",
+        "label": "Background Parallax",
+        "required": false,
+        "locked": false,
+        "display": "toggle",
+        "type": "boolean",
+        "display_width": null,
+        "default": true,
+        "visibility": {
+          "controlling_field_path": "style.show_background_image",
+          "controlling_value_regex": "true",
+          "operator": "EQUAL"
+        },
+        "help_text": "The background image moves slower than the page as you scroll. Switched off automatically for visitors who prefer reduced motion and on phones."
+      },
+      {
+        "name": "background_parallax_strength",
+        "label": "Parallax Strength",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          [
+            "subtle",
+            "Subtle"
+          ],
+          [
+            "medium",
+            "Medium"
+          ],
+          [
+            "strong",
+            "Strong"
+          ]
+        ],
+        "multiple": false,
+        "reordering_enabled": true,
+        "type": "choice",
+        "display_width": null,
+        "default": "medium",
+        "visibility": {
+          "controlling_field_path": "style.background_parallax",
+          "controlling_value_regex": "true",
+          "operator": "EQUAL"
+        },
+        "help_text": "How far the image travels. Stronger needs a taller section to look smooth."
+      },
+      {
+        "name": "background_gradient",
+        "label": "Background Gradient",
+        "required": false,
+        "locked": false,
+        "visibility": {
+          "controlling_field": null,
+          "controlling_field_path": "style.background_choice",
+          "controlling_value_regex": "background_gradient",
+          "property": null,
+          "operator": "EQUAL",
+          "access": null
+        },
+        "type": "gradient",
+        "display_width": null,
+        "default": {
+          "side_or_corner": {
+            "verticalSide": "BOTTOM",
+            "horizontalSide": null
+          },
+          "colors": [
+            {
+              "color": {
+                "r": 246,
+                "g": 245,
+                "b": 245,
+                "a": 1
+              }
+            },
+            {
+              "color": {
+                "r": 227,
+                "g": 239,
+                "b": 252,
+                "a": 1
+              }
+            }
+          ]
+        },
+        "help_text": "Click a colour stop to change it; drag to move it; click the bar to add a stop. Choose the direction with the angle control."
+      },
+      {
+        "name": "radial_gradient",
+        "label": "Radial Gradient",
+        "required": false,
+        "locked": false,
+        "visibility": {
+          "controlling_field_path": "style.background_choice",
+          "controlling_value_regex": "radial",
+          "operator": "EQUAL"
+        },
+        "children": [
+          {
+            "name": "position",
+            "label": "Position",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "choices": [
+              [
+                "circle at center",
+                "Center"
+              ],
+              [
+                "circle at top",
+                "Top"
+              ],
+              [
+                "circle at bottom",
+                "Bottom"
+              ],
+              [
+                "circle at left",
+                "Left"
+              ],
+              [
+                "circle at right",
+                "Right"
+              ],
+              [
+                "circle at top left",
+                "Top left"
+              ],
+              [
+                "circle at top right",
+                "Top right"
+              ]
+            ],
+            "multiple": false,
+            "reordering_enabled": true,
+            "type": "choice",
+            "default": "circle at center",
+            "help_text": "Where the gradient radiates from."
+          },
+          {
+            "name": "radial_color_first",
+            "label": "Inner Colour",
+            "required": false,
+            "locked": false,
+            "type": "color",
+            "default": {
+              "color": "#265D94",
+              "opacity": 100
+            },
+            "help_text": "Colour at the centre (default: Equinet blue 700)."
+          },
+          {
+            "name": "radial_color_second",
+            "label": "Outer Colour",
+            "required": false,
+            "locked": false,
+            "type": "color",
+            "default": {
+              "color": "#001725",
+              "opacity": 100
+            },
+            "help_text": "Colour at the edge (default: Equinet blue 925)."
+          }
+        ],
+        "tab": "STYLE",
+        "expanded": false,
+        "group_occurrence_meta": null,
+        "type": "group",
+        "display_width": null,
+        "default": {
+          "position": "circle at center",
+          "radial_color_first": {
+            "color": "#265D94",
+            "opacity": 100
+          },
+          "radial_color_second": {
+            "color": "#001725",
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "name": "background_overlay",
+        "label": "Background Overlay Color",
+        "required": false,
+        "locked": false,
+        "visibility": {
+          "controlling_field_path": "style.show_background_image",
+          "controlling_value_regex": "true",
+          "operator": "EQUAL"
+        },
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#F6F5F5",
+          "opacity": 0
+        },
+        "help_text": "Tint over the background image. Set the opacity above 0% to see it; it defaults to 0% so the image shows untouched."
+      },
+      {
+        "name": "lead_color",
+        "label": "Description Color",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#00426C",
+          "opacity": 100
+        },
+        "help_text": "Colour of the intro paragraph. Check it keeps 4.5:1 contrast against the background."
+      },
+      {
+        "name": "card_number_color",
+        "label": "Card number Color",
+        "required": false,
+        "locked": false,
+        "type": "color",
+        "display_width": null,
+        "default": {
+          "color": "#00426C",
+          "opacity": 100
+        },
+        "help_text": "Colour of the step numbers on the cards (resting state). Check it keeps 4.5:1 contrast."
+      }
+    ],
+    "tab": "STYLE",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": {
+      "section_padding_desktop": {
+        "padding": {
+          "top": {
+            "value": 50,
+            "units": "px"
+          },
+          "bottom": {
+            "value": 50,
+            "units": "px"
+          },
+          "left": {
+            "value": null,
+            "units": null
+          },
+          "right": {
+            "value": null,
+            "units": null
+          }
+        }
+      },
+      "section_padding_mobile": {
+        "padding": {
+          "top": {
+            "value": 50,
+            "units": "px"
+          },
+          "bottom": {
+            "value": 50,
+            "units": "px"
+          },
+          "left": {
+            "value": null,
+            "units": null
+          },
+          "right": {
+            "value": null,
+            "units": null
+          }
+        }
+      },
+      "background_choice": "background_color",
+      "background_color": {
+        "color": "#F6F5F5",
+        "opacity": 100
+      },
+      "background_image": {
+        "background_position": "MIDDLE_CENTER",
+        "background_size": "cover",
+        "src": "https://142861.fs1.hubspotusercontent-na1.net/hubfs/142861/Website%20pages/Draftmans_Backgrounds/equinet-media-brand-development-agency-for-contract-manufacturers-b.svg"
+      },
+      "background_gradient": {
+        "side_or_corner": {
+          "verticalSide": "BOTTOM",
+          "horizontalSide": null
+        },
+        "colors": [
+          {
+            "color": {
+              "r": 246,
+              "g": 245,
+              "b": 245,
+              "a": 1
+            }
+          },
+          {
+            "color": {
+              "r": 227,
+              "g": 239,
+              "b": 252,
+              "a": 1
+            }
+          }
+        ]
+      },
+      "background_overlay": {
+        "color": "#F6F5F5",
+        "opacity": 0
+      },
+      "lead_color": {
+        "color": "#00426C",
+        "opacity": 100
+      },
+      "card_number_color": {
+        "color": "#00426C",
+        "opacity": 100
+      },
+      "radial_gradient": {
+        "position": "circle at center",
+        "radial_color_first": {
+          "color": "#265D94",
+          "opacity": 100
+        },
+        "radial_color_second": {
+          "color": "#001725",
+          "opacity": 100
+        }
+      },
+      "background_parallax": true,
+      "background_parallax_strength": "medium",
+      "show_background_image": true
+    }
+  },
+  {
+    "name": "show_section",
+    "label": "Section Hide/Show",
+    "required": false,
+    "locked": false,
+    "display": "toggle",
+    "type": "boolean",
+    "display_width": null,
+    "default": true,
+    "help_text": "Turn off to hide the whole section without deleting it."
+  },
+  {
+    "name": "section_id",
+    "label": "Section Id",
+    "required": false,
+    "locked": false,
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "process",
+    "help_text": "Anchor ID used for in-page links (e.g. #process). Must be unique on the page: change it if you use this module more than once. Leave empty for no ID."
+  },
+  {
+    "name": "show_eyebrow",
+    "label": "Eyebrow Hide/Show",
+    "required": false,
+    "locked": false,
+    "display": "toggle",
+    "type": "boolean",
+    "display_width": null,
+    "default": true,
+    "help_text": "Small label above the heading (the pencil eyebrow)."
+  },
+  {
+    "name": "eyebrow",
+    "label": "Eyebrow",
+    "required": false,
+    "locked": false,
+    "visibility": {
+      "controlling_field_path": "show_eyebrow",
+      "controlling_value_regex": "true",
+      "operator": "EQUAL"
+    },
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Our process",
+    "help_text": "2–3 words, shown in uppercase. Plain text only."
+  },
+  {
+    "name": "show_heading",
+    "label": "Heading Hide/Show",
+    "required": false,
+    "locked": false,
+    "display": "toggle",
+    "type": "boolean",
+    "display_width": null,
+    "default": true,
+    "help_text": "Show or hide the section heading."
+  },
+  {
+    "name": "heading_bold",
+    "label": "Heading (Bold)",
+    "required": false,
+    "locked": false,
+    "visibility": {
+      "controlling_field_path": "show_heading",
+      "controlling_value_regex": "true",
+      "operator": "EQUAL"
+    },
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "designed with purpose.",
+    "help_text": "Bold part of the heading, shown first. Leave empty for a light-only heading."
+  },
+  {
+    "name": "heading_light",
+    "label": "Heading (Light)",
+    "required": false,
+    "locked": false,
+    "visibility": {
+      "controlling_field_path": "show_heading",
+      "controlling_value_regex": "true",
+      "operator": "EQUAL"
+    },
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "built for growth.",
+    "help_text": "Light part of the heading, shown on a second line under the bold part. Leave empty for a bold-only heading."
+  },
+  {
+    "name": "show_lead",
+    "label": "Lead Description Hide/Show",
+    "required": false,
+    "locked": false,
+    "display": "toggle",
+    "type": "boolean",
+    "display_width": null,
+    "default": true,
+    "help_text": "Show or hide the intro paragraph under the heading."
+  },
+  {
+    "name": "lead",
+    "label": "Lead",
+    "required": false,
+    "locked": false,
+    "visibility": {
+      "controlling_field": null,
+      "controlling_field_path": "show_lead",
+      "controlling_value_regex": "true",
+      "property": null,
+      "operator": "EQUAL",
+      "access": null
+    },
+    "allow_new_line": false,
+    "type": "text",
+    "display_width": null,
+    "default": "Our approach ensures every page earns its place - aligning with your strategy, improving buyer experience, and supporting better decisions.",
+    "help_text": "Short intro paragraph under the heading (about 150 characters works best)."
+  },
+  {
+    "name": "cards",
+    "label": "Cards",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": null,
+      "max": null,
+      "sorting_label_field": "cc15f539-1a65-b5e1-5d8b-f0475f72c2a0",
+      "default": 3
+    },
+    "children": [
+      {
+        "name": "card_show_image",
+        "label": "Image Hide/Show",
+        "required": false,
+        "locked": false,
+        "display": "checkbox",
+        "type": "boolean",
+        "display_width": null,
+        "default": true,
+        "help_text": "Show the card image."
+      },
+      {
+        "name": "card_image",
+        "label": "Image",
+        "required": false,
+        "locked": false,
+        "responsive": true,
+        "resizable": true,
+        "show_loading": false,
+        "type": "image",
+        "display_width": null,
+        "default": {
+          "size_type": "auto",
+          "src": "https://142861.fs1.hubspotusercontent-na1.net/hubfs/142861/Website%20Design%20and%20Development/Journey-Mapping.png",
+          "alt": "Journey-Mapping",
+          "loading": "lazy",
+          "width": 640,
+          "height": 360,
+          "max_width": 640,
+          "max_height": 360
+        },
+        "help_text": "Add alt text unless the image is purely decorative."
+      },
+      {
+        "name": "card_show_number",
+        "label": "Number Hide/show",
+        "required": false,
+        "locked": false,
+        "display": "toggle",
+        "type": "boolean",
+        "display_width": null,
+        "default": true,
+        "help_text": "Show the step number above the title."
+      },
+      {
+        "name": "card_number",
+        "label": "Number",
+        "required": false,
+        "locked": false,
+        "visibility": {
+          "controlling_field": null,
+          "controlling_field_path": "cards.card_show_number",
+          "controlling_value_regex": "true",
+          "property": null,
+          "operator": "EQUAL",
+          "access": null
+        },
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "01",
+        "help_text": "Step number, e.g. 01."
+      },
+      {
+        "id": "cc15f539-1a65-b5e1-5d8b-f0475f72c2a0",
+        "name": "card_title",
+        "label": "Title",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Journey Mapping",
+        "help_text": "Card title (also the accessible name of the card link)."
+      },
+      {
+        "name": "card_icon_svg",
+        "label": "SVG Icon Code",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "help_text": "Optional. Paste inline <svg> code. It is hidden from screen readers, so only use it as decoration."
+      },
+      {
+        "name": "card_description",
+        "label": "Description",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "display_width": null,
+        "default": "<p>We define a user journey tailored to your buyer personas - built around how they research, evaluate, and make decisions. This becomes the blueprint for your website.</p>",
+        "help_text": "One or two sentences."
+      },
+      {
+        "name": "card_link",
+        "label": "Link",
+        "required": false,
+        "locked": false,
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT",
+          "FILE",
+          "EMAIL_ADDRESS",
+          "BLOG",
+          "CALL_TO_ACTION",
+          "PHONE_NUMBER",
+          "WHATSAPP_NUMBER",
+          "PAYMENT"
+        ],
+        "show_advanced_rel_options": false,
+        "type": "link",
+        "display_width": null,
+        "default": {
+          "url": {
+            "content_id": null,
+            "type": "EXTERNAL",
+            "href": ""
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        },
+        "help_text": "Optional. Makes the whole card clickable. Leave empty for a non-clickable card."
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": [
+      {
+        "card_show_image": true,
+        "card_image": {
+          "size_type": "auto",
+          "src": "https://142861.fs1.hubspotusercontent-na1.net/hubfs/142861/Website%20Design%20and%20Development/Journey-Mapping.png",
+          "alt": "Journey-Mapping",
+          "loading": "lazy",
+          "width": 640,
+          "height": 360,
+          "max_width": 640,
+          "max_height": 360
+        },
+        "card_show_number": true,
+        "card_number": "01",
+        "card_title": "Journey Mapping",
+        "card_description": "<p>We define a user journey tailored to your buyer personas - built around how they research, evaluate, and make decisions. This becomes the blueprint for your website.</p>",
+        "card_link": {
+          "url": {
+            "content_id": null,
+            "type": "EXTERNAL",
+            "href": ""
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      },
+      {
+        "card_show_image": true,
+        "card_image": {
+          "size_type": "auto",
+          "src": "https://142861.fs1.hubspotusercontent-na1.net/hubfs/142861/Website%20Design%20and%20Development/Journey-Mapping.png",
+          "alt": "Journey-Mapping",
+          "loading": "lazy",
+          "width": 640,
+          "height": 360,
+          "max_width": 640,
+          "max_height": 360
+        },
+        "card_show_number": true,
+        "card_number": "02",
+        "card_title": "Card title",
+        "card_description": "<p>Replace with the second step.</p>",
+        "card_link": {
+          "url": {
+            "content_id": null,
+            "type": "EXTERNAL",
+            "href": ""
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      },
+      {
+        "card_show_image": true,
+        "card_image": {
+          "size_type": "auto",
+          "src": "https://142861.fs1.hubspotusercontent-na1.net/hubfs/142861/Website%20Design%20and%20Development/Journey-Mapping.png",
+          "alt": "Journey-Mapping",
+          "loading": "lazy",
+          "width": 640,
+          "height": 360,
+          "max_width": 640,
+          "max_height": 360
+        },
+        "card_show_number": true,
+        "card_number": "03",
+        "card_title": "Card title",
+        "card_description": "<p>Replace with the third step.</p>",
+        "card_link": {
+          "url": {
+            "content_id": null,
+            "type": "EXTERNAL",
+            "href": ""
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ]
+  },
+  {
+    "name": "show_button",
+    "label": "Button Hide/Show",
+    "required": false,
+    "locked": false,
+    "display": "toggle",
+    "type": "boolean",
+    "display_width": null,
+    "default": true,
+    "help_text": "Show or hide the call-to-action button. The button is also hidden automatically while it has no link."
+  },
+  {
+    "name": "button_group",
+    "label": "Button group",
+    "required": false,
+    "locked": false,
+    "visibility": {
+      "controlling_field": null,
+      "controlling_field_path": "show_button",
+      "controlling_value_regex": "true",
+      "property": null,
+      "operator": "EQUAL",
+      "access": null
+    },
+    "children": [
+      {
+        "name": "button_label",
+        "label": "Button",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Chat with us about your website",
+        "help_text": "Button label."
+      },
+      {
+        "name": "button_link",
+        "label": "Btn Link",
+        "required": false,
+        "locked": false,
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT",
+          "FILE",
+          "EMAIL_ADDRESS",
+          "BLOG",
+          "CALL_TO_ACTION",
+          "PHONE_NUMBER",
+          "WHATSAPP_NUMBER",
+          "PAYMENT"
+        ],
+        "show_advanced_rel_options": false,
+        "type": "link",
+        "display_width": null,
+        "default": {
+          "url": {
+            "content_id": null,
+            "type": "EXTERNAL",
+            "href": ""
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        },
+        "help_text": "Where the button goes. The button is hidden while this is empty."
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null,
+    "default": {
+      "button_label": "Chat with us about your website",
+      "button_link": {
+        "url": {
+          "content_id": null,
+          "type": "EXTERNAL",
+          "href": ""
+        },
+        "open_in_new_tab": false,
+        "no_follow": false
+      }
+    },
+    "help_text": "The button only appears once a link is set."
+  }
+]
