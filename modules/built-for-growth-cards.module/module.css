@@ -66,23 +66,34 @@
   text-transform: uppercase;
 }
 
-/* --- HEADING --- */
-.built-for-growth-cards__heading h2 {
+/* --- HEADING ---
+   Same h2 style as the engine-timeline module (mandatory h2): design-locked with !important so the
+   theme cannot restyle it (a theme h2 rule was collapsing the word spaces). Open Sans 800, 40px,
+   0.91, -0.07em, uppercase, heading shadow. The light part is a span at weight 300 with no shadow. */
+.built-for-growth-cards__heading {
   max-width: 882px; /* module-local */
   margin: 0 auto var(--equinet-space-md, 24px);
-  color: var(--equinet-color-heading, #242630);
-  font-family: var(--equinet-font-heading, 'Open Sans', sans-serif);
-  font-size: var(--equinet-fontsize-h2, 40px);
-  font-weight: var(--equinet-fontweight-light, 300);
-  line-height: var(--equinet-lineheight-caps, 0.91);
-  letter-spacing: var(--equinet-letterspacing-caps, -0.07em);
-  text-transform: var(--equinet-text-transform-h2, uppercase);
-  text-align: center;
 }
-.built-for-growth-cards__heading-light { font-weight: var(--equinet-fontweight-light, 300); }
-.built-for-growth-cards__heading-bold {
+.built-for-growth-cards__heading h2 {
+  margin: 0 !important;
+  font-family: var(--equinet-font-heading, 'Open Sans', sans-serif) !important;
+  font-size: var(--equinet-fontsize-h2, 40px);
   font-weight: var(--equinet-fontweight-display, 800);
+  line-height: var(--equinet-lineheight-caps, 0.91) !important;
+  letter-spacing: var(--equinet-letterspacing-caps, -0.07em) !important;
+  word-spacing: normal !important; /* a theme word-spacing would close the gaps between words */
+  text-transform: uppercase !important;
+  font-style: normal !important;
+  text-decoration: none !important;
+  color: var(--equinet-color-heading, #242630);
   text-shadow: var(--equinet-shadow-heading, -2px 2px 4px rgba(0, 0, 0, 0.15));
+  text-align: center;
+  text-wrap: balance;
+}
+.built-for-growth-cards__heading-bold { font-weight: var(--equinet-fontweight-display, 800); }
+.built-for-growth-cards__heading-light {
+  font-weight: var(--equinet-fontweight-light, 300);
+  text-shadow: none; /* the light variant carries no shadow */
 }
 
 /* --- LEAD --- */
