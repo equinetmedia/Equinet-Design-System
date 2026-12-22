@@ -323,6 +323,16 @@ foundations frame (2026-12-17). The plain `.eq-eyebrow` is the default.
 banners, CTA banners and modules carrying exceptional value. On dark grounds
 use `--on-dark`; see `assets/components/README.md`.
 
+**On a pale amber ground the eyebrow is amber** — `--equinet-color-orange--dark`
+(`#D04F14`) on `.eq-eyebrow--solid` or any amber-100 panel (README 10n). It is
+3.72:1, below AA for 12px text, and an owner-accepted exception;
+`--solid-safe` is the compliant form. A module that offers the pill gives the
+editor an on/off toggle, and the pill takes no icon.
+
+**Card content gets one padding value on all four sides** (README 10o): 40px
+for 3-up and tablet, 32px for a 4-up desktop row and phones, with the corner
+icon, number and title aligned to it and 12px between number and title.
+
 **A section that needs depth gets `.eq-surface`**, not a flat fill — an
 off-centre pool of white falling away to `surface--alt`, built in CSS. There
 are four positions. Stacked siblings rotate through them on their own, so

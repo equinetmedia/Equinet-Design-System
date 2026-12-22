@@ -28,6 +28,13 @@ Project. Every entry below represents a manual reconciliation pass — someone
 asked Claude, in that Project, to fold new development work into
 `tokens.css` / `README.md`, then committed the result here.
 
+## 2026-12-21 — Rule 10o: card clear space
+
+Owner instruction, Paul, 2026-12-21, from the built-for-growth-cards module. Card content takes one padding value on
+all four sides: 40px (3-up, tablet) or 32px (4-up desktop, phones); corner icon offsets follow it; 12px between a step
+number and its title. No new tokens. The equinet-layout skill now also states rule 10n (amber eyebrow on a pale amber
+pill) and the editor toggle for the pill.
+
 ## 2026-12-17 — Rule 10n: an eyebrow on light amber is amber
 
 Owner instruction, Paul, 2026-12-17. `.eq-eyebrow--solid` label `#242630` to `amber-600` (3.72:1 on amber-100,
