@@ -35,5 +35,5 @@ New module (replaces nothing). Section with heading, lead, a three-column card g
 
 ## Card marker (revision 5)
 - Module field `card_marker`: **Number** (default), **Icon**, or **Icon + number**. Per-card `card_marker_icon` picks one of 16 built-in Lucide icons (v1.59.0, ISC, vendored in the design system), or **Automatic**, which assigns search, person, flask, rising line, target, compass, layers, lightbulb by card position.
-- Icons are inlined by a HubL macro in `module.html` (no upload, no extra request), 24px, stroke from `--equinet-icon-stroke--substitute`, `aria-hidden` (the card title names the card). Colour follows the number colour and turns amber on hover and focus, like the number.
+- Icons are inlined by a HubL macro in `module.html` (no upload, no extra request), 24px, regular 2px stroke from `--equinet-icon-stroke`, `aria-hidden` (the card title names the card). Colour follows the number colour and turns amber on hover and focus, like the number.
 - The icon shares the number's row height, so the corner dots stay aligned with the marker in all three modes.
