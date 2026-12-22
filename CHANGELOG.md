@@ -49,7 +49,10 @@ supporting detail, one action) and a "Client story cards" section under Cards re
 hover ground, per-client `#F6F5F5`→`#FFFFFF` gradients, the card-heading-styled `<h4>` and its theme lock, the tag pill / plain
 text option, and the hover-only status label. Three module differences from existing rules (hover grow instead of lift, 24px
 padding below 1200px and on phones, a hover-only label) were ruled one-off exceptions for this module by Paul, 2026-12-22, and are recorded under Open decisions, not promoted to rules. The
-equinet-layout skill states 10p. Component inventory now lists `client_stories`. No new tokens; no `bundle.css` change.
+equinet-layout skill states 10p. Component inventory now lists `client_stories`. No new tokens.
+Owner ruling, same day: the teal-50 hover ground and the sector fade-out become shared, opt-in CSS in `components/bundle.css` —
+`.eq-card--tint-hover` and `.eq-card-group--focus` — with eight new checks in `tests/components-test.py` (105 pass). Existing
+cards are unchanged; the default lift stays `translateY(-6px)`.
 Token promotion candidates seen in the module and left for a later decision: card border `#E4E5EA`, card shadow
 `0 10px 24px rgba(36,38,48,.1)`.
 
