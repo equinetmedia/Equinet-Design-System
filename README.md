@@ -596,6 +596,9 @@ hunt for.
   unsupported). Reduced motion removes the transform and the transitions.
 - **Shared CSS:** the teal-50 hover ground and the sector fade-out are the opt-in classes `.eq-card--tint-hover` and
   `.eq-card-group--focus` (see above). The module's own CSS still carries its copy, scoped under its root.
+- **Tokens (2026-12-22):** the 1px card, note-bar and divider line is `--equinet-color-border--soft` (`#E4E5EA`); the resting
+  drop shadow of a bordered card or list is `--equinet-shadow-card--raised` (`0 10px 24px`, navy-tinted at 10%). Both were
+  promoted from the module's local values.
 - **Tags** are `.eq-tag` pills by default (grey or amber per tag, rule 10i). The module also offers **plain text** — "Strategy ·
   Website", highlighted tags in bold — for a calmer card.
 - **A "before this" status label** (here "Before the Engine") shows on the card only on hover or keyboard focus, top left, aligned to
