@@ -34,6 +34,7 @@ AI-generated design**.
 | 10a | **The eyebrow** is `.eq-eyebrow`, **`#242630`** (`--equinet-color-eyebrow`, Figma 2026-12-17). `--solid` (the pale pill) is for hero banners, CTA banners and modules of exceptional value only, and **takes no icon, plain text only**. `--on-dark` is the form for dark grounds. |
 | 10n | **An eyebrow on a light amber ground is amber** — `--equinet-color-orange--dark` (`amber-600`, `#D04F14`), on `.eq-eyebrow--solid` or any amber-100 panel. 3.72:1, below AA for 12px text: an owner-accepted exception. `--solid-safe` (`#242630`) is the compliant form. Other grounds keep `#242630`. |
 | 10o | **Card content gets clear space on all four sides** (IxDF whitespace and proximity). One padding value, held in a custom property: **40px** (`--equinet-space-xl`) for 3-up and tablet, **32px** (`--equinet-space-lg`) for a 4-up desktop row and phones. A corner icon follows it — `top` = padding − 8px (on the number row), `right` = padding − 5px (ink edge meets the text edge). Related items stay close and groups apart: **12px** (`--equinet-space-xs`) between a step number and its title. A fourth card drops the column count or the padding step, never below 32px. |
+| 10p | **A card carries four tiers of information, in this order:** identity (logo and name) → one short description (two lines) → supporting detail (tags, at most one status label) → one action. Past four, the extras compete with the action (NN/g progressive disclosure, IxDF chunking). A fact the section already states once is not repeated loudly on every card: the card gets a quiet cue at most. Supporting detail is quiet — a `.eq-tag` pill, or plain text with middle-dot separators where a group of cards repeats it. See **Client story cards** under Cards. |
 | 11b | **Radial surfaces:** `.eq-surface` — an off-centre white pool falling to `surface--alt`, built in CSS not placed as an SVG. Four positions; siblings rotate through them automatically, an explicit variant always wins, and a module exposes the choice with a `flat` option. Hold the 2:1 axis ratio, keep the centre off 50% 50%, and never pick one at random — a background must render the same tomorrow. `--dark` is a separate signature (inverted polarity, 2.385:1), used sparingly and never automatically; on it, orange fails at 3.08:1 and teal is the one accent that passes. |
 | 11c | **Every page carries the draughtsman's line work on 2–3 sections** — hero, a process section, a reach/results section — matched by subject. Not one, not every one. Copy in the open side of the frame; never behind a stat or chart. |
 | 11a | **Module backgrounds:** `assets/backgrounds/` is draughtsman's line work, placed as a CSS `background-image` — never inlined, never annotated with `data-asset` or `data-role`. Set copy in the open side of the frame; never behind a stat, a chart, or anything to decode. |
@@ -562,6 +563,39 @@ arithmetic against a theme's element rules. `cim-methodology` and
 `plain_hero_banner` predate this pattern and don't have it — worth retrofitting
 rather than treating as optional going forward.
 
+## Client story cards
+
+Added 2026-12-22 from the `client_stories` module (Paul, owner instructions across the build). A sector group is **one card per
+sector** — a common region — headed by a solid navy band that carries a 20px icon and the sector name in eyebrow style (white,
+`--on-dark`). Each sector holds two client cards, so "which sector is this client in?" is answered by enclosure, not by a label to
+hunt for.
+
+- **Client card order** follows rule 10p: logo (transparent ground, no border, centred, 64px tall) → category eyebrow →
+  company name → two-line description → tags → one link. Company name, category and tags sit in separate groups: eyebrow and
+  name 8px apart (one heading group), name to description 12px, description to tags 20px (pills) or 12px (plain text),
+  tags to link 24px.
+- **The company name is an `<h4>`** (it sits under the sector `<h3>`) **styled as the card heading** (`.eq-card__title` recipe:
+  Source Sans Pro 24px/600, `--equinet-lineheight-card-heading`, `--equinet-letterspacing-card-heading`,
+  `--equinet-shadow-heading--h3`). It has no editor field, so every property carries `!important` on the heading and on the
+  anchor inside it — a theme's `<a>` rule would otherwise thin it (rule 10e: level and size are independent). Two lines are reserved
+  for the name and two for the description so the tags and links line up across a row.
+- **Ground:** each client card has its own gradient, `surface--alt` (`#F6F5F5`) to `surface` (`#FFFFFF`) only, in a direction the
+  editor picks; the second client in a sector takes the opposite direction. No tint outside those two colours.
+- **Hover and focus:** the card ground becomes `teal-50` (replacing the gradient), the sector grows `scale(1.02)` and takes
+  `--equinet-shadow-card--hover`, and the link label and arrow turn `amber-600` (about 4.1:1 on teal-50) with an underline as the
+  non-colour cue. On pointer devices the other sectors fade to 0.4 while one is hovered or holds focus (`:has()`; skipped where
+  unsupported). Reduced motion removes the transform and the transitions.
+- **Tags** are `.eq-tag` pills by default (grey or amber per tag, rule 10i). The module also offers **plain text** — "Strategy ·
+  Website", highlighted tags in bold — for a calmer card.
+- **A "before this" status label** (here "Before the Engine") shows on the card only on hover or keyboard focus, top left, aligned to
+  the card's text edge. It is faded, not removed, so screen readers still announce it; the same statement is visible at section
+  level in a note bar. Both the note bar and the label are editor-controlled.
+
+**Where this module differs from a rule — owner-ruled exceptions, not new rules.** The card lift is `translateY(-6px)` (Cards, above);
+this module grows the card instead. Rule 10o's padding floor is 32px; this module uses 24px between 1120–1199px and on phones to
+keep a usable text width. Rule 10d says nothing lives only in hover; the status label does, with the section-level note bar as
+the visible equivalent. All three were ruled one-off exceptions to this module on 2026-12-22 (see **Open decisions**); other modules follow the rules.
+
 ## Backgrounds and parallax
 
 Any module whose background image is configured to cover the entire module or
@@ -1049,7 +1083,7 @@ rather than as code. A build is not finished until it passes:
 
 ## Component inventory
 
-Fourteen modules have shipped on this system. New work is checked against this
+Fifteen modules have shipped on this system. New work is checked against this
 list before a new pattern is proposed, so the system does not accumulate two
 components that do the same job:
 
@@ -1058,7 +1092,8 @@ components that do the same job:
 `workshop_one_column` · `2_column_intelligence_engine_steps` ·
 `2_column_commercial_diagnostics` · `tabbed_navigation` / `tabbed_navigation_v2`
 · `5_column_block_process` · `growth_cards` · `EQ Workshop Hero Banner` ·
-`cim-methodology` (Commercial Intelligence Methodology)
+`cim-methodology` (Commercial Intelligence Methodology) ·
+`client_stories` (sector-grouped client cards, 2026-12-22)
 
 **Verified against actual CSS, as of 2026-09-22:** `cim-methodology`,
 `plain_hero_banner`, `sector-three-column-case-study`, `cagr-four-column`,
@@ -1085,6 +1120,12 @@ patterns generalize past Equinet; its tokens don't belong in this file.
 
 ## Open decisions
 
+- **Ruled 2026-12-22 (Paul): `client_stories` keeps three differences as one-off exceptions, scoped to that module.** They do not
+  become rules and are not to be copied into another module: (1) hover grows the card (`scale(1.02)`) instead of the canonical
+  `translateY(-6px)` lift; (2) 24px card padding between 1120 and 1199px and on phones, under rule 10o's 32px floor; (3) the
+  "Before the Engine" label shows only on hover and keyboard focus, against rule 10d's "nothing lives only in hover" — it stays in
+  the accessibility tree for screen readers and the same statement is visible in the section's note bar. Still unruled: whether
+  the sector fade-out and the teal-50 hover ground become component-level behaviour in `components/bundle.css`.
 - Whether the primary button's universal-inclusion rule should stay absolute
   or narrow to modules whose design includes a CTA. `cagr-four-column` ships
   `.btn-primary` styling with **no button layer anywhere in its Figma comp**,
