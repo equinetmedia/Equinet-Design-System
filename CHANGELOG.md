@@ -34,6 +34,16 @@ First HubSpot module kept in this repo (owner instruction, Paul): `modules/built
 audited (0 blockers), with its README and audit record. `Source Sans 3` fallbacks removed from its CSS per the
 2026-12-17 ruling. Card marker option added: number, icon, or both, with 16 baked-in Lucide icons (vendored set).
 Not yet uploaded to or rendered in HubSpot.
+## 2026-12-22 — Rule 10p: four tiers of card information; client story cards
+
+Owner instruction, Paul, 2026-12-22, from the `client_stories` module. New rule 10p (identity, one short description,
+supporting detail, one action) and a "Client story cards" section under Cards recording the sector-card pattern, the teal-50
+hover ground, per-client `#F6F5F5`→`#FFFFFF` gradients, the card-heading-styled `<h4>` and its theme lock, the tag pill / plain
+text option, and the hover-only status label. Three module differences from existing rules (hover grow instead of lift, 24px
+padding below 1200px and on phones, a hover-only label) were ruled one-off exceptions for this module by Paul, 2026-12-22, and are recorded under Open decisions, not promoted to rules. The
+equinet-layout skill states 10p. Component inventory now lists `client_stories`. No new tokens; no `bundle.css` change.
+Token promotion candidates seen in the module and left for a later decision: card border `#E4E5EA`, card shadow
+`0 10px 24px rgba(36,38,48,.1)`.
 
 ## 2026-12-21 — Rule 10o: card clear space
 

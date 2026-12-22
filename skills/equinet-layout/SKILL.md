@@ -333,6 +333,12 @@ editor an on/off toggle, and the pill takes no icon.
 for 3-up and tablet, 32px for a 4-up desktop row and phones, with the corner
 icon, number and title aligned to it and 12px between number and title.
 
+**A card carries four tiers, in order** (README 10p): identity (logo, name) → a two-line description → supporting detail
+(tags, at most one status label) → one action. If a card feels crowded, cut or quieten the supporting detail first — tags
+become plain text with middle-dot separators, a statement the section already makes is not repeated on every card. A group of
+sector cards is one card per sector under a navy heading band, client cards inside it, each with its own
+`#F6F5F5`→`#FFFFFF` gradient (README "Client story cards").
+
 **A section that needs depth gets `.eq-surface`**, not a flat fill — an
 off-centre pool of white falling away to `surface--alt`, built in CSS. There
 are four positions. Stacked siblings rotate through them on their own, so
