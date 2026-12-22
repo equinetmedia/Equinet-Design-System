@@ -532,6 +532,15 @@ names it as such in its own code comment, tracing it back to `growth_cards`.
 outlier: it's how one module happens to work, not an equally valid second
 pattern to choose between.
 
+**Two opt-in card behaviours (2026-12-22, from `client_stories`, owner ruling).** Neither is on by default, so no existing card
+changes. `.eq-card--tint-hover` gives a **linked** card the `teal-50` ground on hover and keyboard focus, in place of the default
+white and over any gradient it carries — useful on a pale ground, where white is invisible. `.eq-card-group--focus`, on the
+**container** of a set of cards, fades the other cards to 0.4 while one linked card is hovered or focused; fine pointers only
+(touch has no hover), skipped where `:has()` is unsupported, opacity only. Both keep the "only a linked card responds" promise,
+and both take effect under reduced motion (tint and fade are feedback, not movement). Use them together on a group of linked
+cards; neither replaces the `translateY(-6px)` lift, which stays the default (the `client_stories` module's own grow-on-hover is
+its one-off exception).
+
 **Card shadow blur is 5px, not 10px.** `tokens.css` and `cagr-four-column`
 both use `1px 1px 5px 0px rgba(0,0,0,.13)`, correctly bound through
 `var(--equinet-shadow-card, …)`. `cim-methodology`'s `10px` blur is a
@@ -585,6 +594,8 @@ hunt for.
   `--equinet-shadow-card--hover`, and the link label and arrow turn `amber-600` (about 4.1:1 on teal-50) with an underline as the
   non-colour cue. On pointer devices the other sectors fade to 0.4 while one is hovered or holds focus (`:has()`; skipped where
   unsupported). Reduced motion removes the transform and the transitions.
+- **Shared CSS:** the teal-50 hover ground and the sector fade-out are the opt-in classes `.eq-card--tint-hover` and
+  `.eq-card-group--focus` (see above). The module's own CSS still carries its copy, scoped under its root.
 - **Tags** are `.eq-tag` pills by default (grey or amber per tag, rule 10i). The module also offers **plain text** — "Strategy ·
   Website", highlighted tags in bold — for a calmer card.
 - **A "before this" status label** (here "Before the Engine") shows on the card only on hover or keyboard focus, top left, aligned to
@@ -1124,8 +1135,9 @@ patterns generalize past Equinet; its tokens don't belong in this file.
   become rules and are not to be copied into another module: (1) hover grows the card (`scale(1.02)`) instead of the canonical
   `translateY(-6px)` lift; (2) 24px card padding between 1120 and 1199px and on phones, under rule 10o's 32px floor; (3) the
   "Before the Engine" label shows only on hover and keyboard focus, against rule 10d's "nothing lives only in hover" — it stays in
-  the accessibility tree for screen readers and the same statement is visible in the section's note bar. Still unruled: whether
-  the sector fade-out and the teal-50 hover ground become component-level behaviour in `components/bundle.css`.
+  the accessibility tree for screen readers and the same statement is visible in the section's note bar. The sector fade-out
+  and the teal-50 hover ground were ruled shared component CSS the same day: `.eq-card-group--focus` and `.eq-card--tint-hover` in
+  `components/bundle.css` (see **Cards**).
 - Whether the primary button's universal-inclusion rule should stay absolute
   or narrow to modules whose design includes a CTA. `cagr-four-column` ships
   `.btn-primary` styling with **no button layer anywhere in its Figma comp**,

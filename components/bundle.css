@@ -684,6 +684,47 @@
   .eq-card:has(.eq-card__link:focus-visible) { transform: none; }
 }
 
+/* ----------------------------------------------------------------------------
+   CARD — tinted hover ground, .eq-card--tint-hover
+   Added 2026-12-22 from the client_stories module (owner ruling, Paul).
+   A linked card takes the teal-50 ground on hover and keyboard focus, in place
+   of the default full white (and over any gradient the card carries, so the
+   change is visible on a pale ground where white is not). Same promise rule as
+   the shadow: only a card that contains .eq-card__link responds. A colour
+   change is feedback, not movement, so it holds under reduced motion.
+   ---------------------------------------------------------------------------- */
+.eq-card.eq-card--tint-hover:has(.eq-card__link):hover,
+.eq-card.eq-card--tint-hover:has(.eq-card__link:focus-visible) {
+  background-image: none;
+  background-color: var(--equinet-color-teal-50, #F1FAFA);
+}
+
+/* ----------------------------------------------------------------------------
+   CARD GROUP — focus mode, .eq-card-group--focus
+   Added 2026-12-22 from the client_stories module (owner ruling, Paul).
+   On the container of a set of cards: while one linked card is hovered or holds
+   keyboard focus, its sibling cards fade to 0.4 so the eye stays on it. Fine
+   pointers only (a touch screen has no real hover, so nothing would ever
+   un-fade) and a browser without :has() simply skips it. :has() cannot nest,
+   so "a linked card" is written as a hovered card that contains the link. Opacity is the only
+   property changed. Under reduced motion it still applies, but instantly.
+   ---------------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  .eq-card-group--focus:has(> .eq-card:hover .eq-card__link, > .eq-card .eq-card__link:focus-visible)
+    > .eq-card:not(:hover, :has(.eq-card__link:focus-visible)) {
+    opacity: 0.4;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eq-card-group--focus > .eq-card {
+    transition:
+      transform var(--equinet-motion-duration--slow, 0.6s) var(--equinet-motion-ease, ease-in-out),
+      box-shadow var(--equinet-motion-duration--slow, 0.6s) var(--equinet-motion-ease, ease-in-out),
+      background-color var(--equinet-motion-duration--slow, 0.6s) var(--equinet-motion-ease, ease-in-out),
+      opacity var(--equinet-motion-duration, 0.3s) var(--equinet-motion-ease, ease-in-out);
+  }
+}
+
 
 /* ============================================================================
    FAQ ACCORDION — .eq-faq
