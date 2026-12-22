@@ -12,7 +12,9 @@ stagger delay; linked cards lift 6px on hover and keyboard focus, unlinked
 cards don't; collapsed FAQ answers stay in the document; the accordion opens
 through intermediate heights; Enter and Space toggle it; assistive tech hears
 expanded true/false; the FAQPage JSON-LD matches the visible questions; and
-reduced motion removes all movement while keeping feedback.
+reduced motion removes all movement while keeping feedback; and the opt-in
+.eq-card--tint-hover ground and .eq-card-group--focus sibling fade (hover, keyboard,
+touch, reduced motion).
 """
 import os, re, json, tempfile
 REPO=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -61,6 +63,15 @@ page=f"""<!doctype html><html><head><meta charset="utf-8">
 <p class="eq-eyebrow" id="ebp">Why HubSpot</p><p class="eq-eyebrow eq-eyebrow--solid" id="ebs"><span class="eq-eyebrow__icon" id="ebsIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></svg></span>Why HubSpot</p><p class="eq-eyebrow eq-eyebrow--solid eq-eyebrow--solid-safe" id="ebsafe">Why HubSpot</p><div class="row" id="row">{card(1)}{card(2)}{card(3,link=False)}</div>
 <section class="faq" aria-labelledby="faqh"><h2 id="faqh">FREQUENTLY ASKED QUESTIONS</h2><div class="eq-faq" id="faq">{items}</div></section>
 <script type="application/ld+json">{ld}</script><div class="spacer"></div>__JS__</body></html>"""
+grp=f"""<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="file://{REPO}/tokens.css"><link rel="stylesheet" href="file://{REPO}/components/bundle.css">
+<style>body{{margin:0;font-family:sans-serif}}.g{{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:40px}}.gr-grad{{background-image:linear-gradient(180deg,#F6F5F5,#FFFFFF)}}</style></head>
+<body><div class="g eq-card-group--focus" id="grp">
+<article class="eq-card eq-card--tint-hover gr-grad" id="g1"><h3 class="eq-card__title"><a class="eq-card__link" href="#a">One</a></h3></article>
+<article class="eq-card eq-card--tint-hover" id="g2"><h3 class="eq-card__title"><a class="eq-card__link" href="#b">Two</a></h3></article>
+<article class="eq-card eq-card--tint-hover" id="g3"><h3 class="eq-card__title">Three, no link</h3></article>
+</div></body></html>"""
+open(os.path.join(TMP,'group.html'),'w').write(grp)
 open(os.path.join(TMP,'static.html'),'w').write(page.replace('__JS__',''))
 open(os.path.join(TMP,'motion.html'),'w').write(page.replace('__JS__',f'<script src="file://{REPO}/components/motion.js"></script>'))
 from playwright.sync_api import sync_playwright
@@ -380,6 +391,29 @@ with sync_playwright() as p:
     ok("C6 reduced motion: no lift, but shadow feedback remains", pg.evaluate(TY,'#card1')==0 and '34px' in pg.evaluate("getComputedStyle(document.querySelector('#card1')).boxShadow"))
     pg.evaluate("document.getElementById('faq').scrollIntoView()"); pg.click('.eq-faq__question')
     ok("F7 reduced motion: FAQ opens instantly", pg.evaluate("document.querySelector('.eq-faq__item').open"))
+    c.close()
+    # ---------- tinted hover ground and group focus mode (added 2026-12-22)
+    OP="(s)=>getComputedStyle(document.querySelector(s)).opacity"
+    BG="(s)=>getComputedStyle(document.querySelector(s)).backgroundColor"
+    c=b.new_context(viewport={'width':1200,'height':800}); pg=c.new_page(); pg.goto('file://'+TMP+'/group.html'); pg.wait_for_timeout(200)
+    ok("GR1 at rest: every card fully opaque", all(pg.evaluate(OP,s)=='1' for s in ('#g1','#g2','#g3')))
+    pg.hover('#g1'); pg.wait_for_timeout(700)
+    ok("GR2 hover: linked card takes teal-50 and drops its gradient", pg.evaluate(BG,'#g1')=='rgb(241, 250, 250)' and pg.evaluate("getComputedStyle(document.querySelector('#g1')).backgroundImage")=='none', pg.evaluate(BG,'#g1'))
+    ok("GR3 hover: siblings fade to 0.4, hovered card stays at 1", pg.evaluate(OP,'#g1')=='1' and pg.evaluate(OP,'#g2')=='0.4' and pg.evaluate(OP,'#g3')=='0.4')
+    pg.mouse.move(2,2); pg.wait_for_timeout(700)
+    ok("GR4 pointer leaves: all cards back to 1", all(pg.evaluate(OP,s)=='1' for s in ('#g1','#g2','#g3')))
+    pg.hover('#g3'); pg.wait_for_timeout(700)
+    ok("GR5 an unlinked card makes no promise: no tint, no fading of siblings", pg.evaluate(BG,'#g3')!='rgb(241, 250, 250)' and pg.evaluate(OP,'#g1')=='1' and pg.evaluate(OP,'#g2')=='1')
+    pg.mouse.move(2,2); pg.keyboard.press('Tab'); pg.wait_for_timeout(700)
+    ok("GR6 keyboard focus gives the same tint and fade as hover", pg.evaluate(BG,'#g1')=='rgb(241, 250, 250)' and pg.evaluate(OP,'#g2')=='0.4')
+    c.close()
+    c=b.new_context(viewport={'width':1200,'height':800},has_touch=True,is_mobile=True); pg=c.new_page(); pg.goto('file://'+TMP+'/group.html'); pg.wait_for_timeout(200)
+    pg.evaluate("document.querySelector('#g1 .eq-card__link').focus()"); pg.wait_for_timeout(400)
+    ok("GR7 touch device: the fade is not applied", pg.evaluate(OP,'#g2')=='1')
+    c.close()
+    c=b.new_context(reduced_motion='reduce',viewport={'width':1200,'height':800}); pg=c.new_page(); pg.goto('file://'+TMP+'/group.html'); pg.wait_for_timeout(200)
+    pg.hover('#g1'); pg.wait_for_timeout(100)
+    ok("GR8 reduced motion: tint and fade apply at once, with no transition", pg.evaluate(BG,'#g1')=='rgb(241, 250, 250)' and pg.evaluate(OP,'#g2')=='0.4')
     c.close(); b.close()
 print(f"\n{sum(R.values())}/{len(R)} passed")
 
