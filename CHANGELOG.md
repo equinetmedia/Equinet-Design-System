@@ -28,6 +28,13 @@ Project. Every entry below represents a manual reconciliation pass — someone
 asked Claude, in that Project, to fold new development work into
 `tokens.css` / `README.md`, then committed the result here.
 
+## 2026-12-22 — modules/: built-for-growth-cards
+
+First HubSpot module kept in this repo (owner instruction, Paul): `modules/built-for-growth-cards.module`. Token-only,
+audited (0 blockers), with its README and audit record. `Source Sans 3` fallbacks removed from its CSS per the
+2026-12-17 ruling. Card marker option added: number, icon, or both, with 16 baked-in Lucide icons (vendored set).
+Not yet uploaded to or rendered in HubSpot.
+
 ## 2026-12-21 — Rule 10o: card clear space
 
 Owner instruction, Paul, 2026-12-21, from the built-for-growth-cards module. Card content takes one padding value on
