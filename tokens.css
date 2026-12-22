@@ -862,4 +862,14 @@
      ========================================================================== */
   --equinet-color-eyebrow:            var(--equinet-color-heading); /* #242630 · was orange */
   --equinet-lineheight-card-heading:  1.2;  /* card and sub headings */
+
+  /* ==========================================================================
+     CARD BORDER AND RAISED SHADOW · client_stories · 2026-12-22
+     Promoted from module-local values (owner ruling, Paul, 2026-12-22). Additive only.
+     Both were measured from the client-stories 1440px comp. The nearest existing tokens
+     differ: night-200 is #E8EAED, and --equinet-shadow-card--hover is a 34px, 7% shadow.
+     ========================================================================== */
+  --equinet-color-border--soft:  #E4E5EA;  /* rgb(228,229,234) · hairline on a white card, note bar and row dividers · client_stories */
+  --equinet-shadow-card--raised: 0 10px 24px 0 rgba(36, 38, 48, 0.1);
+                                           /* resting drop shadow of a bordered card or list, navy-tinted (rgba 36,38,48,.1), offset 0 / 10px, blur 24px · client_stories */
 }
