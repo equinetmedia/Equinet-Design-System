@@ -196,7 +196,7 @@
   width: var(--equinet-space-md, 24px);
   height: var(--equinet-space-md, 24px);
   margin-block: calc(-1 * var(--equinet-space-3xs, 4px));
-  stroke-width: var(--equinet-icon-stroke, 2); /* regular weight, same as Equinet's own icons */
+  stroke-width: var(--equinet-icon-stroke--substitute, 1);
 }
 .built-for-growth-cards__card-number {
   font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
