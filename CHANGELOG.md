@@ -28,6 +28,14 @@ Project. Every entry below represents a manual reconciliation pass — someone
 asked Claude, in that Project, to fold new development work into
 `tokens.css` / `README.md`, then committed the result here.
 
+## 2026-12-22 — Two tokens promoted: `--equinet-color-border--soft`, `--equinet-shadow-card--raised`
+
+Owner instruction, Paul, 2026-12-22. The two promotion candidates logged from `client_stories`. Additive; no existing value
+changed. `--equinet-color-border--soft` `#E4E5EA` (the nearest existing token, night-200, is `#E8EAED`; no value duplicate).
+`--equinet-shadow-card--raised` `0 10px 24px 0 rgba(36,38,48,.1)` (no existing shadow matches). `tokens.json` rebuilt. The
+`client_stories` module now references both tokens, keeping its literals as fallbacks. `check-deployed-tokens.py` not run: it
+compares the live HubSpot copy, so run it after `tokens.css` is uploaded to the theme.
+
 ## 2026-12-22 — modules/: built-for-growth-cards
 
 First HubSpot module kept in this repo (owner instruction, Paul): `modules/built-for-growth-cards.module`. Token-only,
