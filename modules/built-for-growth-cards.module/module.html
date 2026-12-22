@@ -1,4 +1,24 @@
 {{ require_css(get_asset_url("/modules/tokens.css")) }}
+{# Baked-in marker icons: Lucide v1.59.0 (ISC), vendored in the Equinet design system (assets/icons/lucide).
+   Stroke weight comes from module.css (--equinet-icon-stroke--substitute). Decorative: hidden from assistive tech. #}
+{% macro marker_icon(key) %}<svg class="built-for-growth-cards__marker-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{% if key == 'search' %}<!-- lucide/search --><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" />
+{% elif key == 'user-check' %}<!-- lucide/user-check --><path d="m16 11 2 2 4-4" /> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" />
+{% elif key == 'flask-conical' %}<!-- lucide/flask-conical --><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" />
+{% elif key == 'trending-up' %}<!-- lucide/trending-up --><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" />
+{% elif key == 'target' %}<!-- lucide/target --><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" />
+{% elif key == 'compass' %}<!-- lucide/compass --><circle cx="12" cy="12" r="10" /> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
+{% elif key == 'layers' %}<!-- lucide/layers --><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+{% elif key == 'lightbulb' %}<!-- lucide/lightbulb --><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" />
+{% elif key == 'shield-check' %}<!-- lucide/shield-check --><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" />
+{% elif key == 'bot' %}<!-- lucide/bot --><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" />
+{% elif key == 'rocket' %}<!-- lucide/rocket --><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" />
+{% elif key == 'repeat' %}<!-- lucide/repeat --><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+{% elif key == 'handshake' %}<!-- lucide/handshake --><path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" />
+{% elif key == 'workflow' %}<!-- lucide/workflow --><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" />
+{% elif key == 'gauge' %}<!-- lucide/gauge --><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+{% elif key == 'clipboard-check' %}<!-- lucide/clipboard-check --><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" />
+{% endif %}</svg>{% endmacro %}
 {#
   built-for-growth-cards: intro + three-column card grid + CTA.
   Static styles live in module.css and consume tokens.css (--equinet-*).
@@ -7,6 +27,8 @@
 {% if module.show_section %}
 {% set headingId = name ~ "-heading" %}
 {% set cardCount = module.cards|length %}
+{% set markerStyle = module.card_marker or 'number' %}
+{% set autoIcons = ['search', 'user-check', 'flask-conical', 'trending-up', 'target', 'compass', 'layers', 'lightbulb'] %}
 {% set hasHeading = module.show_heading and (module.heading_bold or module.heading_light) %}
 {% set hasBgImage = module.style.show_background_image and module.style.background_image.src %}
 {% set parallax = hasBgImage and module.style.background_parallax %}
@@ -64,8 +86,18 @@
             </svg>
           </div>
 
-          {% if item.card_show_number and item.card_number %}
-          <div class="built-for-growth-cards__card-number">{{ item.card_number }}</div>
+          {# Marker: number, baked-in icon, or both (module setting). The icon is decorative: the title names the card. #}
+          {% set showNumber = markerStyle != 'icon' and item.card_show_number and item.card_number %}
+          {% set showIcon = markerStyle != 'number' %}
+          {% if showNumber or showIcon %}
+          <div class="built-for-growth-cards__card-marker">
+            {% if showIcon %}
+            {% set iconKey = item.card_marker_icon %}
+            {% if not iconKey or iconKey == 'auto' %}{% set iconKey = autoIcons[loop.index0 % (autoIcons|length)] %}{% endif %}
+            {{ marker_icon(iconKey) }}
+            {% endif %}
+            {% if showNumber %}<span class="built-for-growth-cards__card-number">{{ item.card_number }}</span>{% endif %}
+          </div>
           {% endif %}
 
           <div class="built-for-growth-cards__card-title">

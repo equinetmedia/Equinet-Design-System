@@ -526,7 +526,7 @@
     "type": "text",
     "display_width": null,
     "default": "Our process",
-    "help_text": "2–3 words, shown in uppercase. Plain text only."
+    "help_text": "2\u20133 words, shown in uppercase. Plain text only."
   },
   {
     "name": "show_heading",
@@ -602,6 +602,31 @@
     "help_text": "Short intro paragraph under the heading (about 150 characters works best)."
   },
   {
+    "name": "card_marker",
+    "label": "Card Marker",
+    "required": false,
+    "locked": false,
+    "display": "select",
+    "choices": [
+      [
+        "number",
+        "Number"
+      ],
+      [
+        "icon",
+        "Icon"
+      ],
+      [
+        "both",
+        "Icon + number"
+      ]
+    ],
+    "type": "choice",
+    "display_width": null,
+    "default": "number",
+    "help_text": "What marks each card: the step number, a built-in icon, or both. Pick each card's icon inside its settings below."
+  },
+  {
     "name": "cards",
     "label": "Cards",
     "required": false,
@@ -675,6 +700,87 @@
         "display_width": null,
         "default": "01",
         "help_text": "Step number, e.g. 01."
+      },
+      {
+        "name": "card_marker_icon",
+        "label": "Marker Icon",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          [
+            "auto",
+            "Automatic (by card position)"
+          ],
+          [
+            "search",
+            "Search (diagnose, discover)"
+          ],
+          [
+            "user-check",
+            "Person approved (people in control)"
+          ],
+          [
+            "flask-conical",
+            "Flask (test, run it first)"
+          ],
+          [
+            "trending-up",
+            "Rising line (compounding, growth)"
+          ],
+          [
+            "target",
+            "Target (goal, focus)"
+          ],
+          [
+            "compass",
+            "Compass (direction, strategy)"
+          ],
+          [
+            "layers",
+            "Layers (system, stack)"
+          ],
+          [
+            "lightbulb",
+            "Lightbulb (idea, insight)"
+          ],
+          [
+            "shield-check",
+            "Shield (governed, assured)"
+          ],
+          [
+            "bot",
+            "Robot (AI, automation)"
+          ],
+          [
+            "rocket",
+            "Rocket (launch)"
+          ],
+          [
+            "repeat",
+            "Repeat (cycle, loop)"
+          ],
+          [
+            "handshake",
+            "Handshake (partnership)"
+          ],
+          [
+            "workflow",
+            "Workflow (process, steps)"
+          ],
+          [
+            "gauge",
+            "Gauge (measure, performance)"
+          ],
+          [
+            "clipboard-check",
+            "Checklist (review, sign-off)"
+          ]
+        ],
+        "type": "choice",
+        "display_width": null,
+        "default": "auto",
+        "help_text": "Shown when Card Marker is Icon or Icon + number. Automatic gives each card a different icon in order: search, person, flask, rising line, target, compass, layers, lightbulb."
       },
       {
         "id": "cc15f539-1a65-b5e1-5d8b-f0475f72c2a0",

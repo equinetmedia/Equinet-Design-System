@@ -182,16 +182,29 @@
 }
 
 /* --- CARD TYPOGRAPHY --- */
-.built-for-growth-cards__card-number {
+.built-for-growth-cards__card-marker {
+  display: flex;
+  align-items: center;
+  gap: var(--equinet-space-2xs, 8px);
   margin: 0 0 var(--equinet-space-xs, 12px);
+  color: var(--built-for-growth-cards-number-color, var(--equinet-color-navy, #00426C));
+  transition: color var(--equinet-motion-duration, 0.3s) var(--equinet-motion-ease, ease-in-out);
+}
+/* The 24px icon shares the number's row height (negative block margin), so the corner dots stay aligned. */
+.built-for-growth-cards__marker-icon {
+  flex: none;
+  width: var(--equinet-space-md, 24px);
+  height: var(--equinet-space-md, 24px);
+  margin-block: calc(-1 * var(--equinet-space-3xs, 4px));
+  stroke-width: var(--equinet-icon-stroke--substitute, 1);
+}
+.built-for-growth-cards__card-number {
   font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
   font-size: var(--equinet-fontsize-small, 14px);
   font-weight: var(--equinet-fontweight-semibold, 600);
   line-height: 1.2; /* module-local */
   letter-spacing: var(--equinet-letterspacing-kicker--lg, 0.1em);
-  color: var(--built-for-growth-cards-number-color, var(--equinet-color-navy, #00426C));
   text-transform: uppercase;
-  transition: color var(--equinet-motion-duration, 0.3s) var(--equinet-motion-ease, ease-in-out);
 }
 .built-for-growth-cards__card-title h3 {
   display: flex;
@@ -258,8 +271,8 @@
   color: var(--equinet-color-surface, #FFFFFF);
 }
 /* number: amber-300 (5.0:1 on navy); amber-400 would be 4.2:1, short of 4.5:1 for 14px text */
-.built-for-growth-cards__card:hover .built-for-growth-cards__card-number,
-.built-for-growth-cards__card:focus-within .built-for-growth-cards__card-number {
+.built-for-growth-cards__card:hover .built-for-growth-cards__card-marker,
+.built-for-growth-cards__card:focus-within .built-for-growth-cards__card-marker {
   color: var(--equinet-color-amber-300, #F79D72);
 }
 .built-for-growth-cards__card:hover .built-for-growth-cards__title-icon svg,
