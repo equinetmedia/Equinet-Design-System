@@ -1,0 +1,408 @@
+/* built-for-growth-cards — static styles. Every value comes from tokens.css
+   (--equinet-*). Per-instance values (background, padding, colours) are
+   emitted by module.html. Values left literal are module-local, see notes. */
+
+/* --- STRUCTURE --- */
+.built-for-growth-cards {
+  position: relative;
+  isolation: isolate; /* keeps the background layers above the section background, below content */
+  overflow: hidden;   /* fallback */
+  overflow: clip;     /* clips the oversized parallax layer without creating a scroll container */
+}
+.built-for-growth-cards__inner {
+  box-sizing: border-box;
+  max-width: calc(1100px + 2 * var(--equinet-space-md, 24px)); /* 1100px content width, module-local */
+  margin: 0 auto;
+  padding-inline: var(--equinet-space-md, 24px);
+}
+.built-for-growth-cards__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+/* --- BACKGROUND IMAGE LAYER + PARALLAX ---
+   Paint order: section fill (colour / gradient, set in module.html) -> image layer -> overlay -> content.
+   The image sits on its own layer. With parallax on, the layer is taller than the
+   section and module.js shifts it on scroll so it moves slower than the content.
+   Without JS (or with reduced motion) it simply stays put, still covering the section. */
+.built-for-growth-cards__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+.built-for-growth-cards__bg--parallax {
+  inset: calc(-1 * var(--built-for-growth-cards-travel, 20%)) 0;
+  will-change: transform;
+}
+.built-for-growth-cards__bg--subtle { --built-for-growth-cards-travel: 10%; }
+.built-for-growth-cards__bg--medium { --built-for-growth-cards-travel: 20%; }
+.built-for-growth-cards__bg--strong { --built-for-growth-cards-travel: 30%; }
+
+.built-for-growth-cards__sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* --- PENCIL EYEBROW ---
+   Pale amber pill with amber text (the design system's pencil-bar label). Text is the
+   darker amber (3.7:1 on the pill): the standard amber is only 2.9:1, see AUDIT. */
+.built-for-growth-cards__eyebrow {
+  display: block;
+  width: fit-content;
+  margin: 0 auto var(--equinet-space-xl, 40px);
+  padding: var(--equinet-scale-100, 4px) calc(var(--equinet-space-sm, 16px) - 0.2em) var(--equinet-scale-100, 4px) var(--equinet-space-sm, 16px); /* right side offsets the trailing letter-spacing so the label is optically centred */
+  border-radius: var(--equinet-radius-pill, 8px);
+  background-color: var(--equinet-color-orange--pale, #FCE9E0);
+  color: var(--equinet-color-orange--dark, #D04F14);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
+  font-size: var(--equinet-fontsize-kicker, 12px);
+  font-weight: var(--equinet-fontweight-kicker, 700);
+  letter-spacing: var(--equinet-letterspacing-kicker, 0.2em);
+  line-height: 21px; /* Figma eyebrow-fontstyle 851:7537 */
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* --- HEADING ---
+   Same h2 style as the engine-timeline module (mandatory h2): design-locked with !important so the
+   theme cannot restyle it (a theme h2 rule was collapsing the word spaces). Open Sans 800, 40px,
+   0.91, -0.07em, uppercase, heading shadow. The light part is a span at weight 300 with no shadow. */
+.built-for-growth-cards__heading {
+  max-width: 882px; /* module-local */
+  margin: 0 auto var(--equinet-space-md, 24px);
+}
+.built-for-growth-cards__heading h2 {
+  margin: 0 !important;
+  font-family: var(--equinet-font-heading, 'Open Sans', sans-serif) !important;
+  font-size: var(--equinet-fontsize-h2, 40px);
+  font-weight: var(--equinet-fontweight-display, 800);
+  line-height: var(--equinet-lineheight-caps, 0.91) !important;
+  letter-spacing: var(--equinet-letterspacing-caps, -0.07em) !important;
+  word-spacing: normal !important; /* a theme word-spacing would close the gaps between words */
+  text-transform: uppercase !important;
+  font-style: normal !important;
+  text-decoration: none !important;
+  color: var(--equinet-color-heading, #242630);
+  text-shadow: var(--equinet-shadow-heading, -2px 2px 4px rgba(0, 0, 0, 0.15));
+  text-align: center;
+  text-wrap: balance;
+}
+.built-for-growth-cards__heading-bold { font-weight: var(--equinet-fontweight-display, 800); }
+.built-for-growth-cards__heading-light {
+  font-weight: var(--equinet-fontweight-light, 300);
+  text-shadow: none; /* the light variant carries no shadow */
+}
+
+/* --- LEAD --- */
+.built-for-growth-cards .built-for-growth-cards__lead p {
+  max-width: 882px; /* module-local */
+  margin: 0 auto var(--equinet-space-md, 24px);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
+  font-size: var(--equinet-fontsize-lead, 20px);
+  font-style: var(--equinet-fontstyle-lead, italic);
+  font-weight: var(--equinet-fontweight-body, 400);
+  color: var(--built-for-growth-cards-lead-color, var(--equinet-color-navy, #00426C));
+  line-height: var(--equinet-lineheight-lead, 1.3);
+  text-align: center;
+}
+
+/* --- CARD GRID --- */
+.built-for-growth-cards__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch; /* equal-height cards */
+  gap: var(--equinet-space-lg, 32px);
+  margin: var(--equinet-space-2xl, 48px) 0 0;
+}
+.built-for-growth-cards__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 calc((100% - 2 * var(--equinet-space-lg, 32px)) / 3);
+  border-radius: var(--equinet-border-radius-lg, 8px);
+  transform: translateY(0);
+  transition: transform var(--equinet-motion-duration, 0.3s) var(--equinet-motion-ease, ease-in-out),
+              box-shadow var(--equinet-motion-duration, 0.3s) var(--equinet-motion-ease, ease-in-out);
+}
+
+/* --- CARD IMAGE --- */
+.built-for-growth-cards__card-image {
+  flex-shrink: 0;
+  overflow: hidden;
+  border-top-left-radius: var(--equinet-border-radius-lg, 8px);
+  border-top-right-radius: var(--equinet-border-radius-lg, 8px);
+}
+.built-for-growth-cards__card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform var(--equinet-motion-duration, 0.3s) var(--equinet-motion-ease, ease-in-out);
+}
+
+/* --- CARD BODY ---
+   The hover colour is the base background; the resting gradient sits on a
+   ::before layer that fades out on hover/focus (gradients cannot transition). */
+.built-for-growth-cards__card-body {
+  position: relative;
+  z-index: 1;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  /* Clear space: one padding value on every side (40px; 32px for four cards and phones),
+     so the content never feels tight against the card edge. */
+  --built-for-growth-cards-pad: var(--equinet-space-xl, 40px);
+  padding: var(--built-for-growth-cards-pad);
+  border-bottom-left-radius: var(--equinet-border-radius-lg, 8px);
+  border-bottom-right-radius: var(--equinet-border-radius-lg, 8px);
+  background-color: var(--equinet-color-navy, #00426C);
+}
+.built-for-growth-cards__card-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--equinet-color-surface--alt, #F6F5F5) 0%, var(--equinet-color-surface, #FFFFFF) 100%);
+  opacity: 1;
+  transition: opacity var(--equinet-motion-duration, 0.3s) var(--equinet-motion-ease, ease-in-out);
+}
+.built-for-growth-cards__card.built-for-growth-cards__card--no-image .built-for-growth-cards__card-body {
+  border-radius: var(--equinet-border-radius-lg, 8px);
+}
+
+/* --- CORNER ICON (decorative) --- */
+.built-for-growth-cards__card-icon {
+  position: absolute;
+  top: calc(var(--built-for-growth-cards-pad, 40px) - 8px);   /* dots line up with the number row */
+  right: calc(var(--built-for-growth-cards-pad, 40px) - 5px); /* dots' ink edge lines up with the text edge */
+  width: var(--equinet-space-lg, 32px);
+  height: var(--equinet-space-lg, 32px);
+  z-index: 5;
+}
+.built-for-growth-cards__card-icon svg { display: block; }
+.built-for-growth-cards__card-icon svg path {
+  fill: var(--equinet-icon-primary, #242630);
+  transition: fill var(--equinet-motion-duration, 0.3s) var(--equinet-motion-ease, ease-in-out);
+}
+
+/* --- CARD TYPOGRAPHY --- */
+.built-for-growth-cards__card-marker {
+  display: flex;
+  align-items: center;
+  gap: var(--equinet-space-2xs, 8px);
+  margin: 0 0 var(--equinet-space-xs, 12px);
+  color: var(--built-for-growth-cards-number-color, var(--equinet-color-navy, #00426C));
+  transition: color var(--equinet-motion-duration, 0.3s) var(--equinet-motion-ease, ease-in-out);
+}
+/* The 24px icon shares the number's row height (negative block margin), so the corner dots stay aligned. */
+.built-for-growth-cards__marker-icon {
+  flex: none;
+  width: var(--equinet-space-md, 24px);
+  height: var(--equinet-space-md, 24px);
+  margin-block: calc(-1 * var(--equinet-space-3xs, 4px));
+  stroke-width: var(--equinet-icon-stroke--substitute, 1);
+}
+.built-for-growth-cards__card-number {
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
+  font-size: var(--equinet-fontsize-small, 14px);
+  font-weight: var(--equinet-fontweight-semibold, 600);
+  line-height: 1.2; /* module-local */
+  letter-spacing: var(--equinet-letterspacing-kicker--lg, 0.1em);
+  text-transform: uppercase;
+}
+.built-for-growth-cards__card-title h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--equinet-space-xs, 12px);
+  min-height: calc(2 * var(--equinet-lineheight-card-heading, 0.9) * 1em); /* room for two lines so cards align */
+  margin: 0 0 var(--equinet-space-sm, 16px);
+  color: var(--equinet-color-heading, #242630);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
+  font-size: var(--equinet-fontsize-card-heading, 24px);
+  font-weight: var(--equinet-fontweight-semibold, 600);
+  line-height: var(--equinet-lineheight-card-heading, 0.9);
+  letter-spacing: var(--equinet-letterspacing-card-heading, -0.01em);
+  text-shadow: var(--equinet-shadow-heading--h3, -1px 1px 1px rgba(0, 0, 0, 0.15));
+  text-wrap: balance;
+  transition: color var(--equinet-motion-duration, 0.3s) var(--equinet-motion-ease, ease-in-out);
+}
+.built-for-growth-cards__card-text p {
+  margin: 0;
+  color: var(--equinet-color-body, #3B3F51);
+  font-feature-settings: "onum" 1, "pnum" 1; /* Figma body-fontstyle */
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
+  font-size: var(--equinet-fontsize-body, 16px);
+  font-weight: var(--equinet-fontweight-body, 400);
+  line-height: var(--equinet-lineheight-body, 1.4);
+  text-wrap: balance;
+  transition: color var(--equinet-motion-duration, 0.3s) var(--equinet-motion-ease, ease-in-out);
+}
+
+/* --- TITLE ICON --- */
+.built-for-growth-cards__title-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+.built-for-growth-cards__title-icon svg {
+  display: block;
+  width: var(--equinet-space-lg, 32px);
+  min-width: var(--equinet-space-lg, 32px);
+  height: auto;
+  fill: currentColor;
+  transition: fill var(--equinet-motion-duration, 0.3s) var(--equinet-motion-ease, ease-in-out);
+}
+
+/* --- HOVER + KEYBOARD FOCUS (identical, so keyboard users get the same state) --- */
+.built-for-growth-cards__card:hover,
+.built-for-growth-cards__card:focus-within {
+  transform: translateY(-8px); /* module-local lift */
+  box-shadow: var(--equinet-shadow-card--hover, -4px 34px 34px rgba(0, 0, 0, 0.07));
+}
+.built-for-growth-cards__card:hover .built-for-growth-cards__card-image img,
+.built-for-growth-cards__card:focus-within .built-for-growth-cards__card-image img {
+  transform: scale(1.05);
+}
+.built-for-growth-cards__card:hover .built-for-growth-cards__card-body::before,
+.built-for-growth-cards__card:focus-within .built-for-growth-cards__card-body::before {
+  opacity: 0;
+}
+.built-for-growth-cards__card:hover .built-for-growth-cards__card-title h3,
+.built-for-growth-cards__card:hover .built-for-growth-cards__card-text p,
+.built-for-growth-cards__card:focus-within .built-for-growth-cards__card-title h3,
+.built-for-growth-cards__card:focus-within .built-for-growth-cards__card-text p {
+  color: var(--equinet-color-surface, #FFFFFF);
+}
+/* number: amber-300 (5.0:1 on navy); amber-400 would be 4.2:1, short of 4.5:1 for 14px text */
+.built-for-growth-cards__card:hover .built-for-growth-cards__card-marker,
+.built-for-growth-cards__card:focus-within .built-for-growth-cards__card-marker {
+  color: var(--equinet-color-amber-300, #F79D72);
+}
+.built-for-growth-cards__card:hover .built-for-growth-cards__title-icon svg,
+.built-for-growth-cards__card:hover .built-for-growth-cards__card-icon svg path,
+.built-for-growth-cards__card:focus-within .built-for-growth-cards__title-icon svg,
+.built-for-growth-cards__card:focus-within .built-for-growth-cards__card-icon svg path {
+  fill: var(--equinet-color-orange--light, #F5844D);
+}
+
+/* --- STRETCHED LINK --- */
+.built-for-growth-cards__card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border-radius: var(--equinet-border-radius-lg, 8px);
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+}
+.built-for-growth-cards__card-link:focus-visible {
+  outline: var(--equinet-border-width-lg, 4px) solid var(--equinet-color-navy, #00426C);
+  outline-offset: var(--equinet-border-width-lg, 4px);
+}
+
+/* --- BUTTON ---
+   Light primary variant: #242630 on #F5844D = 5.94:1. The standard white-on-
+   #E06730 primary is 3.41:1 and fails WCAG 1.4.3 at this size. */
+.built-for-growth-cards__cta {
+  max-width: fit-content;
+  margin: var(--equinet-space-2xl, 48px) auto 0;
+}
+.built-for-growth-cards__cta a.built-for-growth-cards__cta-link {
+  position: relative;
+  display: inline-block;
+  min-height: var(--equinet-btn-height, 56px);
+  box-sizing: border-box;
+  padding: var(--equinet-space-sm, 16px) 56px var(--equinet-space-sm, 16px) var(--equinet-space-lg, 32px); /* 56px = room for arrow, module-local */
+  border-radius: var(--equinet-btn-radius--hover, 8px);
+  background-color: var(--equinet-color-orange--light, #F5844D);
+  box-shadow: var(--equinet-shadow-btn--primary--hover-light, -6.88px 7.76px 19.53px rgba(224, 103, 48, 0.2));
+  color: var(--equinet-btn-label--primary-light, #242630);
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
+  font-size: var(--equinet-fontsize-btn, 16px);
+  font-weight: var(--equinet-fontweight-btn, 600);
+  line-height: 1.35; /* module-local */
+  text-align: center;
+  text-decoration: none;
+  transform: scale(1);
+  transition: background-color var(--equinet-motion-duration, 0.3s) var(--equinet-motion-ease, ease-in-out),
+              box-shadow var(--equinet-motion-duration, 0.3s) var(--equinet-motion-ease, ease-in-out),
+              transform var(--equinet-motion-duration, 0.3s) var(--equinet-motion-ease, ease-in-out);
+}
+.built-for-growth-cards__cta a.built-for-growth-cards__cta-link:hover,
+.built-for-growth-cards__cta a.built-for-growth-cards__cta-link:focus-visible {
+  background-color: var(--equinet-color-amber-300, #F79D72);
+  transform: scale(var(--equinet-btn-scale--hover, 1.03));
+}
+.built-for-growth-cards__cta a.built-for-growth-cards__cta-link:active { transform: scale(var(--equinet-btn-scale--active, 0.99)); }
+.built-for-growth-cards__cta a.built-for-growth-cards__cta-link:focus-visible {
+  outline: var(--equinet-border-width-lg, 4px) solid var(--equinet-color-navy, #00426C);
+  outline-offset: var(--equinet-border-width-lg, 4px);
+}
+.built-for-growth-cards__cta a.built-for-growth-cards__cta-link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--equinet-space-md, 24px);
+  width: var(--equinet-space-md, 24px);
+  height: var(--equinet-space-md, 24px);
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M4.16602 10.0001H15.8327M15.8327 10.0001L9.99935 4.16675M15.8327 10.0001L9.99935 15.8334' stroke='%23242630' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); /* stroke = --equinet-btn-label--primary-light (#242630); data URIs cannot read custom properties */
+}
+
+/* --- TABLET --- */
+@media (max-width: 1024px) {
+  .built-for-growth-cards__card { flex-basis: calc((100% - var(--equinet-space-lg, 32px)) / 2); }
+}
+
+/* --- FOUR CARDS ---
+   Exactly four cards: one aligned row across the full desktop width, 2 x 2 below it.
+   Three cards (and any other count) keep the 3-up layout above. */
+@media (min-width: 1025px) and (max-width: 1099px) {
+  .built-for-growth-cards--four .built-for-growth-cards__card { flex-basis: calc((100% - var(--equinet-space-lg, 32px)) / 2); }
+}
+@media (min-width: 1100px) {
+  .built-for-growth-cards--four .built-for-growth-cards__inner {
+    max-width: calc(1240px + 2 * var(--equinet-space-md, 24px)); /* wider container, module-local */
+  }
+  .built-for-growth-cards--four .built-for-growth-cards__card {
+    flex-basis: calc((100% - 3 * var(--equinet-space-lg, 32px)) / 4);
+  }
+  .built-for-growth-cards--four .built-for-growth-cards__card-body {
+    --built-for-growth-cards-pad: var(--equinet-space-lg, 32px);
+  }
+}
+
+/* --- MOBILE --- */
+@media (max-width: 767px) {
+  .built-for-growth-cards__bg { display: none; }
+  .built-for-growth-cards__eyebrow { margin-bottom: var(--equinet-space-md, 24px); }
+  .built-for-growth-cards__grid { gap: var(--equinet-space-md, 24px); margin-top: var(--equinet-space-lg, 32px); }
+  .built-for-growth-cards__card { flex-basis: 100%; max-width: 360px; }
+  .built-for-growth-cards__card-body { --built-for-growth-cards-pad: var(--equinet-space-lg, 32px); }
+  .built-for-growth-cards__card-title h3 { min-height: auto; margin-bottom: var(--equinet-space-sm, 16px); align-items: flex-start; }
+  .built-for-growth-cards__cta { margin-top: var(--equinet-space-lg, 32px); }
+}
+
+/* --- REDUCED MOTION --- */
+@media (prefers-reduced-motion: reduce) {
+  .built-for-growth-cards__card,
+  .built-for-growth-cards__card-image img,
+  .built-for-growth-cards__card-body::before,
+  .built-for-growth-cards__cta a.built-for-growth-cards__cta-link { transition: none; }
+  .built-for-growth-cards__card:hover,
+  .built-for-growth-cards__card:focus-within { transform: none; }
+  .built-for-growth-cards__card:hover .built-for-growth-cards__card-image img,
+  .built-for-growth-cards__card:focus-within .built-for-growth-cards__card-image img { transform: none; }
+  .built-for-growth-cards__cta a.built-for-growth-cards__cta-link:hover,
+  .built-for-growth-cards__cta a.built-for-growth-cards__cta-link:focus-visible,
+  .built-for-growth-cards__cta a.built-for-growth-cards__cta-link:active { transform: none; }
+}
