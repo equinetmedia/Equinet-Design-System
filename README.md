@@ -591,10 +591,10 @@ hunt for.
   the card's text edge. It is faded, not removed, so screen readers still announce it; the same statement is visible at section
   level in a note bar. Both the note bar and the label are editor-controlled.
 
-**Where this module differs from a rule — owner decisions, not new rules.** The card lift is `translateY(-6px)` (Cards, above);
+**Where this module differs from a rule — owner-ruled exceptions, not new rules.** The card lift is `translateY(-6px)` (Cards, above);
 this module grows the card instead. Rule 10o's padding floor is 32px; this module uses 24px between 1120–1199px and on phones to
 keep a usable text width. Rule 10d says nothing lives only in hover; the status label does, with the section-level note bar as
-the visible equivalent. All three are listed under **Open decisions**.
+the visible equivalent. All three were ruled one-off exceptions to this module on 2026-12-22 (see **Open decisions**); other modules follow the rules.
 
 ## Backgrounds and parallax
 
@@ -1120,12 +1120,12 @@ patterns generalize past Equinet; its tokens don't belong in this file.
 
 ## Open decisions
 
-- **New, 2026-12-22 — `client_stories` differs from three rules.** Needs an owner ruling on each: (1) hover grows the card
-  (`scale(1.02)`) instead of the canonical `translateY(-6px)` lift; (2) 24px card padding below 1200px and on phones, under
-  rule 10o's 32px floor; (3) the "Before the Engine" label is hover/focus-only, against rule 10d's "nothing lives only in hover".
-  Until ruled, treat them as this module's exceptions, not patterns to copy. Also unruled: whether the sector fade-out and the
-  teal-50 hover ground become component-level behaviour in `components/bundle.css`.
-
+- **Ruled 2026-12-22 (Paul): `client_stories` keeps three differences as one-off exceptions, scoped to that module.** They do not
+  become rules and are not to be copied into another module: (1) hover grows the card (`scale(1.02)`) instead of the canonical
+  `translateY(-6px)` lift; (2) 24px card padding between 1120 and 1199px and on phones, under rule 10o's 32px floor; (3) the
+  "Before the Engine" label shows only on hover and keyboard focus, against rule 10d's "nothing lives only in hover" — it stays in
+  the accessibility tree for screen readers and the same statement is visible in the section's note bar. Still unruled: whether
+  the sector fade-out and the teal-50 hover ground become component-level behaviour in `components/bundle.css`.
 - Whether the primary button's universal-inclusion rule should stay absolute
   or narrow to modules whose design includes a CTA. `cagr-four-column` ships
   `.btn-primary` styling with **no button layer anywhere in its Figma comp**,
