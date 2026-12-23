@@ -1,0 +1,735 @@
+/* ============================================================================
+   sovereign-design-system
+   Source: Figma node 1301:3883 (file A3XMvWX47Tf1191jomeEmH), desktop 1440, built 2026-12-23.
+   Tokens: /modules/tokens.css (design-system repo VERSION 2026-12-22). No brand tokens are declared in this file.
+   Every tokenised value is the token with the Figma-measured value as its fallback.
+   Breakpoints (literals, never tokens): <=767 phone, 768-1099 tablet, >=1100 fan-out diagram, >=1024 desktop text rules.
+   ========================================================================== */
+
+/* --- MODULE-LOCAL VALUES (no shared token; connector parts from the Figma connector frames + infographic vocabulary) --- */
+.sovereign-design-system {
+  --sovereign-design-system-line: 3.5px;      /* connector line, desktop/tablet: infographic vocabulary (Figma metadata does not expose stroke) */
+  --sovereign-design-system-tab-w: 22px;      /* port tab 22 x 8: Figma "port tab" 589..611 x 210..218 */
+  --sovereign-design-system-tab-h: 8px;
+  --sovereign-design-system-dot: 16px;        /* node dot 16 x 16: Figma "node dot" 592..608 x 318..334 */
+  --sovereign-design-system-arrow-base: 14px; /* arrowhead 14 wide x 11 long: Figma "arrowhead" 593..607 x 305..316 */
+  --sovereign-design-system-arrow-len: 11px;
+  --sovereign-design-system-elbow: 20px;      /* elbow radius, desktop */
+  --sovereign-design-system-trunk: 56px;      /* hub bottom y214 to horizontal run y270 = 56 (midpoint of the 112 gap) */
+  --sovereign-design-system-hub-gap: 112px;   /* hub bottom y214 to card top y326 */
+  --sovereign-design-system-fan-gap: 24px;    /* card grid gap: (1152 - 5 x 211.2) / 4 = 24 */
+  --sovereign-design-system-stub: 40px;       /* tablet/phone rail: hub bottom to first branch (proposed) */
+  --sovereign-design-system-spine-gap: 16px;  /* tablet/phone: gap between stacked cards (proposed) */
+  --sovereign-design-system-rail-gutter: 64px;/* tablet/phone: space left of the cards for the rail and elbows (proposed) */
+  --sovereign-design-system-rail-x: 12px;     /* tablet/phone: rail centre from the left edge (proposed) */
+}
+
+/* --- SECTION ---------------------------------------------------------------------------------------------------- */
+.sovereign-design-system {
+  box-sizing: border-box;
+  width: 100%;
+  /* Editor padding arrives as custom properties on the root (never inline padding), so media queries can clamp it. */
+  padding-top: var(--sovereign-design-system-pad-top, var(--equinet-space-4xl, 96px));       /* 96px: Figma frame py (content starts y96) */
+  padding-bottom: var(--sovereign-design-system-pad-bottom, var(--equinet-space-4xl, 96px)); /* 96px: 1725 - (96 + 1533) */
+  /* Page gutter: the editor's side padding never drops below 24px, so the 1200 column never touches the viewport edge. */
+  padding-left: max(var(--sovereign-design-system-pad-left, 0px), var(--equinet-space-md, 24px));
+  padding-right: max(var(--sovereign-design-system-pad-right, 0px), var(--equinet-space-md, 24px));
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
+  color: var(--equinet-color-body, #3B3F51);
+  position: relative;
+  isolation: isolate; /* background layers stay behind the content without leaking z-index into the page */
+}
+.sovereign-design-system *,
+.sovereign-design-system *::before,
+.sovereign-design-system *::after { box-sizing: border-box; }
+
+.sovereign-design-system .sovereign-design-system__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--equinet-space-md, 24px); /* 24px: Content 1200 gap (header y0-294, diagram y318, columns y886) */
+  max-width: 1200px;                  /* Figma Content 1200 */
+  margin: 0 auto;
+}
+
+/* --- HEADER ----------------------------------------------------------------------------------------------------- */
+.sovereign-design-system .sovereign-design-system__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--equinet-space-lg, 32px); /* 32px: eyebrow y0-20, heading y52, lead y164 (heading 52+80=132, +32) */
+}
+
+/* Eyebrow: Open Sans 700 12/20, 0.2em, UPPERCASE, orange (signed-off 3.41:1 exception, never darkened). */
+.sovereign-design-system .sovereign-design-system__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--equinet-space-2xs, 8px); /* 8px: icon x0-16, label x24 */
+  margin: 0;
+  font-family: var(--equinet-font-heading, 'Open Sans', sans-serif);
+  font-size: var(--equinet-fontsize-kicker, 12px);
+  font-weight: var(--equinet-fontweight-kicker, 700);
+  line-height: var(--equinet-lineheight-body-sm, 20px); /* 20px: Figma eyebrow label height 20 */
+  letter-spacing: var(--equinet-letterspacing-kicker, 0.2em);
+  text-transform: uppercase;
+  color: var(--equinet-color-orange, #E06730);
+}
+.sovereign-design-system .sovereign-design-system__eyebrow--teal {
+  color: var(--equinet-color-teal-600, #2A7989); /* Figma colour/teal/600 */
+}
+.sovereign-design-system .sovereign-design-system__eyebrow-icon {
+  flex: 0 0 auto;
+  width: 16px;  /* Figma icon/component 16 x 16 */
+  height: 16px;
+  stroke-width: calc(var(--equinet-icon-stroke, 2) * 1px); /* a true 2px at every icon size (README 8) */
+}
+
+/* --- HEADING (design-locked h2) -------------------------------------------------------------------------------------
+   Canonical Equinet heading block (design-system components/bundle.css .eq-h2 + the built-for-growth-cards h2 block):
+   Open Sans 800, 40px, line-height 0.91, -0.07em, UPPERCASE, heading shadow. The selector repeats the class so it out-ranks
+   theme rules such as `.wrapper .page h2`; every design-fixed property carries !important because the heading has no
+   style field. The Figma comp's older -4% / 1.0 caps metrics are superseded by the live tokens (2026-12-17). */
+.sovereign-design-system .sovereign-design-system__heading.sovereign-design-system__heading {
+  max-width: 600px; /* Figma heading frame w600; the two-line wrap needs 600 at the comp's size */
+  margin: 0 !important;
+  font-family: var(--equinet-font-heading, 'Open Sans', sans-serif) !important;
+  font-size: var(--equinet-fontsize-h2, 40px) !important;
+  font-weight: var(--equinet-fontweight-display, 800) !important;
+  line-height: var(--equinet-lineheight-caps, 0.91) !important;
+  letter-spacing: var(--equinet-letterspacing-caps, -0.07em) !important;
+  word-spacing: normal !important; /* a theme word-spacing would close the gaps between words */
+  text-transform: uppercase !important;
+  font-style: normal !important;
+  font-variant: normal !important;
+  text-decoration: none !important;
+  color: var(--equinet-color-heading, #242630) !important;
+  text-shadow: var(--equinet-shadow-heading, -2px 2px 4px rgba(0, 0, 0, 0.15)) !important;
+  text-wrap: balance;
+}
+
+.sovereign-design-system .sovereign-design-system__lead {
+  max-width: 600px; /* Figma lead frame w600 */
+  margin: 0;
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
+  font-size: var(--equinet-fontsize-lead, 20px);
+  font-style: var(--equinet-fontstyle-lead, italic);
+  font-weight: var(--equinet-fontweight-body, 400);
+  line-height: var(--equinet-lineheight-lead, 1.3); /* 1.3: Figma body/lead */
+  color: var(--equinet-color-lead--accent, #00426C); /* Figma colour/blue/default = navy */
+}
+
+/* --- DIAGRAM: shared parts ------------------------------------------------------------------------------------------ */
+.sovereign-design-system .sovereign-design-system__diagram {
+  margin: 0;
+  padding: var(--equinet-space-md, 24px); /* 24px: hub y24, cards x24 and bottom 544 - 520 = 24 */
+  position: relative;
+}
+
+/* Hub ("point" box): navy, the answer. Card shadow at its --hover value (infographic "md"). */
+.sovereign-design-system .sovereign-design-system__hub {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--equinet-space-2xs, 8px); /* 8px: name and description read as one unit (proximity) */
+  width: 100%;
+  max-width: 440px; /* Figma hub w440 */
+  margin: 0 auto;
+  padding: var(--equinet-space-lg, 32px) var(--equinet-space-lg, 32px) var(--equinet-space-xl, 40px); /* 32px top and sides, 40px bottom: the hub is the largest box so it gets the largest padding, and the bottom is deeper so the text never sits tight on the edge (comp: 24; hierarchy: hub > card > text gaps) */
+  background-color: var(--equinet-color-navy, #00426C);
+  border-radius: var(--equinet-radius-card, 7px);
+  box-shadow: var(--equinet-shadow-card--hover, -4px 34px 34px rgba(0, 0, 0, 0.07));
+  text-align: center;
+}
+.sovereign-design-system .sovereign-design-system__hub-icon {
+  flex: 0 0 auto;
+  margin-bottom: var(--equinet-space-2xs, 8px); /* 16px icon-to-name with the flex gap */
+  width: 36px; /* Figma icon/component 36 x 36 (infographic hub icon) */
+  height: 36px;
+  color: var(--equinet-color-orange--light, #F5844D);
+  stroke-width: calc(var(--equinet-icon-stroke, 2) * 1px); /* a true 2px at every icon size (README 8) */
+}
+.sovereign-design-system .sovereign-design-system__hub-name {
+  margin: 0;
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
+  font-size: var(--equinet-fontsize-h4, 24px);
+  font-weight: var(--equinet-fontweight-semibold, 600);
+  line-height: var(--equinet-lineheight-h4, 24px); /* 24px: Figma line-height/heading/h4 */
+  font-feature-settings: "onum" 1, "pnum" 1;
+  color: var(--equinet-color-surface, #FFFFFF);
+}
+.sovereign-design-system .sovereign-design-system__hub-description {
+  margin: 0;
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
+  font-size: var(--equinet-fontsize-body-lg, 20px);
+  font-weight: var(--equinet-fontweight-body, 400);
+  line-height: var(--equinet-lineheight-body-lg, 32px); /* 32px: Figma line-height/body/lg */
+  font-feature-settings: "onum" 1, "pnum" 1;
+  color: var(--equinet-color-diagram-tint--pale, #ECEDF2); /* Figma colour/charade/100 */
+}
+
+/* Branch cards. */
+.sovereign-design-system .sovereign-design-system__cards {
+  position: relative;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sovereign-design-system .sovereign-design-system__card-item {
+  position: relative;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sovereign-design-system .sovereign-design-system__card {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--equinet-space-2xs, 8px); /* 8px between name and description: they read as one unit (proximity) */
+  min-width: 0;
+  padding: var(--equinet-space-md, 24px) var(--equinet-space-md, 24px) var(--equinet-space-lg, 32px); /* 24px top and sides (Figma card padding, +1px border = 25px inset), 32px bottom so text never sits tight on the bottom edge; outer padding > icon gap (16) > text gap (8) */
+  background-image: linear-gradient(to bottom, var(--equinet-color-surface--alt, #F6F5F5), var(--equinet-color-surface, #FFFFFF));
+  border: var(--equinet-border-width-sm, 1px) solid var(--equinet-color-border, #B1B7C8);
+  border-radius: var(--equinet-radius-card, 7px);
+  box-shadow: var(--equinet-shadow-card--passive, 1px 1px 10px rgba(0, 0, 0, 0.13)); /* Figma Passive Card Shadow */
+}
+.sovereign-design-system .sovereign-design-system__icon {
+  flex: 0 0 auto;
+  width: 28px; /* Figma card icons 28 x 28 */
+  height: 28px;
+  margin-bottom: var(--equinet-space-2xs, 8px); /* 8 + the 8 flex gap = 16px icon-to-name: the icon is a separate beat from the text pair */
+  color: var(--equinet-color-orange, #E06730);
+  stroke-width: calc(var(--equinet-icon-stroke, 2) * 1px); /* a true 2px at every icon size (README 8) */
+}
+.sovereign-design-system .sovereign-design-system__card-name {
+  margin: 0;
+  font-family: var(--equinet-font-heading, 'Open Sans', sans-serif);
+  font-size: var(--equinet-fontsize-stat, 18px); /* 18px Open Sans 600: "stat label" role */
+  font-weight: var(--equinet-fontweight-semibold, 600);
+  line-height: var(--equinet-lineheight-h4, 24px); /* 24px: Figma card name line-height */
+  letter-spacing: var(--equinet-letterspacing-card-heading, -0.01em); /* -1%: Figma */
+  color: var(--equinet-color-heading, #242630);
+}
+.sovereign-design-system .sovereign-design-system__card-description {
+  margin: 0;
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
+  font-size: var(--equinet-fontsize-body, 16px);
+  font-weight: var(--equinet-fontweight-body, 400);
+  line-height: var(--equinet-lineheight-body, 1.4); /* 1.4: Figma body/default */
+  color: var(--equinet-color-diagram-text, #515A74); /* Figma colour/charade/600 */
+}
+
+/* Connector parts shared by both layouts. */
+.sovereign-design-system .sovereign-design-system__arrow {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  width: var(--sovereign-design-system-arrow-base);
+  height: var(--sovereign-design-system-arrow-len);
+  pointer-events: none;
+}
+.sovereign-design-system .sovereign-design-system__arrow svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sovereign-design-system .sovereign-design-system__arrow path {
+  fill: var(--equinet-color-diagram-connector, #B1B7C8);
+  stroke: var(--equinet-color-diagram-connector, #B1B7C8);
+  stroke-width: 2;
+  stroke-linejoin: round; /* rounded joins, per the connector vocabulary */
+}
+.sovereign-design-system .sovereign-design-system__dot {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  width: var(--sovereign-design-system-dot);
+  height: var(--sovereign-design-system-dot);
+  border-radius: 50%;
+  background-color: var(--equinet-color-diagram-line, #68728F);
+  pointer-events: none;
+}
+.sovereign-design-system .sovereign-design-system__hub::after {
+  /* Port tab on the SOURCE edge, lying along it and centred on the hub's bottom edge (y210-218, edge at y214). */
+  content: "";
+  position: absolute;
+  z-index: 2;
+  bottom: calc(var(--sovereign-design-system-tab-h) / -2);
+  width: var(--sovereign-design-system-tab-w);
+  height: var(--sovereign-design-system-tab-h);
+  border-radius: 2px;
+  background-color: var(--equinet-color-diagram-line, #68728F);
+  pointer-events: none;
+}
+
+/* --- DIAGRAM: tablet and phone (<=1099): vertical rail ---------------------------------------------------------------
+   The 5-column fan-out cannot hold its text below ~1100px, so the hub sits on top and the cards stack beside one rail,
+   each with its own branch, arrowhead and node dot. Proposed responsive behaviour (no tablet/phone comp). */
+@media (max-width: 1099px) {
+  .sovereign-design-system .sovereign-design-system__hub::after { left: var(--sovereign-design-system-rail-x); transform: translateX(-50%); }
+  .sovereign-design-system .sovereign-design-system__hub { max-width: 560px; }
+
+  .sovereign-design-system .sovereign-design-system__cards {
+    row-gap: var(--sovereign-design-system-spine-gap);
+    max-width: 560px;
+    margin: var(--sovereign-design-system-stub) auto 0;
+    padding-left: var(--sovereign-design-system-rail-gutter);
+  }
+  /* Rail segment: runs from the previous card (or the hub) down through this card. */
+  .sovereign-design-system .sovereign-design-system__card-item::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--sovereign-design-system-rail-x) - var(--sovereign-design-system-rail-gutter) - var(--sovereign-design-system-line) / 2);
+    top: calc(var(--sovereign-design-system-spine-gap) * -1);
+    width: var(--sovereign-design-system-line);
+    height: calc(100% + var(--sovereign-design-system-spine-gap));
+    background-color: var(--equinet-color-diagram-connector, #B1B7C8);
+    pointer-events: none;
+  }
+  .sovereign-design-system .sovereign-design-system__card-item:first-child::before {
+    top: calc(var(--sovereign-design-system-stub) * -1);
+    height: calc(100% + var(--sovereign-design-system-stub));
+  }
+  /* Straight branch (T) into every card except the last. */
+  .sovereign-design-system .sovereign-design-system__card-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--sovereign-design-system-rail-x) - var(--sovereign-design-system-rail-gutter));
+    top: calc(50% - var(--sovereign-design-system-line) / 2);
+    width: calc(var(--sovereign-design-system-rail-gutter) - var(--sovereign-design-system-rail-x));
+    height: var(--sovereign-design-system-line);
+    background-color: var(--equinet-color-diagram-connector, #B1B7C8);
+    pointer-events: none;
+  }
+  /* The last card turns the rail with a rounded elbow. */
+  .sovereign-design-system .sovereign-design-system__card-item:last-child::before {
+    width: calc(var(--sovereign-design-system-rail-gutter) - var(--sovereign-design-system-rail-x) + var(--sovereign-design-system-line) / 2);
+    height: calc(var(--sovereign-design-system-spine-gap) + 50% + var(--sovereign-design-system-line) / 2);
+    background-color: transparent;
+    border-left: var(--sovereign-design-system-line) solid var(--equinet-color-diagram-connector, #B1B7C8);
+    border-bottom: var(--sovereign-design-system-line) solid var(--equinet-color-diagram-connector, #B1B7C8);
+    border-bottom-left-radius: var(--sovereign-design-system-elbow);
+  }
+  .sovereign-design-system .sovereign-design-system__arrow {
+    /* Points right at the card: centre sits dot radius + 2px gap + half the arrow length left of the card edge. */
+    left: calc((var(--sovereign-design-system-dot) / 2 + 2px + var(--sovereign-design-system-arrow-len) / 2) * -1 - var(--sovereign-design-system-arrow-base) / 2);
+    top: calc(50% - var(--sovereign-design-system-arrow-len) / 2);
+    transform: rotate(-90deg);
+  }
+  .sovereign-design-system .sovereign-design-system__dot {
+    left: calc(var(--sovereign-design-system-dot) / -2); /* centred on the card's left edge */
+    top: calc(50% - var(--sovereign-design-system-dot) / 2);
+  }
+}
+
+/* --- DIAGRAM: fan-out (>=1100) ----------------------------------------------------------------------------------------
+   Drawn for exactly five branches (the field is locked at five). Card columns: 5 x 211.2 with a 24 gap, 24 in from each
+   edge. Hub centre = middle card centre, so each branch is measured in whole column steps (100% + gap). */
+@media (min-width: 1100px) {
+  .sovereign-design-system .sovereign-design-system__hub { min-height: 190px; /* Figma hub h190 */ }
+  .sovereign-design-system .sovereign-design-system__hub::after { left: 50%; transform: translateX(-50%); }
+
+  .sovereign-design-system .sovereign-design-system__cards {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: var(--sovereign-design-system-fan-gap);
+    margin-top: var(--sovereign-design-system-hub-gap);
+  }
+  .sovereign-design-system .sovereign-design-system__card { min-height: 194px; /* Figma card h194 */ }
+
+  /* Trunk: hub bottom straight down to the horizontal run. */
+  .sovereign-design-system .sovereign-design-system__cards::before {
+    content: "";
+    position: absolute;
+    left: calc(50% - var(--sovereign-design-system-line) / 2);
+    top: calc(var(--sovereign-design-system-hub-gap) * -1);
+    width: var(--sovereign-design-system-line);
+    height: calc(var(--sovereign-design-system-trunk) + var(--sovereign-design-system-line));
+    background-color: var(--equinet-color-diagram-connector, #B1B7C8);
+    pointer-events: none;
+  }
+  /* Branch: horizontal run toward the hub centre, then down into the card. One box per card. */
+  .sovereign-design-system .sovereign-design-system__card-item::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--sovereign-design-system-trunk) * -1);
+    height: var(--sovereign-design-system-trunk);
+    background-color: transparent;
+    border-top: var(--sovereign-design-system-line) solid var(--equinet-color-diagram-connector, #B1B7C8);
+    pointer-events: none;
+  }
+  /* Cards 1 and 2 sit left of the hub: bar runs right, turns down at the card centre (top-left elbow). */
+  .sovereign-design-system .sovereign-design-system__card-item:nth-child(1)::before,
+  .sovereign-design-system .sovereign-design-system__card-item:nth-child(2)::before {
+    left: calc(50% - var(--sovereign-design-system-line) / 2);
+    border-left: var(--sovereign-design-system-line) solid var(--equinet-color-diagram-connector, #B1B7C8);
+    border-top-left-radius: var(--sovereign-design-system-elbow);
+  }
+  .sovereign-design-system .sovereign-design-system__card-item:nth-child(1)::before { width: calc(2 * (100% + var(--sovereign-design-system-fan-gap)) + var(--sovereign-design-system-line) / 2); }
+  .sovereign-design-system .sovereign-design-system__card-item:nth-child(2)::before { width: calc(1 * (100% + var(--sovereign-design-system-fan-gap)) + var(--sovereign-design-system-line) / 2); }
+  /* Cards 4 and 5 sit right of the hub (top-right elbow). */
+  .sovereign-design-system .sovereign-design-system__card-item:nth-child(4)::before,
+  .sovereign-design-system .sovereign-design-system__card-item:nth-child(5)::before {
+    right: calc(50% - var(--sovereign-design-system-line) / 2);
+    border-right: var(--sovereign-design-system-line) solid var(--equinet-color-diagram-connector, #B1B7C8);
+    border-top-right-radius: var(--sovereign-design-system-elbow);
+  }
+  .sovereign-design-system .sovereign-design-system__card-item:nth-child(4)::before { width: calc(1 * (100% + var(--sovereign-design-system-fan-gap)) + var(--sovereign-design-system-line) / 2); }
+  .sovereign-design-system .sovereign-design-system__card-item:nth-child(5)::before { width: calc(2 * (100% + var(--sovereign-design-system-fan-gap)) + var(--sovereign-design-system-line) / 2); }
+  /* Card 3 sits under the hub: the trunk simply continues. */
+  .sovereign-design-system .sovereign-design-system__card-item:nth-child(3)::before {
+    left: calc(50% - var(--sovereign-design-system-line) / 2);
+    width: 0;
+    border-top: 0;
+    border-left: var(--sovereign-design-system-line) solid var(--equinet-color-diagram-connector, #B1B7C8);
+  }
+  .sovereign-design-system .sovereign-design-system__arrow {
+    left: calc(50% - var(--sovereign-design-system-arrow-base) / 2);
+    top: calc((var(--sovereign-design-system-dot) / 2 + 2px + var(--sovereign-design-system-arrow-len)) * -1); /* tip stops 2px short of the dot: 8 + 2 + 11 = 21 */
+    transform: none;
+  }
+  .sovereign-design-system .sovereign-design-system__dot {
+    left: calc(50% - var(--sovereign-design-system-dot) / 2);
+    top: calc(var(--sovereign-design-system-dot) / -2); /* centred on the card's top edge: y318-334 around y326 */
+  }
+}
+
+/* --- TWO COLUMNS ---------------------------------------------------------------------------------------------------- */
+.sovereign-design-system .sovereign-design-system__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 415fr) minmax(0, 481fr); /* Figma columns 415 / 481 */
+  column-gap: var(--equinet-scale-1600, 64px);               /* 64px: 415 + 64 = 479 */
+  align-items: start;  /* callout top lines up with the "What it gives you" eyebrow, then sticks (comp centred it; owner decision 2026-12-23) */
+  width: 100%;
+  max-width: 960px;                                           /* Figma two-column frame w960, centred in 1200 */
+  margin: 0 auto;
+}
+.sovereign-design-system .sovereign-design-system__benefits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--equinet-space-md, 24px); /* 24px: eyebrow y0-20, first item y44 */
+  min-width: 0;
+  padding-top: var(--sovereign-design-system-callout-pad-top); /* "What it gives you" lands on the callout heading's line */
+}
+.sovereign-design-system .sovereign-design-system__benefit-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--equinet-space-md, 24px); /* 24px: item y44+97, next y165 */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sovereign-design-system .sovereign-design-system__benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--equinet-space-xs, 12px); /* 12px: icon x0-24, text x36 */
+  margin: 0;
+  padding: 0 0 var(--equinet-space-md, 24px); /* 24px: item h97 = 72 text + 24 + 1 rule */
+  list-style: none;
+  border-bottom: var(--equinet-border-width-sm, 1px) solid var(--equinet-color-border, #B1B7C8); /* Figma charade/300 */
+}
+.sovereign-design-system .sovereign-design-system__benefit:last-child {
+  /* Owner decision 2026-12-23: the last benefit carries no rule underneath (the comp shows one). */
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.sovereign-design-system .sovereign-design-system__check {
+  flex: 0 0 auto;
+  width: 24px; /* Figma CheckCircle-Fill 24 x 24 */
+  height: 24px;
+}
+.sovereign-design-system .sovereign-design-system__check-disc { fill: var(--equinet-color-teal-default, #6BBFC6); }
+.sovereign-design-system .sovereign-design-system__check-mark { stroke: var(--equinet-color-blue-950, #011420); stroke-width: var(--equinet-icon-stroke, 2); }
+.sovereign-design-system .sovereign-design-system__benefit-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--equinet-space-3xs, 4px); /* 4px: lead-in y0-24, body y28 */
+  flex: 1 1 0;
+  min-width: 0;
+}
+.sovereign-design-system .sovereign-design-system__benefit-lead-in {
+  margin: 0;
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
+  font-size: var(--equinet-fontsize-body-lg, 20px);
+  font-weight: var(--equinet-fontweight-semibold, 600);
+  line-height: var(--equinet-lineheight-h4, 24px); /* 24px: Figma line-height/body/md */
+  font-feature-settings: "onum" 1, "pnum" 1;
+  color: var(--equinet-color-heading, #242630); /* Figma colour/night/default */
+}
+.sovereign-design-system .sovereign-design-system__benefit-body {
+  margin: 0;
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
+  font-size: var(--equinet-fontsize-body, 16px);
+  font-weight: var(--equinet-fontweight-body, 400);
+  line-height: var(--equinet-lineheight-body, 1.4);
+  color: var(--equinet-color-body, #3B3F51); /* Figma colour/night/700 */
+}
+
+/* Callout card (Figma "Column / Where does the set-up start"). The top padding is shared with the benefits column so the two
+   headings sit on one line: the benefits column is pushed down by the same amount (see __benefits). */
+.sovereign-design-system {
+  --sovereign-design-system-callout-pad-top: var(--equinet-space-lg, 32px);
+  --sovereign-design-system-callout-fill: 80%; /* callout ground opacity, ruled 2026-12-23 */
+}
+.sovereign-design-system .sovereign-design-system__callout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--equinet-space-sm, 16px); /* 16px: Figma scale/400 */
+  min-width: 0;
+  position: sticky;
+  top: var(--equinet-space-4xl, 96px); /* clears the site's auto-hiding header when it slides back in on scroll up */
+  align-self: start;
+  padding: calc(var(--sovereign-design-system-callout-pad-top) - var(--equinet-border-width-sm, 1px)) var(--equinet-space-lg, 32px) var(--equinet-space-2xl, 48px); /* 32px top (less the 1px border, so the heading sits on the eyebrow's line) and sides (Figma scale/800), 48px bottom: generous clear space under the link */
+  background-color: var(--equinet-color-teal-50, #F1FAFA); /* fallback where color-mix is unsupported */
+  background-color: color-mix(in srgb, var(--equinet-color-teal-50, #F1FAFA) var(--sovereign-design-system-callout-fill, 80%), transparent); /* teal-50 at 80%: the page ground and any background image show through; text stays fully opaque */
+  border: var(--equinet-border-width-sm, 1px) solid var(--equinet-color-teal-200, #BAE4E7);
+  border-radius: var(--equinet-radius-card, 7px);
+  /* Teal two-layer shadow, promoted to a token 2026-12-23. Figma: -1 1 7 -1 #2A798933, -4 17 44 0 #2A79891A. */
+  box-shadow: var(--equinet-shadow-callout--teal, -1px 1px 7px -1px rgba(42, 121, 137, 0.2), -4px 17px 44px 0 rgba(42, 121, 137, 0.1));
+}
+.sovereign-design-system .sovereign-design-system__callout-heading {
+  /* Same style as the "What it gives you" eyebrow (Open Sans 700 12/20, 0.2em, uppercase, teal-600; 4.72:1 on teal-50).
+     !important because the theme styles h3. */
+  margin: 0 !important;
+  font-family: var(--equinet-font-heading, 'Open Sans', sans-serif) !important;
+  font-size: var(--equinet-fontsize-kicker, 12px) !important;
+  font-weight: var(--equinet-fontweight-kicker, 700) !important;
+  line-height: var(--equinet-lineheight-body-sm, 20px) !important;
+  letter-spacing: var(--equinet-letterspacing-kicker, 0.2em) !important;
+  text-transform: uppercase !important;
+  font-style: normal !important;
+  color: var(--equinet-color-teal-600, #2A7989) !important;
+  text-shadow: none !important;
+}
+.sovereign-design-system .sovereign-design-system__callout-body {
+  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif);
+  font-size: var(--equinet-fontsize-body, 16px);
+  line-height: var(--equinet-lineheight-body, 1.4);
+  color: var(--equinet-color-body, #3B3F51);
+}
+.sovereign-design-system .sovereign-design-system__callout-body p {
+  margin: 0 0 1.4em; /* one blank 16/1.4 line between paragraphs: Figma uses an empty paragraph (110 total height) */
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+.sovereign-design-system .sovereign-design-system__callout-body p:last-child { margin-bottom: 0; }
+
+/* Textual CTA (Figma button_textual-CTA): Open Sans 600 16/1.375, teal-700, underlined label, 20px arrow. */
+.sovereign-design-system .sovereign-design-system__cta,
+.sovereign-design-system .sovereign-design-system__cta:link,
+.sovereign-design-system .sovereign-design-system__cta:visited,
+.sovereign-design-system .sovereign-design-system__cta:hover,
+.sovereign-design-system .sovereign-design-system__cta:active,
+.sovereign-design-system .sovereign-design-system__cta:focus,
+.sovereign-design-system .sovereign-design-system__cta:focus-visible {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--equinet-space-2xs, 8px); /* 8px: label x0-315, arrow x323 */
+  min-height: 44px;                    /* Figma min-h44: touch target */
+  font-family: var(--equinet-font-heading, 'Open Sans', sans-serif);
+  font-size: var(--equinet-fontsize-btn, 16px);
+  font-weight: var(--equinet-fontweight-btn, 600);
+  line-height: 1.375; /* 1.375: Figma label/button (22 / 16) */
+  color: var(--equinet-color-teal-700, #135C6B) !important; /* design-fixed, no colour field */
+  text-decoration: none !important;
+  background: none;
+}
+.sovereign-design-system .sovereign-design-system__cta-label {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+.sovereign-design-system .sovereign-design-system__cta-icon {
+  flex: 0 0 auto;
+  display: inline-block;
+  width: 20px;  /* Figma icon/arrow 20 x 20 */
+  height: 20px;
+  color: inherit;
+}
+.sovereign-design-system .sovereign-design-system__cta-icon svg { display: block; width: 100%; height: 100%; }
+/* Hover/focus: only the arrow recolours (orange), the label stays; mirrors the system textual button. */
+.sovereign-design-system .sovereign-design-system__cta:hover .sovereign-design-system__cta-icon,
+.sovereign-design-system .sovereign-design-system__cta:focus-visible .sovereign-design-system__cta-icon {
+  color: var(--equinet-btn-icon--textual--hover, #E06730) !important;
+}
+.sovereign-design-system .sovereign-design-system__cta:focus-visible {
+  outline: 2px solid var(--equinet-color-teal-700, #135C6B);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.sovereign-design-system .sovereign-design-system__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- MOTION ----------------------------------------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .sovereign-design-system .sovereign-design-system__cta-icon {
+    transition: transform var(--equinet-motion-duration, 0.3s) var(--equinet-motion-ease, ease-in-out),
+                color var(--equinet-motion-duration--ui, 200ms) var(--equinet-motion-ease--ui, ease);
+  }
+  .sovereign-design-system .sovereign-design-system__cta:hover .sovereign-design-system__cta-icon,
+  .sovereign-design-system .sovereign-design-system__cta:focus-visible .sovereign-design-system__cta-icon {
+    transform: translateX(var(--equinet-motion-travel--arrow, 16px)); /* arrow travels 16px, as the system textual button */
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sovereign-design-system .sovereign-design-system__cta-icon { transition: none; transform: none; }
+}
+
+/* --- DESKTOP (>=1024): CTA label on one line ----------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .sovereign-design-system .sovereign-design-system__cta { white-space: nowrap; flex: 0 0 auto; }
+}
+
+/* --- TABLET (768-1023) ---------------------------------------------------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sovereign-design-system .sovereign-design-system__columns {
+    column-gap: var(--equinet-space-xl, 40px); /* proposed: 64 would leave the columns under 300px at 768 */
+  }
+}
+
+/* --- PHONE (<=767) ---------------------------------------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .sovereign-design-system {
+    --sovereign-design-system-line: 2.5px;      /* phone connector line, infographic vocabulary */
+    --sovereign-design-system-tab-w: 21px;
+    --sovereign-design-system-arrow-base: 13px;
+    --sovereign-design-system-elbow: 14px;
+    --sovereign-design-system-stub: 32px;
+    --sovereign-design-system-rail-gutter: 48px;
+    --sovereign-design-system-rail-x: 10px;
+    /* Editor padding is honoured but never exceeds the mobile rhythm (56px). */
+    padding-top: min(var(--sovereign-design-system-pad-top, var(--equinet-space-3xl, 56px)), var(--equinet-space-3xl, 56px));
+    padding-bottom: min(var(--sovereign-design-system-pad-bottom, var(--equinet-space-3xl, 56px)), var(--equinet-space-3xl, 56px));
+  }
+  .sovereign-design-system .sovereign-design-system__heading.sovereign-design-system__heading {
+    font-size: var(--equinet-fontsize-h3, 32px) !important; /* 40px caps would run to five lines on a 390px screen; same lock */
+  }
+  .sovereign-design-system .sovereign-design-system__lead { font-size: var(--equinet-fontsize-h6, 18px); }
+  .sovereign-design-system .sovereign-design-system__diagram { padding: var(--equinet-space-sm, 16px) 0; }
+  .sovereign-design-system .sovereign-design-system__hub-name { font-size: var(--equinet-fontsize-h5, 20px); line-height: var(--equinet-lineheight-h5, 20px); }
+  .sovereign-design-system .sovereign-design-system__hub-description { font-size: var(--equinet-fontsize-body, 16px); line-height: var(--equinet-lineheight-body, 1.4); }
+  .sovereign-design-system .sovereign-design-system__card { padding: var(--equinet-scale-500, 20px) var(--equinet-scale-500, 20px) var(--equinet-space-md, 24px); }
+  .sovereign-design-system .sovereign-design-system__columns {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--equinet-space-xl, 40px);
+    align-items: stretch;
+  }
+  .sovereign-design-system { --sovereign-design-system-callout-pad-top: 0px; }
+  .sovereign-design-system .sovereign-design-system__callout { position: static; padding: var(--equinet-space-md, 24px) var(--equinet-space-md, 24px) var(--equinet-space-xl, 40px); }
+  /* The label may wrap on a phone; a text link keeps its natural width and the card's left alignment. */
+  .sovereign-design-system .sovereign-design-system__cta { white-space: normal; }
+}
+
+/* --- BACKGROUND LAYERS (editor-controlled, behind the content) --------------------------------------------------------- */
+.sovereign-design-system .sovereign-design-system__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden; /* clips the blurred glow and the parallax image to the section */
+  pointer-events: none;
+}
+/* Soft radial glow: a blurred ellipse of the glow colour over the base colour (both set in the Style tab). */
+.sovereign-design-system .sovereign-design-system__bg-glow {
+  position: absolute;
+  left: 50%;
+  top: var(--sovereign-design-system-radial-y, 50%);
+  width: var(--sovereign-design-system-radial-size, 70%);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background-color: var(--sovereign-design-system-radial-inner, #FFFFFF);
+  filter: blur(var(--sovereign-design-system-radial-blur, 80px));
+}
+.sovereign-design-system .sovereign-design-system__bg-image {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+/* Parallax: the layer is taller than the section by the strength on each side, and module.js translates it on scroll.
+   Without JS (or with reduced motion) it simply sits centred and static. */
+.sovereign-design-system[data-parallax="true"] .sovereign-design-system__bg-image {
+  top: calc(var(--sovereign-design-system-parallax, 15%) * -1);
+  bottom: calc(var(--sovereign-design-system-parallax, 15%) * -1);
+  will-change: transform;
+}
+
+/* --- INTERACTION: restrained, transform/opacity/shadow only, 200-600ms, all withdrawn under reduced motion ------------------- */
+/* Card: lifts 2px and takes the system hover shadow; its node dot warms to navy so the branch reads as one unit. */
+.sovereign-design-system .sovereign-design-system__card,
+.sovereign-design-system .sovereign-design-system__dot { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .sovereign-design-system .sovereign-design-system__card {
+    transition: transform var(--equinet-motion-duration, 0.3s) var(--equinet-motion-ease, ease-in-out),
+                box-shadow var(--equinet-motion-duration, 0.3s) var(--equinet-motion-ease, ease-in-out);
+  }
+  .sovereign-design-system .sovereign-design-system__dot {
+    transition: background-color var(--equinet-motion-duration--ui, 200ms) var(--equinet-motion-ease--ui, ease),
+                transform var(--equinet-motion-duration--ui, 200ms) var(--equinet-motion-ease--ui, ease);
+  }
+  .sovereign-design-system .sovereign-design-system__cta { transition: transform var(--equinet-motion-duration--ui, 200ms) var(--equinet-motion-ease--ui, ease); }
+  .sovereign-design-system .sovereign-design-system__cta:active { transform: scale(var(--equinet-btn-scale--active, 0.99)); }
+}
+@media (hover: hover) {
+  .sovereign-design-system .sovereign-design-system__card-item:hover .sovereign-design-system__card,
+  .sovereign-design-system .sovereign-design-system__card-item:focus-within .sovereign-design-system__card {
+    box-shadow: var(--equinet-shadow-card--hover, -4px 34px 34px rgba(0, 0, 0, 0.07));
+  }
+  .sovereign-design-system .sovereign-design-system__card-item:hover .sovereign-design-system__dot {
+    background-color: var(--equinet-color-navy, #00426C);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sovereign-design-system .sovereign-design-system__card-item:hover .sovereign-design-system__card,
+  .sovereign-design-system .sovereign-design-system__card-item:focus-within .sovereign-design-system__card { transform: translateY(-2px); }
+  .sovereign-design-system .sovereign-design-system__card-item:hover .sovereign-design-system__dot { transform: scale(1.15); }
+}
+
+/* Entrance: content eases in once as it scrolls into view, staggered by --equinet-motion-stagger. module.js marks only
+   below-the-fold items as pending, so nothing flashes; with no JS or reduced motion everything is simply visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .sovereign-design-system [data-reveal] {
+    transition: opacity var(--equinet-motion-duration--slow, 0.6s) var(--equinet-motion-ease--enter, cubic-bezier(0.33, 0, 0.2, 1)) calc(var(--sovereign-design-system-i, 0) * var(--equinet-motion-stagger, 60ms)),
+                transform var(--equinet-motion-duration--slow, 0.6s) var(--equinet-motion-ease--enter, cubic-bezier(0.33, 0, 0.2, 1)) calc(var(--sovereign-design-system-i, 0) * var(--equinet-motion-stagger, 60ms));
+  }
+  .sovereign-design-system [data-reveal].is-pending { opacity: 0; transform: translateY(12px); }
+}
+
+/* --- ICON STROKE: a true 2px line at every size ---------------------------------------------------------------------------
+   Every icon draws --equinet-icon-stroke (2) as 2 screen pixels whatever its rendered size (README 8, ruled 2026-12-23: first
+   "scale with the icon", changed the same day after the 36px hub icon drew 3px). vector-effect is not inherited, so it is set
+   on each shape. The check-mark is a filled glyph and has no stroke. */
+.sovereign-design-system .sovereign-design-system__eyebrow-icon :is(path, circle, rect, line, polyline, polygon, ellipse),
+.sovereign-design-system .sovereign-design-system__hub-icon :is(path, circle, rect, line, polyline, polygon, ellipse),
+.sovereign-design-system .sovereign-design-system__icon :is(path, circle, rect, line, polyline, polygon, ellipse) { vector-effect: non-scaling-stroke; }
+
+/* --- TYPOGRAPHY: no orphan words ------------------------------------------------------------------------------------------
+   balance evens short blocks (headings, card text, the link label); pretty keeps the last line of a paragraph from being a
+   single word. module.js joins the last two words with a non-breaking space where text-wrap: pretty is unsupported. */
+.sovereign-design-system .sovereign-design-system__heading.sovereign-design-system__heading,
+.sovereign-design-system .sovereign-design-system__hub-name,
+.sovereign-design-system .sovereign-design-system__hub-description,
+.sovereign-design-system .sovereign-design-system__card-name,
+.sovereign-design-system .sovereign-design-system__card-description,
+.sovereign-design-system .sovereign-design-system__benefit-lead-in,
+.sovereign-design-system .sovereign-design-system__callout-heading,
+.sovereign-design-system .sovereign-design-system__cta-label { text-wrap: balance; }
+.sovereign-design-system .sovereign-design-system__lead,
+.sovereign-design-system .sovereign-design-system__benefit-body,
+.sovereign-design-system .sovereign-design-system__callout-body p { text-wrap: pretty; }

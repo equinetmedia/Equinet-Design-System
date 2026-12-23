@@ -63,8 +63,8 @@ recipe. `assets/marketing/` is the older set, kept for token provenance.
 
 **Icons — use Lucide freely.** Any section, list item, card, stat or step can
 carry an icon. Where Equinet has no geometry of its own, use Lucide as the
-primary iconography source, not a reluctant stand-in: `stroke-width="1"`,
-24×24 canvas, round caps and joins, never over 48px, fetched from the library
+primary iconography source, not a reluctant stand-in: `stroke-width` 2
+(a true 2px at every size, README 8), 24×24 canvas, round caps and joins, never over 48px, fetched from the library
 rather than drawn from memory. Add a one-line comment naming the icon
 (`<!-- lucide/target -->`) so its source is traceable. Equinet's own icons
 (`assets/icons/`) take priority where one fits.
@@ -328,6 +328,11 @@ use `--on-dark`; see `assets/components/README.md`.
 3.72:1, below AA for 12px text, and an owner-accepted exception;
 `--solid-safe` is the compliant form. A module that offers the pill gives the
 editor an on/off toggle, and the pill takes no icon.
+
+**Diagram cards pad by hierarchy** (README 10q): hub 32px (40px bottom), node card 24px with 32px at the bottom (20px and
+24px on phones), icon to name 16px, name to description 8px. **A callout beside a long list sticks** (README 10r): its heading in the eyebrow style on the list eyebrow's line, 48px clear under its last line, `top` 96px,
+static when stacked. **No orphan words** (README 10s): balance headings, pretty paragraphs, never a one-word last line.
+**Every module's background is the standard control set** (README 11d).
 
 **Card content gets one padding value on all four sides** (README 10o): 40px
 for 3-up and tablet, 32px for a 4-up desktop row and phones, with the corner

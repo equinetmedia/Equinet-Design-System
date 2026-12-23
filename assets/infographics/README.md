@@ -142,9 +142,9 @@ eqg primitives and tokens.
 
 ## Open decisions
 
-1. **Icon stroke.** Rule 8 says Lucide at `stroke-width="1"`. All 22 files draw
-   it at the native stroke (3 px at 36 px). The skill follows the files for
-   infographics only; rule 8 still governs modules. Needs a ruling.
+1. **Icon stroke. Ruled 2026-12-23.** Rule 8 now says every icon draws a true 2px
+   line at every size. The 22 files still draw the native 3 px at 36 px, so their
+   icons need reworking to 2 px (`vector-effect: non-scaling-stroke`).
 2. **Contrast failures drawn with valid tokens, left as drawn.** Measured
    per text element:
    - `…pricing-pays-off`: the 18 px source lines in `charade-400` (2.97:1)

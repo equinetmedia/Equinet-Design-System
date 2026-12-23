@@ -1,0 +1,672 @@
+[
+  {
+    "name": "eyebrow_text",
+    "label": "Eyebrow",
+    "type": "text",
+    "required": false,
+    "locked": false,
+    "default": "Design system",
+    "help_text": "Short orange label above the heading."
+  },
+  {
+    "name": "heading",
+    "label": "Heading",
+    "type": "text",
+    "required": false,
+    "locked": false,
+    "default": "What does a sovereign design system give you?",
+    "help_text": "Displayed in capitals automatically. Write it in normal sentence case."
+  },
+  {
+    "name": "heading_level",
+    "label": "Heading level",
+    "type": "choice",
+    "required": false,
+    "locked": false,
+    "display": "select",
+    "choices": [
+      [
+        "h1",
+        "H1"
+      ],
+      [
+        "h2",
+        "H2"
+      ],
+      [
+        "h3",
+        "H3"
+      ],
+      [
+        "h4",
+        "H4"
+      ],
+      [
+        "h5",
+        "H5"
+      ],
+      [
+        "h6",
+        "H6"
+      ]
+    ],
+    "default": "h2",
+    "help_text": "Changes the HTML tag only, never the look. Use H2 unless the page needs a different outline. Keep one H1 per page."
+  },
+  {
+    "name": "lead",
+    "label": "Lead paragraph",
+    "type": "text",
+    "required": false,
+    "locked": false,
+    "default": "A design system is the set of rules everything you share is built from: colours, type, layout, components and graphics. Configured as a sovereign system, it is owned by your business and held in your own accounts. It covers every page, deck, proposal and document you send, not only your website.",
+    "help_text": "Italic navy intro under the heading."
+  },
+  {
+    "name": "hub",
+    "label": "Diagram: central box",
+    "type": "group",
+    "tab": "CONTENT",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "hub_name",
+        "label": "Name",
+        "type": "text",
+        "required": false,
+        "locked": false,
+        "default": "Your design system"
+      },
+      {
+        "name": "hub_description",
+        "label": "Description",
+        "type": "text",
+        "required": false,
+        "locked": false,
+        "default": "One set of rules, held in your own accounts"
+      }
+    ],
+    "default": {
+      "hub_name": "Your design system",
+      "hub_description": "One set of rules, held in your own accounts"
+    }
+  },
+  {
+    "name": "cards",
+    "label": "Diagram: branches",
+    "type": "group",
+    "tab": "CONTENT",
+    "required": false,
+    "locked": false,
+    "help_text": "The connectors are drawn for exactly five branches, so this list is fixed at five. Edit the text and icon of each.",
+    "occurrence": {
+      "min": 5,
+      "max": 5,
+      "sorting_label_field": "cards_name",
+      "default": 5
+    },
+    "children": [
+      {
+        "name": "cards_icon",
+        "label": "Icon",
+        "type": "choice",
+        "required": false,
+        "locked": false,
+        "display": "select",
+        "choices": [
+          [
+            "layout-template",
+            "Layout template (website pages)"
+          ],
+          [
+            "presentation",
+            "Presentation (sales decks)"
+          ],
+          [
+            "file-pen-line",
+            "Document with pen (proposals)"
+          ],
+          [
+            "file-text",
+            "Document (technical documents)"
+          ],
+          [
+            "megaphone",
+            "Megaphone (campaigns)"
+          ]
+        ],
+        "default": "layout-template",
+        "help_text": "Chooses one of the brand's built-in icons. Icons are decorative."
+      },
+      {
+        "name": "cards_name",
+        "label": "Name",
+        "type": "text",
+        "required": false,
+        "locked": false,
+        "default": "Website pages"
+      },
+      {
+        "name": "cards_description",
+        "label": "Description",
+        "type": "text",
+        "required": false,
+        "locked": false,
+        "default": "Built from modules your team can use"
+      }
+    ],
+    "default": [
+      {
+        "cards_icon": "layout-template",
+        "cards_name": "Website pages",
+        "cards_description": "Built from modules your team can use"
+      },
+      {
+        "cards_icon": "presentation",
+        "cards_name": "Sales presentations",
+        "cards_description": "Decks that match the site"
+      },
+      {
+        "cards_icon": "file-pen-line",
+        "cards_name": "Proposals and RFQ responses",
+        "cards_description": "The same standard on every bid"
+      },
+      {
+        "cards_icon": "file-text",
+        "cards_name": "Technical documents",
+        "cards_description": "Capability statements and datasheets"
+      },
+      {
+        "cards_icon": "megaphone",
+        "cards_name": "Campaign graphics",
+        "cards_description": "Social, email and trade press"
+      }
+    ]
+  },
+  {
+    "name": "benefits_eyebrow",
+    "label": "Benefits list: eyebrow",
+    "type": "text",
+    "required": false,
+    "locked": false,
+    "default": "What it gives you",
+    "help_text": "Small teal label above the ticked list."
+  },
+  {
+    "name": "show_benefits_eyebrow",
+    "label": "Show benefits eyebrow",
+    "type": "boolean",
+    "required": false,
+    "locked": false,
+    "display": "toggle",
+    "default": true
+  },
+  {
+    "name": "benefits",
+    "label": "Benefits list",
+    "type": "group",
+    "tab": "CONTENT",
+    "required": false,
+    "locked": false,
+    "occurrence": {
+      "min": 1,
+      "max": 8,
+      "sorting_label_field": "benefits_lead_in",
+      "default": 5
+    },
+    "children": [
+      {
+        "name": "benefits_lead_in",
+        "label": "Lead-in",
+        "type": "text",
+        "required": false,
+        "locked": false,
+        "default": "One standard wherever buyers meet you.",
+        "help_text": "Bold first line."
+      },
+      {
+        "name": "benefits_body",
+        "label": "Body",
+        "type": "text",
+        "required": false,
+        "locked": false,
+        "default": "The website, the sales deck, the proposal and the datasheet look and read as one company."
+      }
+    ],
+    "default": [
+      {
+        "benefits_lead_in": "One standard wherever buyers meet you.",
+        "benefits_body": "The website, the sales deck, the proposal and the datasheet look and read as one company."
+      },
+      {
+        "benefits_lead_in": "Less waiting on design.",
+        "benefits_body": "Your team, and the AI tools they use, build from approved parts, so a new page or document starts from the standard rather than a blank page."
+      },
+      {
+        "benefits_lead_in": "Change once.",
+        "benefits_body": "A decision made in the system carries into everything produced after it."
+      },
+      {
+        "benefits_lead_in": "Accessible by default.",
+        "benefits_body": "Contrast and type are measured against WCAG 2.1 AA, rather than checked document by document."
+      },
+      {
+        "benefits_lead_in": "Yours to keep.",
+        "benefits_body": "It lives in your accounts with its full history, so it stays with your business whoever you work with."
+      }
+    ]
+  },
+  {
+    "name": "callout",
+    "label": "Callout card",
+    "type": "group",
+    "tab": "CONTENT",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "callout_heading",
+        "label": "Heading",
+        "type": "text",
+        "required": false,
+        "locked": false,
+        "default": "Where does the set-up start?",
+        "help_text": "Always rendered as an H3."
+      },
+      {
+        "name": "callout_body",
+        "label": "Body",
+        "type": "richtext",
+        "required": false,
+        "locked": false,
+        "default": "<p>Every manufacturer arrives at a different point. Some have detailed guidelines and a design library. Some have a logo and an existing website theme. Some have neither.</p><p><em>We start from what is there and configure what is missing.</em></p>",
+        "enabled_features": [
+          "bold",
+          "italic",
+          "link",
+          "lists"
+        ]
+      },
+      {
+        "name": "callout_cta_text",
+        "label": "Link label",
+        "type": "text",
+        "required": false,
+        "locked": false,
+        "default": "Read how websites improve after launch",
+        "help_text": "Leave empty to hide the link."
+      },
+      {
+        "name": "callout_cta_link",
+        "label": "Link destination",
+        "type": "link",
+        "required": false,
+        "locked": false,
+        "supported_types": [
+          "EXTERNAL",
+          "CONTENT",
+          "FILE",
+          "EMAIL_ADDRESS",
+          "BLOG"
+        ],
+        "default": {
+          "url": {
+            "content_id": null,
+            "type": "EXTERNAL",
+            "href": "#"
+          },
+          "open_in_new_tab": false,
+          "no_follow": false
+        }
+      }
+    ],
+    "default": {
+      "callout_heading": "Where does the set-up start?",
+      "callout_body": "<p>Every manufacturer arrives at a different point. Some have detailed guidelines and a design library. Some have a logo and an existing website theme. Some have neither.</p><p><em>We start from what is there and configure what is missing.</em></p>",
+      "callout_cta_text": "Read how websites improve after launch",
+      "callout_cta_link": {
+        "url": {
+          "content_id": null,
+          "type": "EXTERNAL",
+          "href": "#"
+        },
+        "open_in_new_tab": false,
+        "no_follow": false
+      }
+    }
+  },
+  {
+    "name": "styles",
+    "label": "Styles",
+    "type": "group",
+    "tab": "STYLE",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "name": "background_style",
+        "label": "Background style",
+        "type": "choice",
+        "display": "radio",
+        "required": false,
+        "locked": false,
+        "choices": [
+          [
+            "flat",
+            "Flat colour"
+          ],
+          [
+            "gradient",
+            "Linear gradient"
+          ],
+          [
+            "radial",
+            "Soft radial glow"
+          ]
+        ],
+        "default": "flat",
+        "help_text": "Flat uses one colour. Linear blends two colours. Soft radial lays a blurred glow over a base colour. Brand pair: #F6F5F5 and #FFFFFF."
+      },
+      {
+        "name": "background_color",
+        "label": "Background colour",
+        "type": "color",
+        "required": false,
+        "locked": false,
+        "default": {
+          "color": "#F6F5F5",
+          "opacity": 100
+        },
+        "help_text": "Flat section background. Default is the page surface colour.",
+        "visibility": {
+          "controlling_field_path": "styles.background_style",
+          "controlling_value_regex": "flat",
+          "operator": "EQUAL"
+        }
+      },
+      {
+        "name": "background_gradient",
+        "label": "Linear gradient",
+        "type": "gradient",
+        "required": false,
+        "locked": false,
+        "visibility": {
+          "controlling_field_path": "styles.background_style",
+          "controlling_value_regex": "gradient",
+          "operator": "EQUAL"
+        },
+        "default": {
+          "side_or_corner": {
+            "verticalSide": "BOTTOM",
+            "horizontalSide": "LEFT"
+          },
+          "colors": [
+            {
+              "color": {
+                "r": 246,
+                "g": 245,
+                "b": 245,
+                "a": 1
+              }
+            },
+            {
+              "color": {
+                "r": 255,
+                "g": 255,
+                "b": 255,
+                "a": 1
+              }
+            }
+          ]
+        },
+        "help_text": "Defaults to #F6F5F5 into #FFFFFF."
+      },
+      {
+        "name": "radial_outer_color",
+        "label": "Radial: base colour",
+        "type": "color",
+        "required": false,
+        "locked": false,
+        "default": {
+          "color": "#F6F5F5",
+          "opacity": 100
+        },
+        "help_text": "The ground colour around the glow.",
+        "visibility": {
+          "controlling_field_path": "styles.background_style",
+          "controlling_value_regex": "radial",
+          "operator": "EQUAL"
+        }
+      },
+      {
+        "name": "radial_inner_color",
+        "label": "Radial: glow colour",
+        "type": "color",
+        "required": false,
+        "locked": false,
+        "default": {
+          "color": "#FFFFFF",
+          "opacity": 100
+        },
+        "help_text": "The colour of the soft glow.",
+        "visibility": {
+          "controlling_field_path": "styles.background_style",
+          "controlling_value_regex": "radial",
+          "operator": "EQUAL"
+        }
+      },
+      {
+        "name": "radial_blur",
+        "label": "Radial: blur",
+        "type": "number",
+        "display": "slider",
+        "required": false,
+        "locked": false,
+        "default": 80,
+        "min": 0,
+        "max": 200,
+        "step": 5,
+        "help_text": "How soft the glow edge is, in pixels. 0 is a hard edge; 80 is the default.",
+        "visibility": {
+          "controlling_field_path": "styles.background_style",
+          "controlling_value_regex": "radial",
+          "operator": "EQUAL"
+        }
+      },
+      {
+        "name": "radial_size",
+        "label": "Radial: glow size",
+        "type": "number",
+        "display": "slider",
+        "required": false,
+        "locked": false,
+        "default": 70,
+        "min": 20,
+        "max": 150,
+        "step": 5,
+        "help_text": "Width of the glow as a percentage of the section width.",
+        "visibility": {
+          "controlling_field_path": "styles.background_style",
+          "controlling_value_regex": "radial",
+          "operator": "EQUAL"
+        }
+      },
+      {
+        "name": "radial_position",
+        "label": "Radial: glow position",
+        "type": "choice",
+        "display": "select",
+        "required": false,
+        "locked": false,
+        "choices": [
+          [
+            "center",
+            "Centre"
+          ],
+          [
+            "top",
+            "Top"
+          ],
+          [
+            "bottom",
+            "Bottom"
+          ]
+        ],
+        "default": "center",
+        "visibility": {
+          "controlling_field_path": "styles.background_style",
+          "controlling_value_regex": "radial",
+          "operator": "EQUAL"
+        }
+      },
+      {
+        "name": "background_image",
+        "label": "Background image",
+        "type": "image",
+        "required": false,
+        "locked": false,
+        "default": {
+          "src": "",
+          "alt": "",
+          "loading": "lazy"
+        },
+        "help_text": "Optional. Covers the whole section, over the colour, gradient or glow. Decorative, so it has no alt text. Text colours are fixed for light grounds, so choose a light image or lower the opacity below. Leave empty for none."
+      },
+      {
+        "name": "background_image_opacity",
+        "label": "Background image opacity",
+        "type": "number",
+        "display": "slider",
+        "required": false,
+        "locked": false,
+        "default": 100,
+        "min": 10,
+        "max": 100,
+        "step": 5,
+        "help_text": "Lower this to let the colour or glow show through the image."
+      },
+      {
+        "name": "background_parallax",
+        "label": "Parallax scroll on background image",
+        "type": "boolean",
+        "display": "toggle",
+        "required": false,
+        "locked": false,
+        "default": true,
+        "help_text": "The image drifts slightly slower than the page as you scroll. Switched off automatically for visitors who prefer reduced motion."
+      },
+      {
+        "name": "background_parallax_strength",
+        "label": "Parallax strength",
+        "type": "number",
+        "display": "slider",
+        "required": false,
+        "locked": false,
+        "default": 15,
+        "min": 5,
+        "max": 40,
+        "step": 5,
+        "help_text": "How far the image travels, as a percentage of the section height."
+      },
+      {
+        "name": "section_padding",
+        "label": "Section padding",
+        "type": "spacing",
+        "required": false,
+        "locked": false,
+        "help_text": "Top and bottom space of the section. It shrinks automatically on phones. Left and right never go below the page gutter.",
+        "default": {
+          "padding": {
+            "top": {
+              "value": 96,
+              "units": "px"
+            },
+            "bottom": {
+              "value": 96,
+              "units": "px"
+            },
+            "left": {
+              "value": 0,
+              "units": "px"
+            },
+            "right": {
+              "value": 0,
+              "units": "px"
+            }
+          }
+        }
+      }
+    ],
+    "default": {
+      "background_style": "flat",
+      "background_color": {
+        "color": "#F6F5F5",
+        "opacity": 100
+      },
+      "background_gradient": {
+        "side_or_corner": {
+          "verticalSide": "BOTTOM",
+          "horizontalSide": "LEFT"
+        },
+        "colors": [
+          {
+            "color": {
+              "r": 246,
+              "g": 245,
+              "b": 245,
+              "a": 1
+            }
+          },
+          {
+            "color": {
+              "r": 255,
+              "g": 255,
+              "b": 255,
+              "a": 1
+            }
+          }
+        ]
+      },
+      "radial_outer_color": {
+        "color": "#F6F5F5",
+        "opacity": 100
+      },
+      "radial_inner_color": {
+        "color": "#FFFFFF",
+        "opacity": 100
+      },
+      "radial_blur": 80,
+      "radial_size": 70,
+      "radial_position": "center",
+      "background_image": {
+        "src": "",
+        "alt": "",
+        "loading": "lazy"
+      },
+      "background_image_opacity": 100,
+      "background_parallax": true,
+      "background_parallax_strength": 15,
+      "section_padding": {
+        "padding": {
+          "top": {
+            "value": 96,
+            "units": "px"
+          },
+          "bottom": {
+            "value": 96,
+            "units": "px"
+          },
+          "left": {
+            "value": 0,
+            "units": "px"
+          },
+          "right": {
+            "value": 0,
+            "units": "px"
+          }
+        }
+      }
+    }
+  }
+]

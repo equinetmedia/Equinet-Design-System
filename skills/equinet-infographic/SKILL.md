@@ -130,7 +130,9 @@ svg = g.render()
 Geometry: connector end points are box edge points; draw boxes first and connectors after; a fan-out shares one tab
 (`src_tab=False` on the 2nd+ branch); compute heights with `measure()` and fix every `g.warn` before rendering. Lucide
 names come from the repo's `assets/icons/lucide/` (`INDEX.md` shortlist first), one meaning per icon, drawn at Lucide's
-native stroke as the reference set does (see the open decision on rule 8 in the repo README for infographics).
+stroke 2 drawn as a true 2px at every size (README 8, ruled 2026-12-23). Padding follows README 10q: hub 32, node card 24 (20 on phones), icon to name 16, name to description 8.
+
+**Responsive hub fan-out (HTML build, `modules/sovereign-design-system.module`).** At 1100px and wider the hub sits above a five-column row joined by a trunk, branches, port tab, arrowhead and node dot. At 1099px and below the same cards stack in one column beside a left rail: a T branch per card and a rounded elbow into the last one, the arrowhead rotated -90 degrees. Connector geometry lives in module-local custom properties, not tokens.
 
 Hotspots: tab sets for ≥2 parts that each reveal something real; a lone detail is a disclosure (`'button'`). Panel text
 is lifted from the source content and flagged for confirmation. Use `more=True` (the "•••") only on hotspots.

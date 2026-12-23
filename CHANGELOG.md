@@ -28,6 +28,34 @@ Project. Every entry below represents a manual reconciliation pass — someone
 asked Claude, in that Project, to fold new development work into
 `tokens.css` / `README.md`, then committed the result here.
 
+## 2026-12-23 — Icon stroke 2 everywhere; rules 10q, 10r, 10s, 11d
+
+Owner rulings, Paul, from the `sovereign-design-system` build. **Every icon strokes at 2 on its 24 grid and scales with the
+icon** (rule 8); `--equinet-icon-stroke--substitute` changed from 1 to 2, which doubles the line weight of every Lucide icon
+that reads it (`.eq-icon`, `.eq-eyebrow__icon`, `built-for-growth-cards`) on the next `tokens.css` upload. New rules: 10q
+diagram cards pad by hierarchy (hub 32, node 24, icon gap 16, text gap 8), 10r sticky companion column, 10s no orphan words,
+11d the standard background control set. The hub-to-rail responsive infographic pattern is recorded in the infographic
+skill. Card hover lift stays a module-specific exception. `check-deployed-tokens.py` not run: run it after `tokens.css` is
+uploaded.
+
+Same day, from the same build: rule 10q now gives diagram cards a deeper bottom padding than top, and rule 10r puts the callout heading in the eyebrow style on the list eyebrow's line, with 48px under its last line.
+
+`sovereign-design-system` callout ground set to teal-50 at 80% (owner instruction, Paul); module-specific, not a rule.
+
+Icon stroke revised (owner instruction, Paul): after the live render, "scale proportionally" is replaced by **a true 2px at every size** (`calc(var(--equinet-icon-stroke) * 1px)` plus `vector-effect: non-scaling-stroke`). Applied to `components/bundle.css`, `sovereign-design-system`, `built-for-growth-cards`, README rule 8, the icon docs and the skills. The 22 infographic reference files still draw 3 px at 36 px and need reworking.
+
+Icon stroke sweep (owner instruction, Paul): the 2026-12-23 stroke ruling is now carried through every remaining place that still said 1: `components/bundle.css` (`.eq-icon`, `.eq-eyebrow__icon`), `built-for-growth-cards` (inline SVG attribute and CSS fallback), `PROMPT-TEMPLATE.md`, `assets/REWORKING.md`, the infographic reference files and the layout visual kit. The infographics open decision on icon stroke is resolved.
+
+Token added the same day (owner instruction, Paul): `--equinet-shadow-callout--teal`, the sovereign-design-system callout's
+two-layer teal-600 shadow. No existing value matched; no existing token changed.
+
+## 2026-12-23 — modules/: sovereign-design-system
+
+Second HubSpot module kept in this repo (owner instruction, Paul): `modules/sovereign-design-system.module`, built from Figma
+node 1301:3883. Hub-and-five-cards infographic, benefits list and a sticky callout; editable flat, gradient or radial
+background (#F6F5F5 to #FFFFFF defaults) with optional parallax image; 2px icon strokes; no orphan words. Built on the live
+`tokens.css` (VERSION 2026-12-22); the module as first built added no tokens. The callout's teal two-layer shadow was promoted to `--equinet-shadow-callout--teal` the same day. Not audited, not yet uploaded to or rendered in HubSpot.
+
 ## 2026-12-22 — Two tokens promoted: `--equinet-color-border--soft`, `--equinet-shadow-card--raised`
 
 Owner instruction, Paul, 2026-12-22. The two promotion candidates logged from `client_stories`. Additive; no existing value

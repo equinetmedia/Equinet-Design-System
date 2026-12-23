@@ -71,7 +71,7 @@ The two groups that do carry live text — `comps/` (60 runs) and `marketing/`
 - **One accent.** Move it to the element that is the point; don't add a
   second.
 - **Glyphs:** Equinet's own icons first, otherwise Lucide at
-  `stroke-width="1"`, never over 48px, path fetched from the library with a
+  `stroke-width="2"` drawn as a true 2px at every size, never over 48px, path fetched from the library with a
   `<!-- lucide/name -->` comment. Never draw a glyph by hand. Inside a `tile`,
   keep the glyph white.
 - **Never invent data.** A `data` element is sized to a real figure from the
