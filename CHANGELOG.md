@@ -28,6 +28,14 @@ Project. Every entry below represents a manual reconciliation pass — someone
 asked Claude, in that Project, to fold new development work into
 `tokens.css` / `README.md`, then committed the result here.
 
+## 2026-12-23 — modules/: sovereign-design-system
+
+Second HubSpot module kept in this repo (owner instruction, Paul): `modules/sovereign-design-system.module`, built from Figma
+node 1301:3883. Hub-and-five-cards infographic, benefits list and a sticky callout; editable flat, gradient or radial
+background (#F6F5F5 to #FFFFFF defaults) with optional parallax image; 2px icon strokes; no orphan words. Built on the live
+`tokens.css` (VERSION 2026-12-22), no tokens added or changed. Promotion candidate left for a later decision: the callout's
+teal two-layer shadow. Not audited, not yet uploaded to or rendered in HubSpot.
+
 ## 2026-12-22 — Two tokens promoted: `--equinet-color-border--soft`, `--equinet-shadow-card--raised`
 
 Owner instruction, Paul, 2026-12-22. The two promotion candidates logged from `client_stories`. Additive; no existing value

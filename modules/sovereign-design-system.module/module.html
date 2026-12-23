@@ -1,0 +1,153 @@
+{{ require_css(get_asset_url("/modules/tokens.css")) }}
+{#
+  sovereign-design-system
+  Built from Figma node 1301:3883 (section__sovereign-design-system · desktop 1440), file A3XMvWX47Tf1191jomeEmH.
+  Icons: Lucide v1.59.0 (ISC), vendored in the Equinet design system (assets/icons/lucide) and the status/CheckCircle-Fill
+  export. Inline SVG, decorative, not editor-swappable (the branch icons are a fixed choice list).
+#}
+{% set uid = name %}
+{% set lvl = module.heading_level if module.heading_level in ['h1','h2','h3','h4','h5','h6'] else 'h2' %}
+{% set pad = module.styles.section_padding.padding %}
+
+{# Exact vectors from Lucide v1.59.0 (assets/icons/lucide/<name>.svg). Stroke weight comes from module.css. #}
+{% macro branch_icon(icon) %}
+  <svg class="sovereign-design-system__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" role="presentation">
+    {% if icon == 'presentation' %}
+      <path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/>
+    {% elif icon == 'file-pen-line' %}
+      <path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/><path d="M14.487 7.858A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"/><path d="M8 18h1"/>
+    {% elif icon == 'file-text' %}
+      <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>
+    {% elif icon == 'megaphone' %}
+      <path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/>
+    {% else %}
+      <rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/>
+    {% endif %}
+  </svg>
+{% endmacro %}
+
+{% set st = module.styles %}
+{% set bgstyle = st.background_style %}
+{% set has_image = st.background_image.src %}
+{% set parallax_on = has_image and st.background_parallax %}
+{% set radial_y = '50%' %}
+{% if st.radial_position == 'top' %}{% set radial_y = '0%' %}{% elif st.radial_position == 'bottom' %}{% set radial_y = '100%' %}{% endif %}
+<section
+  class="sovereign-design-system"
+  aria-labelledby="{{ uid }}-heading"
+  data-parallax="{{ 'true' if parallax_on else 'false' }}"
+  style="--sovereign-design-system-pad-top: {{ pad.top.value }}{{ pad.top.units }}; --sovereign-design-system-pad-right: {{ pad.right.value }}{{ pad.right.units }}; --sovereign-design-system-pad-bottom: {{ pad.bottom.value }}{{ pad.bottom.units }}; --sovereign-design-system-pad-left: {{ pad.left.value }}{{ pad.left.units }}; --sovereign-design-system-parallax: {{ st.background_parallax_strength|default(15) }}%; background-color: {% if bgstyle == 'radial' %}{{ st.radial_outer_color.css }}{% else %}{{ st.background_color.css }}{% endif %};{% if bgstyle == 'gradient' %} background-image: {{ st.background_gradient.css }};{% endif %}{% if bgstyle == 'radial' %} --sovereign-design-system-radial-inner: {{ st.radial_inner_color.css }}; --sovereign-design-system-radial-blur: {{ st.radial_blur|default(80) }}px; --sovereign-design-system-radial-size: {{ st.radial_size|default(70) }}%; --sovereign-design-system-radial-y: {{ radial_y }};{% endif %}"
+>
+  {# Decorative background layers: soft radial glow, then the optional uploaded image (parallax is driven by module.js). #}
+  {% if bgstyle == 'radial' or has_image %}
+    <div class="sovereign-design-system__bg" aria-hidden="true">
+      {% if bgstyle == 'radial' %}<div class="sovereign-design-system__bg-glow"></div>{% endif %}
+      {% if has_image %}<div class="sovereign-design-system__bg-image" style="background-image: url('{{ st.background_image.src }}'); opacity: {{ (st.background_image_opacity|default(100)) / 100 }};"></div>{% endif %}
+    </div>
+  {% endif %}
+  <div class="sovereign-design-system__inner">
+
+    {# ---------------------------------------------------------------- HEADER ---------------------------------- #}
+    <header class="sovereign-design-system__header" data-reveal>
+      {% if module.eyebrow_text %}
+        <p class="sovereign-design-system__eyebrow">
+          {# Exact vector from Lucide "component" (Figma layer: icon/component, 16px). Not editor-swappable. #}
+          <svg class="sovereign-design-system__eyebrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" role="presentation">
+            <path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/><path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"/><path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z"/><path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/>
+          </svg>
+          <span>{{ module.eyebrow_text }}</span>
+        </p>
+      {% endif %}
+
+      {# Figma layer: h2-Heading. Level is editor-controlled, default h2. The class repeats in module.css (heading lock). #}
+      <{{ lvl }} id="{{ uid }}-heading" class="sovereign-design-system__heading">{{ module.heading }}</{{ lvl }}>
+
+      {% if module.lead %}
+        <p class="sovereign-design-system__lead">{{ module.lead }}</p>
+      {% endif %}
+    </header>
+
+    {# ------------------------------------------------------------- DIAGRAM ------------------------------------- #}
+    <figure class="sovereign-design-system__diagram" aria-labelledby="{{ uid }}-hub-name">
+      <div class="sovereign-design-system__hub" data-reveal>
+        {# Exact vector from Lucide "component" (Figma layer: icon/component, 36px). Not editor-swappable. #}
+        <svg class="sovereign-design-system__hub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" role="presentation">
+          <path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/><path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"/><path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z"/><path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/>
+        </svg>
+        <p id="{{ uid }}-hub-name" class="sovereign-design-system__hub-name">{{ module.hub.hub_name }}</p>
+        {% if module.hub.hub_description %}
+          <p class="sovereign-design-system__hub-description">{{ module.hub.hub_description }}</p>
+        {% endif %}
+      </div>
+
+      {% if module.cards %}
+        <ul class="sovereign-design-system__cards" role="list">
+          {% for card in module.cards %}
+            <li class="sovereign-design-system__card-item" data-reveal style="--sovereign-design-system-i: {{ loop.index0 }};">
+              {# Connector parts are decorative: arrowhead (pointing at the card) and node dot on the card edge. #}
+              <span class="sovereign-design-system__arrow" aria-hidden="true">
+                <svg viewBox="0 0 14 11" preserveAspectRatio="none" focusable="false" role="presentation"><path d="M2 1.5h10L7 9.5z"/></svg>
+              </span>
+              <span class="sovereign-design-system__dot" aria-hidden="true"></span>
+              <div class="sovereign-design-system__card">
+                {{ branch_icon(card.cards_icon) }}
+                <p class="sovereign-design-system__card-name">{{ card.cards_name }}</p>
+                {% if card.cards_description %}
+                  <p class="sovereign-design-system__card-description">{{ card.cards_description }}</p>
+                {% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </figure>
+
+    {# ------------------------------------------------------------ TWO COLUMNS --------------------------------- #}
+    <div class="sovereign-design-system__columns">
+
+      <div class="sovereign-design-system__benefits">
+        {% if module.show_benefits_eyebrow and module.benefits_eyebrow %}
+          <p class="sovereign-design-system__eyebrow sovereign-design-system__eyebrow--teal" data-reveal>{{ module.benefits_eyebrow }}</p>
+        {% endif %}
+        {% if module.benefits %}
+          <ul class="sovereign-design-system__benefit-list" role="list">
+            {% for item in module.benefits %}
+              <li class="sovereign-design-system__benefit" data-reveal style="--sovereign-design-system-i: {{ loop.index0 }};">
+                {# Exact vector from Figma export status/CheckCircle-Fill (32 artboard drawn at 24px). Colours via module.css. #}
+                <svg class="sovereign-design-system__check" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false" role="presentation">
+                  <path class="sovereign-design-system__check-disc" d="M16 29.3332C23.3638 29.3332 29.3334 23.3636 29.3334 15.9998C29.3334 8.63604 23.3638 2.6665 16 2.6665C8.63622 2.6665 2.66669 8.63604 2.66669 15.9998C2.66669 23.3636 8.63622 29.3332 16 29.3332Z"/>
+                  <path class="sovereign-design-system__check-mark" d="M21.3334 12L14 19.3333L10.6667 16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="sovereign-design-system__benefit-text">
+                  <p class="sovereign-design-system__benefit-lead-in">{{ item.benefits_lead_in }}</p>
+                  {% if item.benefits_body %}<p class="sovereign-design-system__benefit-body">{{ item.benefits_body }}</p>{% endif %}
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+
+      <div class="sovereign-design-system__callout" data-reveal>
+        {% if module.callout.callout_heading %}
+          <h3 class="sovereign-design-system__callout-heading">{{ module.callout.callout_heading }}</h3>
+        {% endif %}
+        {% if module.callout.callout_body %}
+          <div class="sovereign-design-system__callout-body">{{ module.callout.callout_body }}</div>
+        {% endif %}
+        {% set cta = module.callout.callout_cta_link %}
+        {% if module.callout.callout_cta_text and cta.url.href %}
+          <a class="sovereign-design-system__cta" href="{{ cta.url.href }}"{% if cta.open_in_new_tab %} target="_blank"{% endif %}{% if cta.open_in_new_tab and cta.no_follow %} rel="noopener nofollow"{% elif cta.open_in_new_tab %} rel="noopener"{% elif cta.no_follow %} rel="nofollow"{% endif %}>
+            <span class="sovereign-design-system__cta-label">{{ module.callout.callout_cta_text }}</span>
+            {% if cta.open_in_new_tab %}<span class="sovereign-design-system__sr">(opens in a new tab)</span>{% endif %}
+            {# Exact vector from assets/icons/arrow-solid.svg (Figma layer: icon/arrow, 20px). Inside the anchor so label + arrow are one target. Not editor-swappable. #}
+            <span class="sovereign-design-system__cta-icon" aria-hidden="true">
+              <svg viewBox="216.598 33.204 15.627 13.129" fill="none" focusable="false" role="presentation"><path d="M231.948 40.4331L226.323 46.0581C226.147 46.2342 225.908 46.3331 225.659 46.3331C225.41 46.3331 225.171 46.2342 224.995 46.0581C224.819 45.882 224.72 45.6431 224.72 45.394C224.72 45.1449 224.819 44.9061 224.995 44.7299L229.019 40.7073H217.535C217.286 40.7073 217.048 40.6085 216.872 40.4327C216.696 40.2569 216.598 40.0184 216.598 39.7698C216.598 39.5212 216.696 39.2827 216.872 39.1069C217.048 38.9311 217.286 38.8323 217.535 38.8323H229.019L224.997 34.8073C224.821 34.6312 224.722 34.3923 224.722 34.1432C224.722 33.8942 224.821 33.6553 224.997 33.4792C225.173 33.303 225.412 33.2041 225.661 33.2041C225.91 33.2041 226.149 33.303 226.325 33.4792L231.95 39.1042C232.037 39.1914 232.107 39.295 232.154 39.4091C232.201 39.5232 232.225 39.6455 232.225 39.7689C232.225 39.8924 232.201 40.0147 232.153 40.1286C232.106 40.2426 232.036 40.3461 231.948 40.4331Z" fill="currentColor"/></svg>
+            </span>
+          </a>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</section>
