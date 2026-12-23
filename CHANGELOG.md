@@ -40,6 +40,8 @@ uploaded.
 
 Same day, from the same build: rule 10q now gives diagram cards a deeper bottom padding than top, and rule 10r puts the callout heading in the eyebrow style on the list eyebrow's line, with 48px under its last line.
 
+`sovereign-design-system` callout ground set to teal-50 at 80% (owner instruction, Paul); module-specific, not a rule.
+
 Token added the same day (owner instruction, Paul): `--equinet-shadow-callout--teal`, the sovereign-design-system callout's
 two-layer teal-600 shadow. No existing value matched; no existing token changed.
 

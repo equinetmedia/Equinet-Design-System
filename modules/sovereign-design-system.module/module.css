@@ -470,7 +470,10 @@
 
 /* Callout card (Figma "Column / Where does the set-up start"). The top padding is shared with the benefits column so the two
    headings sit on one line: the benefits column is pushed down by the same amount (see __benefits). */
-.sovereign-design-system { --sovereign-design-system-callout-pad-top: var(--equinet-space-lg, 32px); }
+.sovereign-design-system {
+  --sovereign-design-system-callout-pad-top: var(--equinet-space-lg, 32px);
+  --sovereign-design-system-callout-fill: 80%; /* callout ground opacity, ruled 2026-12-23 */
+}
 .sovereign-design-system .sovereign-design-system__callout {
   display: flex;
   flex-direction: column;
@@ -481,7 +484,8 @@
   top: var(--equinet-space-4xl, 96px); /* clears the site's auto-hiding header when it slides back in on scroll up */
   align-self: start;
   padding: calc(var(--sovereign-design-system-callout-pad-top) - var(--equinet-border-width-sm, 1px)) var(--equinet-space-lg, 32px) var(--equinet-space-2xl, 48px); /* 32px top (less the 1px border, so the heading sits on the eyebrow's line) and sides (Figma scale/800), 48px bottom: generous clear space under the link */
-  background-color: var(--equinet-color-teal-50, #F1FAFA);
+  background-color: var(--equinet-color-teal-50, #F1FAFA); /* fallback where color-mix is unsupported */
+  background-color: color-mix(in srgb, var(--equinet-color-teal-50, #F1FAFA) var(--sovereign-design-system-callout-fill, 80%), transparent); /* teal-50 at 80%: the page ground and any background image show through; text stays fully opaque */
   border: var(--equinet-border-width-sm, 1px) solid var(--equinet-color-teal-200, #BAE4E7);
   border-radius: var(--equinet-radius-card, 7px);
   /* Teal two-layer shadow, promoted to a token 2026-12-23. Figma: -1 1 7 -1 #2A798933, -4 17 44 0 #2A79891A. */
