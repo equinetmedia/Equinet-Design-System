@@ -481,8 +481,8 @@
   background-color: var(--equinet-color-teal-50, #F1FAFA);
   border: var(--equinet-border-width-sm, 1px) solid var(--equinet-color-teal-200, #BAE4E7);
   border-radius: var(--equinet-radius-card, 7px);
-  /* PROMOTION CANDIDATE: teal-tinted two-layer shadow has no token. Transcribed from Figma: -1 1 7 -1 #2A798933, -4 17 44 0 #2A79891A. */
-  box-shadow: -1px 1px 7px -1px rgba(42, 121, 137, 0.2), -4px 17px 44px 0 rgba(42, 121, 137, 0.1);
+  /* Teal two-layer shadow, promoted to a token 2026-12-23. Figma: -1 1 7 -1 #2A798933, -4 17 44 0 #2A79891A. */
+  box-shadow: var(--equinet-shadow-callout--teal, -1px 1px 7px -1px rgba(42, 121, 137, 0.2), -4px 17px 44px 0 rgba(42, 121, 137, 0.1));
 }
 .sovereign-design-system .sovereign-design-system__callout-heading {
   margin: 0 !important;

@@ -9,7 +9,7 @@ depends_on: tokens.css
 
 # Tokens that cannot be expressed in tokens.json
 
-`tokens.css` declares **273** variables. **188** are emitted as
+`tokens.css` declares **274** variables. **189** are emitted as
 tokens; **85** have no representation in Claude Design's schema
 and are listed below with the reason.
 

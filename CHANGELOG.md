@@ -38,13 +38,15 @@ diagram cards pad by hierarchy (hub 32, node 24, icon gap 16, text gap 8), 10r s
 skill. Card hover lift stays a module-specific exception. `check-deployed-tokens.py` not run: run it after `tokens.css` is
 uploaded.
 
+Token added the same day (owner instruction, Paul): `--equinet-shadow-callout--teal`, the sovereign-design-system callout's
+two-layer teal-600 shadow. No existing value matched; no existing token changed.
+
 ## 2026-12-23 — modules/: sovereign-design-system
 
 Second HubSpot module kept in this repo (owner instruction, Paul): `modules/sovereign-design-system.module`, built from Figma
 node 1301:3883. Hub-and-five-cards infographic, benefits list and a sticky callout; editable flat, gradient or radial
 background (#F6F5F5 to #FFFFFF defaults) with optional parallax image; 2px icon strokes; no orphan words. Built on the live
-`tokens.css` (VERSION 2026-12-22), no tokens added or changed. Promotion candidate left for a later decision: the callout's
-teal two-layer shadow. Not audited, not yet uploaded to or rendered in HubSpot.
+`tokens.css` (VERSION 2026-12-22); the module as first built added no tokens. The callout's teal two-layer shadow was promoted to `--equinet-shadow-callout--teal` the same day. Not audited, not yet uploaded to or rendered in HubSpot.
 
 ## 2026-12-22 — Two tokens promoted: `--equinet-color-border--soft`, `--equinet-shadow-card--raised`
 

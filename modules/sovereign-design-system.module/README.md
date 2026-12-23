@@ -38,7 +38,7 @@ New module. Section with eyebrow, heading, lead, a hub-and-five-cards infographi
 - **Accessibility:** section named by the heading, figure with list semantics, decorative icons `aria-hidden`, new-tab links announce "(opens in a new tab)", visible focus, reduced motion respected.
 
 ## Open items
-- **Token promotion candidate:** the callout's teal two-layer shadow (`-1px 1px 7px -1px rgba(42,121,137,.2)`, `-4px 17px 44px 0 rgba(42,121,137,.1)`) is a literal in module.css, transcribed from Figma. No token exists.
+- **Token promoted 2026-12-23:** the callout's teal two-layer shadow is now `--equinet-shadow-callout--teal` in `tokens.css`. Upload `tokens.css` to the theme before this module, or the CSS fallback carries the same value.
 - **Contrast:** the orange eyebrow measures 3.14:1 on #F6F5F5 (3.41:1 on white, the signed-off figure). Needs the grey-ground exception confirmed.
 - **Link label wrap:** when the callout link wraps on tablet or phone, the arrow sits at the far right of the label.
 - **Fixed minimum card height** (194px at 1100px and wider) leaves empty space in cards with short copy.

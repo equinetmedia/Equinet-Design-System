@@ -808,6 +808,11 @@
                                       effect style (blur 10) that the SHADOWS note above
                                       says never shipped; --equinet-shadow-card (blur 5)
                                       is unchanged · pricing-hero-banner · 2026-11-12 */
+  --equinet-shadow-callout--teal: -1px 1px 7px -1px rgba(42, 121, 137, 0.2), -4px 17px 44px 0 rgba(42, 121, 137, 0.1);
+                                   /* teal callout panel (teal-50 fill, teal-200 border). Two layers, both
+                                      teal-600 #2A7989: a tight -1/1 blur 7 spread -1 at 20%, and a soft
+                                      -4/17 blur 44 at 10%. Figma node 1301:3883 effect, transcribed
+                                      exactly · sovereign-design-system · 2026-12-23 */
 
   /* ==========================================================================
      MAUVE & GREEN RAMPS + TEAL-850                [Module: where-to-start]

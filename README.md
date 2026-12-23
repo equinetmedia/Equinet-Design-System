@@ -1160,8 +1160,8 @@ patterns generalize past Equinet; its tokens don't belong in this file.
 - **Ruled 2026-12-23 (Paul): `sovereign-design-system` keeps its card hover as a module-specific exception.** The card lifts
   2px instead of the canonical `translateY(-6px)`. It does not become a rule and is not to be copied into another module.
 - **Ruled 2026-12-23 (Paul): rules 10q, 10r, 10s and 11d added, and the hub-to-rail responsive infographic pattern recorded
-  in `skills/equinet-infographic/SKILL.md`.** Raised by `sovereign-design-system`. Still undecided from that build: a token
-  for the callout's teal two-layer shadow, and the orange eyebrow on `#F6F5F5` (3.14:1 against the signed-off 3.41:1 on white).
+  in `skills/equinet-infographic/SKILL.md`.** Raised by `sovereign-design-system`. Token `--equinet-shadow-callout--teal` added the same day for
+  the callout's two-layer teal shadow (no existing value matched). Still undecided from that build: the orange eyebrow on `#F6F5F5` (3.14:1 against the signed-off 3.41:1 on white).
 
 - **Ruled 2026-12-22 (Paul): `client_stories` keeps three differences as one-off exceptions, scoped to that module.** They do not
   become rules and are not to be copied into another module: (1) hover grows the card (`scale(1.02)`) instead of the canonical
