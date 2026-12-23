@@ -42,6 +42,8 @@ Same day, from the same build: rule 10q now gives diagram cards a deeper bottom 
 
 `sovereign-design-system` callout ground set to teal-50 at 80% (owner instruction, Paul); module-specific, not a rule.
 
+Icon stroke sweep (owner instruction, Paul): the 2026-12-23 stroke ruling is now carried through every remaining place that still said 1: `components/bundle.css` (`.eq-icon`, `.eq-eyebrow__icon`), `built-for-growth-cards` (inline SVG attribute and CSS fallback), `PROMPT-TEMPLATE.md`, `assets/REWORKING.md`, the infographic reference files and the layout visual kit. The infographics open decision on icon stroke is resolved.
+
 Token added the same day (owner instruction, Paul): `--equinet-shadow-callout--teal`, the sovereign-design-system callout's
 two-layer teal-600 shadow. No existing value matched; no existing token changed.
 

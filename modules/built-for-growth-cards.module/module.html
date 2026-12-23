@@ -1,7 +1,7 @@
 {{ require_css(get_asset_url("/modules/tokens.css")) }}
 {# Baked-in marker icons: Lucide v1.59.0 (ISC), vendored in the Equinet design system (assets/icons/lucide).
    Stroke weight comes from module.css (--equinet-icon-stroke--substitute). Decorative: hidden from assistive tech. #}
-{% macro marker_icon(key) %}<svg class="built-for-growth-cards__marker-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{% macro marker_icon(key) %}<svg class="built-for-growth-cards__marker-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 {% if key == 'search' %}<!-- lucide/search --><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" />
 {% elif key == 'user-check' %}<!-- lucide/user-check --><path d="m16 11 2 2 4-4" /> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" />
 {% elif key == 'flask-conical' %}<!-- lucide/flask-conical --><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" />

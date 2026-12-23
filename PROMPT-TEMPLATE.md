@@ -95,7 +95,7 @@ clone) *before* starting, then prompt normally.
 > **Icons — `assets/icons/`.** Only the three root icons take `currentColor`.
 > For anything with no Equinet geometry, use Lucide — generously, on cards,
 > lists, stats and steps. 24×24 canvas, round caps and joins,
-> `stroke-width="1"`, no icon over 48px, a `<!-- lucide/name -->` source
+> `stroke-width="2"` (scales with the icon), no icon over 48px, a `<!-- lucide/name -->` source
 > comment. Fetch paths from the library; never draw a glyph by hand.
 > See `ICON-REFERENCE.md`. `nodes/` are white glyphs on dark tiles: keep the
 > tile, swap the glyph for Lucide (except `node-hubspot`, a brand mark). For `service-tiles/`, the tile is the brand asset but the white glyph

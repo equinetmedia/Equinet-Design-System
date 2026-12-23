@@ -1710,12 +1710,12 @@
 
 .eq-icon svg { width: 100%; height: 100%; }
 
-/* Only strokes are overridden; Equinet's own 2px marks are not .eq-icon and
-   keep their weight. 48px is the ceiling from the same ruling. */
-.eq-icon svg[stroke-width] { stroke-width: var(--equinet-icon-stroke--substitute, 1); }
+/* Every icon strokes at --equinet-icon-stroke (2 on the 24 grid) and scales with its size
+   (ruled 2026-12-23, replacing the 1px substitute weight). 48px is the ceiling. */
+.eq-icon svg[stroke-width] { stroke-width: var(--equinet-icon-stroke, 2); }
 .eq-icon { max-width: 48px; max-height: 48px; }
 
-.eq-eyebrow__icon svg[stroke-width] { stroke-width: var(--equinet-icon-stroke--substitute, 1); }
+.eq-eyebrow__icon svg[stroke-width] { stroke-width: var(--equinet-icon-stroke, 2); }
 
 /* ---------------------------------------------- the pill takes no icon --
    RULED 2026-10-17. `.eq-eyebrow--solid` is plain text. Never an icon.
