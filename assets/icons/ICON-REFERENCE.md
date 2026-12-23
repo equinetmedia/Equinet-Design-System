@@ -65,12 +65,12 @@ exists only in Phosphor, use the **Regular** weight, rescale to a 24 × 24
 viewBox, and expect to check it optically against a real icon rather than
 trusting the numbers.
 
-## Every icon strokes at 2, scales with its size, and never exceeds 48px
+## Every icon draws a true 2px stroke at every size, and never exceeds 48px
 
 **Rule set 2026-12-23 (Paul), superseding the 2026-09-24 rule that substituted icons declare 1.** Every icon, Equinet's own
 or a Lucide or other substitute, declares `stroke-width` 2 on its 24 canvas and renders at 48px or smaller. The stroke
-scales proportionally with the icon: 2px at 24px, about 1.3px at 16px, 3px at 36px. Do not use
-`vector-effect: non-scaling-stroke`, and never override the declared value per icon.
+draws a true 2px line at every rendered size (2px at 16px, 36px or 48px): `stroke-width` as `calc(var(--equinet-icon-stroke) * 1px)` with
+`vector-effect: non-scaling-stroke` on each shape, and never a per-icon override.
 
 | | Equinet's own | Substituted |
 | --- | --- | --- |

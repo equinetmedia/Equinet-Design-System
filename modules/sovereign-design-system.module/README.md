@@ -34,7 +34,7 @@ New module. Section with eyebrow, heading, lead, a hub-and-five-cards infographi
 - **Last benefit** has no divider or bottom padding.
 - **Orphans:** `text-wrap: balance` on headings, names and the link label; `text-wrap: pretty` on paragraphs. `module.js` joins the last two words with a non-breaking space where `pretty` is unsupported.
 - **Motion:** card hover or focus lifts 2px with `--equinet-shadow-card--hover`; below-the-fold items fade up on a stagger (IntersectionObserver); optional background parallax (rAF-throttled, translate only). All off for `prefers-reduced-motion`.
-- **Icons:** vendored Lucide plus `status/CheckCircle-Fill.svg` and `arrow-solid.svg`, inlined, stroke 2 on the 24 grid scaling with the icon (`--equinet-icon-stroke`, README 8).
+- **Icons:** vendored Lucide plus `status/CheckCircle-Fill.svg` and `arrow-solid.svg`, inlined, a true 2px stroke at every size (`--equinet-icon-stroke` with `vector-effect: non-scaling-stroke`, README 8).
 - **Accessibility:** section named by the heading, figure with list semantics, decorative icons `aria-hidden`, new-tab links announce "(opens in a new tab)", visible focus, reduced motion respected.
 
 ## Open items

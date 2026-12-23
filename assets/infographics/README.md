@@ -142,8 +142,9 @@ eqg primitives and tokens.
 
 ## Open decisions
 
-1. **Icon stroke. Resolved 2026-12-23.** Rule 8 now says stroke 2 on the 24 grid,
-   scaling with the icon, so the 22 files (3 px at 36 px) and the modules agree.
+1. **Icon stroke. Ruled 2026-12-23.** Rule 8 now says every icon draws a true 2px
+   line at every size. The 22 files still draw the native 3 px at 36 px, so their
+   icons need reworking to 2 px (`vector-effect: non-scaling-stroke`).
 2. **Contrast failures drawn with valid tokens, left as drawn.** Measured
    per text element:
    - `…pricing-pays-off`: the 18 px source lines in `charade-400` (2.97:1)

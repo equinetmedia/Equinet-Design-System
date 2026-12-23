@@ -152,7 +152,7 @@ carrying them has been shared.
 ## Icons: stroke 2, max 48px
 
 Ruled 2026-12-23. Every icon, Lucide or otherwise substituted included, declares
-`stroke-width="2"` on its 24 grid and the stroke scales with the icon. This replaces the
+`stroke-width="2"` on its 24 grid and draws it as a true 2px line at every size (`vector-effect: non-scaling-stroke`). This replaces the
 2026-09-24 rule that substituted icons declare 1. No icon exceeds 48px, substituted
 or not; past that it reads as an illustration. Full rationale and the
 per-size arithmetic in `ICON-REFERENCE.md`.

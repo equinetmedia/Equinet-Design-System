@@ -64,7 +64,7 @@ recipe. `assets/marketing/` is the older set, kept for token provenance.
 **Icons — use Lucide freely.** Any section, list item, card, stat or step can
 carry an icon. Where Equinet has no geometry of its own, use Lucide as the
 primary iconography source, not a reluctant stand-in: `stroke-width` 2
-(scales with the icon, README 8), 24×24 canvas, round caps and joins, never over 48px, fetched from the library
+(a true 2px at every size, README 8), 24×24 canvas, round caps and joins, never over 48px, fetched from the library
 rather than drawn from memory. Add a one-line comment naming the icon
 (`<!-- lucide/target -->`) so its source is traceable. Equinet's own icons
 (`assets/icons/`) take priority where one fits.

@@ -87,8 +87,8 @@ Radius 7 (`radius-card`) everywhere; chips 7.5, tiles 9 at 80 px, round shapes u
 - **Icon tile**: 80 px `night-default`, radius 9, surface icon at half size. 56 px inside option boxes (`tiled=True`).
 - **Container header**: tile 48 px in from the corner, eyebrow 24 px right of it.
 - **Chip**: 41 tall, 1 px border, 20 px text, 16 px side padding.
-- **Icons**: Lucide at stroke 2 on the 24 grid, scaling with the icon: 36 px in a card (3 px stroke), 48 px centred hero.
-  Repo rule 8 agrees (ruled 2026-12-23).
+- **Icons**: Lucide drawn as a true 2 px stroke at every size (README 8, ruled 2026-12-23): 36 px in a card, 48 px centred hero.
+  The reference files still draw 3 px at 36 px and are to be reworked.
 - **"•••"**: three 2.6 px dots top right. Only on hotspots.
 
 ## Connectors (the thing that makes a diagram look finished)

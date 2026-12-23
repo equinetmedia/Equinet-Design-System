@@ -82,7 +82,7 @@
   flex: 0 0 auto;
   width: 16px;  /* Figma icon/component 16 x 16 */
   height: 16px;
-  stroke-width: var(--equinet-icon-stroke, 2); /* 2 on the 24 grid: 2px at 24px, scales with the icon (README 8) */
+  stroke-width: calc(var(--equinet-icon-stroke, 2) * 1px); /* a true 2px at every icon size (README 8) */
 }
 
 /* --- HEADING (design-locked h2) -------------------------------------------------------------------------------------
@@ -150,7 +150,7 @@
   width: 36px; /* Figma icon/component 36 x 36 (infographic hub icon) */
   height: 36px;
   color: var(--equinet-color-orange--light, #F5844D);
-  stroke-width: var(--equinet-icon-stroke, 2); /* 2 on the 24 grid: 2px at 24px, scales with the icon (README 8) */
+  stroke-width: calc(var(--equinet-icon-stroke, 2) * 1px); /* a true 2px at every icon size (README 8) */
 }
 .sovereign-design-system .sovereign-design-system__hub-name {
   margin: 0;
@@ -207,7 +207,7 @@
   height: 28px;
   margin-bottom: var(--equinet-space-2xs, 8px); /* 8 + the 8 flex gap = 16px icon-to-name: the icon is a separate beat from the text pair */
   color: var(--equinet-color-orange, #E06730);
-  stroke-width: var(--equinet-icon-stroke, 2); /* 2 on the 24 grid: 2px at 24px, scales with the icon (README 8) */
+  stroke-width: calc(var(--equinet-icon-stroke, 2) * 1px); /* a true 2px at every icon size (README 8) */
 }
 .sovereign-design-system .sovereign-design-system__card-name {
   margin: 0;
@@ -711,9 +711,14 @@
   .sovereign-design-system [data-reveal].is-pending { opacity: 0; transform: translateY(12px); }
 }
 
-/* --- ICON STROKE: 2 on the 24 grid, scaling with the icon -----------------------------------------------------------------
-   Every icon strokes at --equinet-icon-stroke (2) in its own 24-unit space, so the line is 2px at 24px and grows or shrinks
-   in proportion with the icon (README 8, ruled 2026-12-23). No vector-effect: the stroke is meant to scale. */
+/* --- ICON STROKE: a true 2px line at every size ---------------------------------------------------------------------------
+   Every icon draws --equinet-icon-stroke (2) as 2 screen pixels whatever its rendered size (README 8, ruled 2026-12-23: first
+   "scale with the icon", changed the same day after the 36px hub icon drew 3px). vector-effect is not inherited, so it is set
+   on each shape. The check-mark is a filled glyph and has no stroke. */
+.sovereign-design-system .sovereign-design-system__eyebrow-icon :is(path, circle, rect, line, polyline, polygon, ellipse),
+.sovereign-design-system .sovereign-design-system__hub-icon :is(path, circle, rect, line, polyline, polygon, ellipse),
+.sovereign-design-system .sovereign-design-system__icon :is(path, circle, rect, line, polyline, polygon, ellipse) { vector-effect: non-scaling-stroke; }
+
 /* --- TYPOGRAPHY: no orphan words ------------------------------------------------------------------------------------------
    balance evens short blocks (headings, card text, the link label); pretty keeps the last line of a paragraph from being a
    single word. module.js joins the last two words with a non-breaking space where text-wrap: pretty is unsupported. */
