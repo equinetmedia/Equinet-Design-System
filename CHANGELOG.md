@@ -28,6 +28,16 @@ Project. Every entry below represents a manual reconciliation pass — someone
 asked Claude, in that Project, to fold new development work into
 `tokens.css` / `README.md`, then committed the result here.
 
+## 2026-12-23 — Icons: a true 2px stroke at every size; callout shadow token
+
+Owner ruling (Paul). `tokens.css`: `--equinet-icon-stroke--substitute` changed from 1 to 2 (it now equals `--equinet-icon-stroke`;
+the name is kept so deployed modules that reference it keep working), and `--equinet-shadow-callout--teal` added (two-layer
+teal-600 callout shadow, no existing value matched). `components/bundle.css`: `.eq-icon` and `.eq-eyebrow__icon` draw
+`calc(var(--equinet-icon-stroke, 2) * 1px)` with `vector-effect: non-scaling-stroke` on each shape, so every icon is a true
+2px line at any size. Effect: every Lucide icon that reads the token or those classes renders at double its previous weight
+(`built-for-growth-cards` included) once `tokens.css` and `bundle.css` are uploaded. README rule 8 and the icon docs follow in the
+`sovereign-design-system` pull request. `check-deployed-tokens.py` not run: run it after `tokens.css` is uploaded.
+
 ## 2026-12-23 — Icon stroke 2 everywhere; rules 10q, 10r, 10s, 11d
 
 Owner rulings, Paul, from the `sovereign-design-system` build. **Every icon strokes at 2 on its 24 grid and scales with the
