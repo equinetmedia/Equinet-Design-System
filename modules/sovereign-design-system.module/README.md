@@ -28,12 +28,13 @@ New module. Section with eyebrow, heading, lead, a hub-and-five-cards infographi
 ## Notes
 - **Heading:** canonical locked h2 (Open Sans 800, 40px, line-height 0.91, letter-spacing -0.07em, uppercase, heading shadow, all `!important`). The live tokens supersede the Figma comp's older -4% tracking and 1.0 line-height. Phones use `--equinet-fontsize-h3` (32px) with the same lock.
 - **Infographic:** at 1100px and wider the five cards fan out under the hub (trunk, branches, port tab, arrowhead, node dot). At 1099px and below it becomes a left rail tree. Connector geometry lives in module-local custom properties.
-- **Card spacing hierarchy:** hub padding 32, card padding 24 (20 on phones), icon to name 16, name to description 8. The comp used 24 and 12 throughout; changed 2026-12-23 so outer padding outranks inner gaps.
+- **Card hover** lifts 2px, not the canonical 6px: a module-specific exception (ruled 2026-12-23, not a rule).
+- **Card spacing hierarchy (README 10q):** hub padding 32, card padding 24 (20 on phones), icon to name 16, name to description 8. The comp used 24 and 12 throughout; changed 2026-12-23 so outer padding outranks inner gaps.
 - **Columns:** benefits and callout sit in a two-column grid (`minmax(0,415fr) minmax(0,481fr)`, gap 64, 40 from 768 to 1023) that stacks at 767px and below. Both columns start level. The callout is `position: sticky` with `top: var(--equinet-space-4xl, 96px)` to clear the auto-hiding site header, and is static when stacked. A theme wrapper with `overflow: hidden` would stop it sticking.
 - **Last benefit** has no divider or bottom padding.
 - **Orphans:** `text-wrap: balance` on headings, names and the link label; `text-wrap: pretty` on paragraphs. `module.js` joins the last two words with a non-breaking space where `pretty` is unsupported.
 - **Motion:** card hover or focus lifts 2px with `--equinet-shadow-card--hover`; below-the-fold items fade up on a stagger (IntersectionObserver); optional background parallax (rAF-throttled, translate only). All off for `prefers-reduced-motion`.
-- **Icons:** vendored Lucide plus `status/CheckCircle-Fill.svg` and `arrow-solid.svg`, inlined, 2px non-scaling stroke (`--equinet-icon-stroke`).
+- **Icons:** vendored Lucide plus `status/CheckCircle-Fill.svg` and `arrow-solid.svg`, inlined, stroke 2 on the 24 grid scaling with the icon (`--equinet-icon-stroke`, README 8).
 - **Accessibility:** section named by the heading, figure with list semantics, decorative icons `aria-hidden`, new-tab links announce "(opens in a new tab)", visible focus, reduced motion respected.
 
 ## Open items

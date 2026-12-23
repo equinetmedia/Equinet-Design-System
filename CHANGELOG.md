@@ -28,6 +28,16 @@ Project. Every entry below represents a manual reconciliation pass — someone
 asked Claude, in that Project, to fold new development work into
 `tokens.css` / `README.md`, then committed the result here.
 
+## 2026-12-23 — Icon stroke 2 everywhere; rules 10q, 10r, 10s, 11d
+
+Owner rulings, Paul, from the `sovereign-design-system` build. **Every icon strokes at 2 on its 24 grid and scales with the
+icon** (rule 8); `--equinet-icon-stroke--substitute` changed from 1 to 2, which doubles the line weight of every Lucide icon
+that reads it (`.eq-icon`, `.eq-eyebrow__icon`, `built-for-growth-cards`) on the next `tokens.css` upload. New rules: 10q
+diagram cards pad by hierarchy (hub 32, node 24, icon gap 16, text gap 8), 10r sticky companion column, 10s no orphan words,
+11d the standard background control set. The hub-to-rail responsive infographic pattern is recorded in the infographic
+skill. Card hover lift stays a module-specific exception. `check-deployed-tokens.py` not run: run it after `tokens.css` is
+uploaded.
+
 ## 2026-12-23 — modules/: sovereign-design-system
 
 Second HubSpot module kept in this repo (owner instruction, Paul): `modules/sovereign-design-system.module`, built from Figma

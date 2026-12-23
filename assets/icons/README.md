@@ -60,7 +60,7 @@ same container-plus-glyph construction as the service tiles. An earlier audit
 misread the `#242630` tile as the glyph's own ink and recorded these as
 single-ink marks; corrected 2026-09-26. As with the tiles, **the tile is the
 brand asset and the white glyph is substitutable** with a context-appropriate
-Lucide icon (`stroke-width="1"`, white). Replace all five or none.
+Lucide icon (`stroke-width="2"`, white). Replace all five or none.
 
 A sixth file, `node-black-hubspot-1.svg` (its original export name), was **dropped as a true duplicate**:
 identical geometry to `node-hubspot.svg`, differing only by sub-0.001px
@@ -76,7 +76,7 @@ a white glyph — at a larger size, so they're a set of their own rather than
 mixed into the 43px nodes.
 
 Same rule as nodes and tiles: **the tile is fixed, the white glyph is
-substitutable** for a context-appropriate Lucide icon (`stroke-width="1"`,
+substitutable** for a context-appropriate Lucide icon (`stroke-width="2"`,
 white). Replace all four or none.
 
 Delivered as `commercial-*-icon` and `market-amplification-icon`; renamed to
@@ -149,11 +149,11 @@ card, a scene as a media panel. See `assets/illustrations/INDEX.md`.
 CSS — size and colour behaviour — but no geometry, because no `module.html`
 carrying them has been shared.
 
-## Substituted icons: 1px, max 48px
+## Icons: stroke 2, max 48px
 
-Rule set 2026-09-24. A Lucide or other substituted icon declares
-`stroke-width="1"` — half the weight of Equinet's own 2px icons, on purpose,
-so a substitute is identifiable on sight. No icon exceeds 48px, substituted
+Ruled 2026-12-23. Every icon, Lucide or otherwise substituted included, declares
+`stroke-width="2"` on its 24 grid and the stroke scales with the icon. This replaces the
+2026-09-24 rule that substituted icons declare 1. No icon exceeds 48px, substituted
 or not; past that it reads as an illustration. Full rationale and the
 per-size arithmetic in `ICON-REFERENCE.md`.
 
@@ -170,7 +170,7 @@ suggested substitute for each of the three icons still missing geometry.
 
 **Lucide is the iconography source for anything Equinet doesn't have its own
 geometry for — use it generously.** Cards, list items, stats, steps and
-service rows all benefit from an icon. Rules: `stroke-width="1"`, 24 × 24
+service rows all benefit from an icon. Rules: `stroke-width="2"`, 24 × 24
 canvas, round caps and joins, never over 48px, a one-line source comment
 (`<!-- lucide/name -->`), and path data fetched from the library rather than
 drawn from memory. The one thing to avoid is drawing a custom glyph by hand —

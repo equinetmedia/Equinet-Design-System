@@ -82,7 +82,7 @@
   flex: 0 0 auto;
   width: 16px;  /* Figma icon/component 16 x 16 */
   height: 16px;
-  stroke-width: calc(var(--equinet-icon-stroke, 2) * 1px); /* 2px on screen at every icon size */
+  stroke-width: var(--equinet-icon-stroke, 2); /* 2 on the 24 grid: 2px at 24px, scales with the icon (README 8) */
 }
 
 /* --- HEADING (design-locked h2) -------------------------------------------------------------------------------------
@@ -150,7 +150,7 @@
   width: 36px; /* Figma icon/component 36 x 36 (infographic hub icon) */
   height: 36px;
   color: var(--equinet-color-orange--light, #F5844D);
-  stroke-width: calc(var(--equinet-icon-stroke, 2) * 1px); /* 2px on screen at every icon size */
+  stroke-width: var(--equinet-icon-stroke, 2); /* 2 on the 24 grid: 2px at 24px, scales with the icon (README 8) */
 }
 .sovereign-design-system .sovereign-design-system__hub-name {
   margin: 0;
@@ -207,7 +207,7 @@
   height: 28px;
   margin-bottom: var(--equinet-space-2xs, 8px); /* 8 + the 8 flex gap = 16px icon-to-name: the icon is a separate beat from the text pair */
   color: var(--equinet-color-orange, #E06730);
-  stroke-width: calc(var(--equinet-icon-stroke, 2) * 1px); /* 2px on screen at every icon size */
+  stroke-width: var(--equinet-icon-stroke, 2); /* 2 on the 24 grid: 2px at 24px, scales with the icon (README 8) */
 }
 .sovereign-design-system .sovereign-design-system__card-name {
   margin: 0;
@@ -441,7 +441,7 @@
   height: 24px;
 }
 .sovereign-design-system .sovereign-design-system__check-disc { fill: var(--equinet-color-teal-default, #6BBFC6); }
-.sovereign-design-system .sovereign-design-system__check-mark { stroke: var(--equinet-color-blue-950, #011420); stroke-width: calc(var(--equinet-icon-stroke, 2) * 1px); }
+.sovereign-design-system .sovereign-design-system__check-mark { stroke: var(--equinet-color-blue-950, #011420); stroke-width: var(--equinet-icon-stroke, 2); }
 .sovereign-design-system .sovereign-design-system__benefit-text {
   display: flex;
   flex-direction: column;
@@ -702,14 +702,9 @@
   .sovereign-design-system [data-reveal].is-pending { opacity: 0; transform: translateY(12px); }
 }
 
-/* --- ICON STROKE: a true 2px line at every size ----------------------------------------------------------------------------
-   The Lucide icons are drawn on a 24-unit grid, so a plain stroke-width scales with the icon (1.3px at 16, 3px at 36).
-   non-scaling-stroke keeps the rendered line at --equinet-icon-stroke (2px) for the eyebrow, card, hub and tick icons. */
-.sovereign-design-system .sovereign-design-system__eyebrow-icon *,
-.sovereign-design-system .sovereign-design-system__hub-icon *,
-.sovereign-design-system .sovereign-design-system__icon *,
-.sovereign-design-system .sovereign-design-system__check-mark { vector-effect: non-scaling-stroke; }
-
+/* --- ICON STROKE: 2 on the 24 grid, scaling with the icon -----------------------------------------------------------------
+   Every icon strokes at --equinet-icon-stroke (2) in its own 24-unit space, so the line is 2px at 24px and grows or shrinks
+   in proportion with the icon (README 8, ruled 2026-12-23). No vector-effect: the stroke is meant to scale. */
 /* --- TYPOGRAPHY: no orphan words ------------------------------------------------------------------------------------------
    balance evens short blocks (headings, card text, the link label); pretty keeps the last line of a paragraph from being a
    single word. module.js joins the last two words with a non-breaking space where text-wrap: pretty is unsupported. */

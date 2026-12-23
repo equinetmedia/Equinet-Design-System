@@ -85,7 +85,7 @@ is therefore not evidence that it is unimportant — read `tokens.css`.
 | `--equinet-text-transform-h5` | `uppercase` | textTransform is not a valid field on a type style (confirmed against the grammar 2026-09-23); the h2 uppercase requirement lives in README.md and tokens.css |
 | `--equinet-text-transform-h6` | `uppercase` | textTransform is not a valid field on a type style (confirmed against the grammar 2026-09-23); the h2 uppercase requirement lives in README.md and tokens.css |
 | `--equinet-icon-stroke` | `2` | unitless number (a scale factor / stroke width) — no numeric family in the schema |
-| `--equinet-icon-stroke--substitute` | `1` | unitless number (a scale factor / stroke width) — no numeric family in the schema |
+| `--equinet-icon-stroke--substitute` | `2` | unitless number (a scale factor / stroke width) — no numeric family in the schema |
 | `--equinet-btn-scale--active` | `0.99` | unitless number (a scale factor / stroke width) — no numeric family in the schema |
 | `--equinet-motion-ease` | `ease-in-out` | easing curve — no family reads a timing function; consumed directly from tokens.css |
 | `--equinet-btn-scale--hover` | `1.03` | unitless number (a scale factor / stroke width) — no numeric family in the schema |
