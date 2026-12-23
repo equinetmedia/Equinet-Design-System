@@ -138,7 +138,7 @@
   width: 100%;
   max-width: 440px; /* Figma hub w440 */
   margin: 0 auto;
-  padding: var(--equinet-space-lg, 32px); /* 32px: the hub is the largest box, so it gets the largest padding (comp: 24; hierarchy: hub 32 > card 24 > text gaps) */
+  padding: var(--equinet-space-lg, 32px) var(--equinet-space-lg, 32px) var(--equinet-space-xl, 40px); /* 32px top and sides, 40px bottom: the hub is the largest box so it gets the largest padding, and the bottom is deeper so the text never sits tight on the edge (comp: 24; hierarchy: hub > card > text gaps) */
   background-color: var(--equinet-color-navy, #00426C);
   border-radius: var(--equinet-radius-card, 7px);
   box-shadow: var(--equinet-shadow-card--hover, -4px 34px 34px rgba(0, 0, 0, 0.07));
@@ -195,7 +195,7 @@
   align-items: flex-start;
   gap: var(--equinet-space-2xs, 8px); /* 8px between name and description: they read as one unit (proximity) */
   min-width: 0;
-  padding: var(--equinet-space-md, 24px); /* 24px: Figma card padding (+1px border = 25px inset); outer padding > icon gap (16) > text gap (8) */
+  padding: var(--equinet-space-md, 24px) var(--equinet-space-md, 24px) var(--equinet-space-lg, 32px); /* 24px top and sides (Figma card padding, +1px border = 25px inset), 32px bottom so text never sits tight on the bottom edge; outer padding > icon gap (16) > text gap (8) */
   background-image: linear-gradient(to bottom, var(--equinet-color-surface--alt, #F6F5F5), var(--equinet-color-surface, #FFFFFF));
   border: var(--equinet-border-width-sm, 1px) solid var(--equinet-color-border, #B1B7C8);
   border-radius: var(--equinet-radius-card, 7px);
@@ -412,6 +412,7 @@
   flex-direction: column;
   gap: var(--equinet-space-md, 24px); /* 24px: eyebrow y0-20, first item y44 */
   min-width: 0;
+  padding-top: var(--sovereign-design-system-callout-pad-top); /* "What it gives you" lands on the callout heading's line */
 }
 .sovereign-design-system .sovereign-design-system__benefit-list {
   display: flex;
@@ -467,7 +468,9 @@
   color: var(--equinet-color-body, #3B3F51); /* Figma colour/night/700 */
 }
 
-/* Callout card (Figma "Column / Where does the set-up start"). */
+/* Callout card (Figma "Column / Where does the set-up start"). The top padding is shared with the benefits column so the two
+   headings sit on one line: the benefits column is pushed down by the same amount (see __benefits). */
+.sovereign-design-system { --sovereign-design-system-callout-pad-top: var(--equinet-space-lg, 32px); }
 .sovereign-design-system .sovereign-design-system__callout {
   display: flex;
   flex-direction: column;
@@ -477,7 +480,7 @@
   position: sticky;
   top: var(--equinet-space-4xl, 96px); /* clears the site's auto-hiding header when it slides back in on scroll up */
   align-self: start;
-  padding: var(--equinet-space-lg, 32px); /* 32px: Figma scale/800 */
+  padding: calc(var(--sovereign-design-system-callout-pad-top) - var(--equinet-border-width-sm, 1px)) var(--equinet-space-lg, 32px) var(--equinet-space-2xl, 48px); /* 32px top (less the 1px border, so the heading sits on the eyebrow's line) and sides (Figma scale/800), 48px bottom: generous clear space under the link */
   background-color: var(--equinet-color-teal-50, #F1FAFA);
   border: var(--equinet-border-width-sm, 1px) solid var(--equinet-color-teal-200, #BAE4E7);
   border-radius: var(--equinet-radius-card, 7px);
@@ -485,16 +488,17 @@
   box-shadow: var(--equinet-shadow-callout--teal, -1px 1px 7px -1px rgba(42, 121, 137, 0.2), -4px 17px 44px 0 rgba(42, 121, 137, 0.1));
 }
 .sovereign-design-system .sovereign-design-system__callout-heading {
+  /* Same style as the "What it gives you" eyebrow (Open Sans 700 12/20, 0.2em, uppercase, teal-600; 4.72:1 on teal-50).
+     !important because the theme styles h3. */
   margin: 0 !important;
-  font-family: var(--equinet-font-body, 'Source Sans Pro', sans-serif) !important;
-  font-size: var(--equinet-fontsize-h4, 24px) !important;
-  font-weight: var(--equinet-fontweight-semibold, 600) !important;
-  line-height: var(--equinet-lineheight-h4, 24px) !important;
-  letter-spacing: normal !important;
-  text-transform: none !important;
+  font-family: var(--equinet-font-heading, 'Open Sans', sans-serif) !important;
+  font-size: var(--equinet-fontsize-kicker, 12px) !important;
+  font-weight: var(--equinet-fontweight-kicker, 700) !important;
+  line-height: var(--equinet-lineheight-body-sm, 20px) !important;
+  letter-spacing: var(--equinet-letterspacing-kicker, 0.2em) !important;
+  text-transform: uppercase !important;
   font-style: normal !important;
-  font-feature-settings: "onum" 1, "pnum" 1;
-  color: var(--equinet-color-heading, #242630) !important;
+  color: var(--equinet-color-teal-600, #2A7989) !important;
   text-shadow: none !important;
 }
 .sovereign-design-system .sovereign-design-system__callout-body {
@@ -615,13 +619,14 @@
   .sovereign-design-system .sovereign-design-system__diagram { padding: var(--equinet-space-sm, 16px) 0; }
   .sovereign-design-system .sovereign-design-system__hub-name { font-size: var(--equinet-fontsize-h5, 20px); line-height: var(--equinet-lineheight-h5, 20px); }
   .sovereign-design-system .sovereign-design-system__hub-description { font-size: var(--equinet-fontsize-body, 16px); line-height: var(--equinet-lineheight-body, 1.4); }
-  .sovereign-design-system .sovereign-design-system__card { padding: var(--equinet-scale-500, 20px); }
+  .sovereign-design-system .sovereign-design-system__card { padding: var(--equinet-scale-500, 20px) var(--equinet-scale-500, 20px) var(--equinet-space-md, 24px); }
   .sovereign-design-system .sovereign-design-system__columns {
     grid-template-columns: minmax(0, 1fr);
     row-gap: var(--equinet-space-xl, 40px);
     align-items: stretch;
   }
-  .sovereign-design-system .sovereign-design-system__callout { position: static; padding: var(--equinet-space-md, 24px); }
+  .sovereign-design-system { --sovereign-design-system-callout-pad-top: 0px; }
+  .sovereign-design-system .sovereign-design-system__callout { position: static; padding: var(--equinet-space-md, 24px) var(--equinet-space-md, 24px) var(--equinet-space-xl, 40px); }
   /* The label may wrap on a phone; a text link keeps its natural width and the card's left alignment. */
   .sovereign-design-system .sovereign-design-system__cta { white-space: normal; }
 }

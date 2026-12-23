@@ -329,8 +329,8 @@ use `--on-dark`; see `assets/components/README.md`.
 `--solid-safe` is the compliant form. A module that offers the pill gives the
 editor an on/off toggle, and the pill takes no icon.
 
-**Diagram cards pad by hierarchy** (README 10q): hub 32px, node card 24px (20px on phones), icon to name 16px, name to
-description 8px. **A callout beside a long list sticks** (README 10r): top-aligned with the list's eyebrow, `top` 96px,
+**Diagram cards pad by hierarchy** (README 10q): hub 32px (40px bottom), node card 24px with 32px at the bottom (20px and
+24px on phones), icon to name 16px, name to description 8px. **A callout beside a long list sticks** (README 10r): its heading in the eyebrow style on the list eyebrow's line, 48px clear under its last line, `top` 96px,
 static when stacked. **No orphan words** (README 10s): balance headings, pretty paragraphs, never a one-word last line.
 **Every module's background is the standard control set** (README 11d).
 

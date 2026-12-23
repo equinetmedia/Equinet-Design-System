@@ -38,6 +38,8 @@ diagram cards pad by hierarchy (hub 32, node 24, icon gap 16, text gap 8), 10r s
 skill. Card hover lift stays a module-specific exception. `check-deployed-tokens.py` not run: run it after `tokens.css` is
 uploaded.
 
+Same day, from the same build: rule 10q now gives diagram cards a deeper bottom padding than top, and rule 10r puts the callout heading in the eyebrow style on the list eyebrow's line, with 48px under its last line.
+
 Token added the same day (owner instruction, Paul): `--equinet-shadow-callout--teal`, the sovereign-design-system callout's
 two-layer teal-600 shadow. No existing value matched; no existing token changed.
 
