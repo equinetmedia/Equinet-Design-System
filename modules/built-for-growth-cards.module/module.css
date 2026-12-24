@@ -207,7 +207,7 @@
   width: var(--equinet-space-md, 24px);
   height: var(--equinet-space-md, 24px);
   margin-block: calc(-1 * var(--equinet-space-3xs, 4px));
-  stroke-width: calc(var(--equinet-icon-stroke, 2) * 1px); /* a true 2px at every size (README 8) */
+  stroke-width: calc(var(--equinet-icon-stroke, 1.5) * 1px); /* a true 1.5px at every size (README 8) */
 }
 .built-for-growth-cards__marker-icon :is(path, circle, rect, line, polyline, polygon, ellipse) { vector-effect: non-scaling-stroke; }
 .built-for-growth-cards__card-number {

@@ -142,9 +142,9 @@ eqg primitives and tokens.
 
 ## Open decisions
 
-1. **Icon stroke. Ruled 2026-12-23.** Rule 8 now says every icon draws a true 2px
+1. **Icon stroke. Ruled 2026-12-24.** Rule 8 now says every icon draws a true 1.5px
    line at every size. The 22 files still draw the native 3 px at 36 px, so their
-   icons need reworking to 2 px (`vector-effect: non-scaling-stroke`).
+   icons need reworking to 1.5 px (`vector-effect: non-scaling-stroke`).
 2. **Contrast failures drawn with valid tokens, left as drawn.** Measured
    per text element:
    - `…pricing-pays-off`: the 18 px source lines in `charade-400` (2.97:1)

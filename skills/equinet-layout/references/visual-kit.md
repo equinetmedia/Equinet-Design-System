@@ -30,7 +30,7 @@ when rebuilding at page scale.
 | **Line-work** | `systems/`, `marketing/` — grey structural lines | `--equinet-color-diagram-line` or `--equinet-color-charade-400` |
 | **Data fill** | `marketing/` ABM infographic — three-step blues | `--equinet-color-chart-blue-light`, `-mid`, `-dark` — data only |
 | **Spot graphic** | `pictonodes/` — 118px | Place whole beside a heading or in a list |
-| **Icon** | `assets/icons/`, then Lucide | Lucide at `stroke-width="2"` drawn as a true 2px at every size, ≤48px, `currentColor` |
+| **Icon** | `assets/icons/`, then Lucide | Lucide at `stroke-width="1.5"` drawn as a true 1.5px at every size, ≤48px, `currentColor` |
 
 ## Compositions
 

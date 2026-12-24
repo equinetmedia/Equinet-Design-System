@@ -28,6 +28,16 @@ Project. Every entry below represents a manual reconciliation pass — someone
 asked Claude, in that Project, to fold new development work into
 `tokens.css` / `README.md`, then committed the result here.
 
+## 2026-12-24 — Icon stroke: a true 1.5px at every size
+
+Owner ruling (Paul), after the live render showed the 2px icons heavier than the `built-for-growth-cards` icons. Supersedes
+yesterday's 2px ruling. `tokens.css`: `--equinet-icon-stroke` 2 to 1.5 and `--equinet-icon-stroke--substitute` 2 to 1.5.
+`components/bundle.css`, `built-for-growth-cards` and `sovereign-design-system` now draw
+`calc(var(--equinet-icon-stroke, 1.5) * 1px)` with `vector-effect: non-scaling-stroke`; inline SVG attributes in the growth
+cards macro are 1.5. README rule 8, the icon docs and the skills say 1.5. Effect after upload: icons are 1.5px, lighter than
+the 2px of the last day and heavier than the old substituted 1px. The 22 infographic reference files still draw 3px at 36px and
+need reworking. `check-deployed-tokens.py` not run: run it after `tokens.css` is uploaded.
+
 ## 2026-12-23 — Icon stroke 2 everywhere; rules 10q, 10r, 10s, 11d
 
 Owner rulings, Paul, from the `sovereign-design-system` build. **Every icon strokes at 2 on its 24 grid and scales with the

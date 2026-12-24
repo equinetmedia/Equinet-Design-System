@@ -1710,14 +1710,14 @@
 
 .eq-icon svg { width: 100%; height: 100%; }
 
-/* Every icon draws a true 2px line at every size: --equinet-icon-stroke (2) as screen pixels, with
-   vector-effect on each shape (it is not inherited). Ruled 2026-12-23, replacing the 1px substitute
+/* Every icon draws a true 1.5px line at every size: --equinet-icon-stroke (1.5) as screen pixels, with
+   vector-effect on each shape (it is not inherited). Ruled 2026-12-24 (1.5px; 2px the day before), replacing the 1px substitute
    weight. 48px is the ceiling. */
-.eq-icon svg[stroke-width] { stroke-width: calc(var(--equinet-icon-stroke, 2) * 1px); }
+.eq-icon svg[stroke-width] { stroke-width: calc(var(--equinet-icon-stroke, 1.5) * 1px); }
 .eq-icon svg :is(path, circle, rect, line, polyline, polygon, ellipse), .eq-eyebrow__icon svg :is(path, circle, rect, line, polyline, polygon, ellipse) { vector-effect: non-scaling-stroke; }
 .eq-icon { max-width: 48px; max-height: 48px; }
 
-.eq-eyebrow__icon svg[stroke-width] { stroke-width: calc(var(--equinet-icon-stroke, 2) * 1px); }
+.eq-eyebrow__icon svg[stroke-width] { stroke-width: calc(var(--equinet-icon-stroke, 1.5) * 1px); }
 
 /* ---------------------------------------------- the pill takes no icon --
    RULED 2026-10-17. `.eq-eyebrow--solid` is plain text. Never an icon.
