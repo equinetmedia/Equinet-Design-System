@@ -65,16 +65,17 @@ exists only in Phosphor, use the **Regular** weight, rescale to a 24 × 24
 viewBox, and expect to check it optically against a real icon rather than
 trusting the numbers.
 
-## Every icon draws a true 2px stroke at every size, and never exceeds 48px
+## Every icon draws a true 1.5px stroke at every size, and never exceeds 48px
 
-**Rule set 2026-12-23 (Paul), superseding the 2026-09-24 rule that substituted icons declare 1.** Every icon, Equinet's own
-or a Lucide or other substitute, declares `stroke-width` 2 on its 24 canvas and renders at 48px or smaller. The stroke
-draws a true 2px line at every rendered size (2px at 16px, 36px or 48px): `stroke-width` as `calc(var(--equinet-icon-stroke) * 1px)` with
-`vector-effect: non-scaling-stroke` on each shape, and never a per-icon override.
+**Rule set 2026-12-24 (Paul).** History: 2026-09-24 Equinet's own 2, substituted 1; 2026-12-23 2 for all; now 1.5 for all.
+Every icon, Equinet's own or a Lucide or other substitute, sits on a 24 canvas, renders at 48px or smaller and is drawn as a
+true 1.5px line at every rendered size (1.5px at 16px, 36px or 48px): `stroke-width` as
+`calc(var(--equinet-icon-stroke) * 1px)` with `vector-effect: non-scaling-stroke` on each shape, and never a per-icon
+override. Inline SVGs carry `stroke-width="1.5"`; a library file that declares Lucide's native 2 is overridden by the CSS.
 
 | | Equinet's own | Substituted |
 | --- | --- | --- |
-| Declared stroke | `2` | `2` |
+| Drawn stroke | `1.5` | `1.5` |
 | Canvas | 24 × 24 | 24 × 24 |
 | Caps / joins | round | round |
 | Max display size | 48px | 48px |
@@ -83,7 +84,7 @@ The 48px ceiling applies to both. Above it an icon stops reading as an icon
 and starts reading as an illustration — at which point use
 `assets/illustrations/`, which is built for that job.
 
-Tokens: `--equinet-icon-stroke` (2), `--equinet-icon-stroke--substitute` (2, was 1 until 2026-12-23),
+Tokens: `--equinet-icon-stroke` (1.5), `--equinet-icon-stroke--substitute` (1.5, was 1 until 2026-12-23),
 `--equinet-icon-size-max` (48px).
 
 ## Picking a substitute
@@ -127,7 +128,7 @@ Tokens: `--equinet-icon-stroke` (2), `--equinet-icon-stroke--substitute` (2, was
 <!-- lucide/x -->
 <span class="eq-icon" aria-hidden="true">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-       stroke="currentColor" stroke-width="2"
+       stroke="currentColor" stroke-width="1.5"
        stroke-linecap="round" stroke-linejoin="round">
     <path d="M18 6 6 18M6 6l12 12"/>
   </svg>
@@ -223,7 +224,7 @@ same container-plus-glyph construction that makes service tiles
 substitutable. By the rule this file already states, the same applies here:
 
 - **Tile:** fixed — size, `#242630` fill, corner radius untouched.
-- **Glyph:** swap for a context-appropriate Lucide icon, `stroke-width="2"`,
+- **Glyph:** swap for a context-appropriate Lucide icon, `stroke-width="1.5"`,
   white, centred with the same margin as the original.
 - **Consistency:** replace all five or none; a 1px Lucide glyph beside a
   delivered glyph reads as mixed.

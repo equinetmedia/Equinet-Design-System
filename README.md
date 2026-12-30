@@ -15,7 +15,7 @@ AI-generated design**.
 | 5 | **Padding and background are the editor's.** Never hardcoded past override. Exposed in Module Style settings, injected at render. |
 | 6 | **Full-bleed background image ⇒ parallax**, via `IntersectionObserver` + `requestAnimationFrame`. Never `background-attachment: fixed`. |
 | 7 | **Every page is interactive and moves — by default.** Interaction states on every control and linked card (`.btn-*`, `.eq-card`); entrance motion via `components/motion.js` (inline SVGs with `data-asset` + `data-role`, `data-reveal` on blocks); an FAQ accordion (`.eq-faq` on native `<details>`, with matching FAQPage JSON-LD). Multi-part graphics are **navigable**: `.eq-graphic--tabs` with `.eq-graphic__hotspot[role="tab"]` revealing a detail panel each — one tab stop, arrow keys between parts, panels written visible so they survive with no JS. Every hotspot needs a `data-role="hit"` rect (≥24×24) and an accessible name. Motion needs both halves — declared under `prefers-reduced-motion: no-preference`, withdrawn under `reduce`. No looping motion, and no response on a graphic that does nothing. |
-| 8 | **Icons — use them generously.** Inline SVG only. Equinet's own first; otherwise **Lucide**, with a `<!-- lucide/name -->` source comment. **Every icon draws a true 2px line at every size** (`stroke-width: calc(var(--equinet-icon-stroke, 2) * 1px)` with `vector-effect: non-scaling-stroke`), ruled 2026-12-23. Nothing over **48px**. Fetch paths from the library; never draw a glyph by hand. *Open:* the reference set in `assets/infographics/` draws Lucide at its native stroke; see its README. |
+| 8 | **Icons — use them generously.** Inline SVG only. Equinet's own first; otherwise **Lucide**, with a `<!-- lucide/name -->` source comment. **Every icon draws a true 1.5px line at every size** (`stroke-width: calc(var(--equinet-icon-stroke, 1.5) * 1px)` with `vector-effect: non-scaling-stroke`), ruled 2026-12-24. Nothing over **48px**. Fetch paths from the library; never draw a glyph by hand. *Open:* the reference set in `assets/infographics/` draws Lucide at its native stroke; see its README. |
 | 9 | **Illustrations are reference, not sealed artwork.** Recompose freely — crop, scale, overlap, extract, rearrange. Colour, typography and iconography still follow the system. |
 | 10 | **Every section gets a visual.** Place a whole illustration when its subject matches (`assets/illustrations/INDEX.md`); otherwise **compose** a bespoke graphic from the set's structural primitives — cards, connectors, nodes, panels. Never a mismatched whole illustration, never a bare section. Comps are layout blueprints; **`assets/infographics/` is the infographic style reference** (1200 px, 2026-12-01; `assets/marketing/` is the older audit trail). |
 | 11 | **Backgrounds:** `scenes/` are opaque **dark** (navy gradient); `sectors/` are opaque **light** (`#F6F5F5`→white); `systems/`, `flows/` are transparent and need a surface; `pictonodes/` are square and never sit in a 16:9 row. |
@@ -663,13 +663,14 @@ embedding so it scales from its own coordinate space. Decorative icons take
 an accessible name. Icons inherit colour through `currentColor` wherever the
 design allows, so one state change recolours text and icon together.
 
-**Stroke (ruled 2026-12-23, Paul).** Every icon, Equinet's own or a substitute, declares `stroke-width` 2 on its 24
-canvas and draws it as a true 2px line at every rendered size: 2px at 16px, 2px at 36px, 2px at 48px. Use
-`stroke-width: calc(var(--equinet-icon-stroke, 2) * 1px)` and `vector-effect: non-scaling-stroke` on each shape (the
-property is not inherited), and never a per-icon override. (The same morning's first ruling was "scale proportionally";
-the 36px hub icon then drew 3px and Paul changed it to a fixed 2px.)
-This supersedes the 2026-09-24 rule that substituted icons declare 1; `--equinet-icon-stroke--substitute` now equals
-`--equinet-icon-stroke` and is kept only so deployed modules that reference it keep working.
+**Stroke (ruled 2026-12-24, Paul).** Every icon, Equinet's own or a substitute, is drawn as a true 1.5px line at every
+rendered size: 1.5px at 16px, 1.5px at 36px, 1.5px at 48px. Use `stroke-width: calc(var(--equinet-icon-stroke, 1.5) * 1px)`
+and `vector-effect: non-scaling-stroke` on each shape (the property is not inherited), and never a per-icon override.
+Inline SVGs also carry `stroke-width="1.5"` so an unstyled context draws the same weight at 24px; a library file that declares
+Lucide's native 2 is overridden by that CSS. History: 2026-09-24 Equinet's own 2, substituted 1; 2026-12-23 2 for all, briefly
+proportional (3px on a 36px icon); 2026-12-24 1.5, after the live render showed 2px heavier than the `built-for-growth-cards`
+icons. `--equinet-icon-stroke--substitute` equals `--equinet-icon-stroke` and is kept only so deployed modules that
+reference it keep working.
 
 Nothing is invented. If an element is not in the source comp, it does not appear
 in the build.
@@ -994,7 +995,7 @@ of them, just the mandate to use them.
   and a per-service mapping). **Use Lucide freely** for
   every icon Equinet has no geometry for — cards, lists, stats, steps and
   service rows should carry icons wherever they help scanning. A Lucide icon
-  declares `stroke-width="2"` (a true 2px, the same as Equinet's own),
+  draws a true 1.5px stroke (`stroke-width="1.5"`, the same as Equinet's own),
   sits on a 24 × 24 canvas, never exceeds 48px, carries a one-line source
   comment (`<!-- lucide/name -->`), and has its path fetched from the library
   rather than drawn from memory. See `assets/icons/ICON-REFERENCE.md`. Never
@@ -1153,6 +1154,13 @@ is an ESCATEC module (`--escatec-*` prefix), structurally near-identical to
 patterns generalize past Equinet; its tokens don't belong in this file.
 
 ## Open decisions
+
+- **Ruled 2026-12-24 (Paul): every icon draws a true 1.5px stroke at every size.** Replaces the 2026-12-23 ruling (2px, after a
+  brief "scale proportionally"), which in turn replaced the 2026-09-24 rule (Equinet's own 2, substituted 1). `tokens.css`:
+  `--equinet-icon-stroke` 2 to 1.5 and `--equinet-icon-stroke--substitute` 2 to 1.5. Icons that read the tokens
+  (`components/bundle.css`, `built-for-growth-cards`, `sovereign-design-system`) render at 1.5px once `tokens.css` is uploaded;
+  against the previous 2px that is lighter, against the old substituted 1px it is heavier. The 22 files in
+  `assets/infographics/` still draw Lucide's native 3px at 36px and need reworking to 1.5px.
 
 - **Ruled 2026-12-23 (Paul): every icon draws a true 2px stroke at every size (first ruled as 2 scaling proportionally, changed the same day).** Replaces the 2026-09-24 rule that substituted
   icons declare 1. `--equinet-icon-stroke--substitute` changed from 1 to 2 in `tokens.css`, which also changes `.eq-icon` and

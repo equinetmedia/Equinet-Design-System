@@ -530,20 +530,17 @@
                                                  exports; don't apply this there.
                                                  · button SVG audit · 2026-09-23 */
   /* ---------------------------------------------------------- ICONOGRAPHY --
-     Every icon declares a 2 stroke on its 24 canvas and draws it as a true
-     2px at every rendered size: stroke-width: calc(var(--equinet-icon-stroke) * 1px)
-     with vector-effect: non-scaling-stroke on each shape. (First ruled as
-     scaling proportionally the same morning; changed after the 36px hub icon
-     drew 3px.)
-     Ruled 2026-12-23 (Paul), superseding the 2026-09-24 decision that
-     substituted (Lucide) icons declare 1. Equinet's own and substituted icons
-     now share one weight, so the two tokens carry the same value; the
-     --substitute name is kept so deployed modules that reference it keep
-     working. Never scale the declared value up or down to "correct" it. */
-  --equinet-icon-stroke: 2;                  /* every icon — measured from
-                                                 button_textual_default.svg · 2026-09-23 */
-  --equinet-icon-stroke--substitute: 2;      /* Lucide and any other substituted icon — was 1
-                                                 until 2026-12-23, now equal to the token above */
+     Every icon draws a true 1.5px line at every rendered size:
+     stroke-width: calc(var(--equinet-icon-stroke) * 1px) with
+     vector-effect: non-scaling-stroke on each shape. Ruled 2026-12-24 (Paul).
+     History: 2026-09-24 Equinet's own 2, substituted (Lucide) 1; 2026-12-23
+     2 for all, then 1.5 the next day after the live render showed 2px
+     (and a briefly proportional 3px on the 36px hub icon) heavier than the
+     built-for-growth-cards icons. Equinet's own and substituted icons share
+     one weight, so the two tokens carry the same value; the --substitute
+     name is kept so deployed modules that reference it keep working. */
+  --equinet-icon-stroke: 1.5;                /* every icon, any size */
+  --equinet-icon-stroke--substitute: 1.5;    /* Lucide and any other substituted icon; kept equal to the token above */
   --equinet-icon-size-max: 48px;             /* hard ceiling for any icon, substituted or not.
                                                  Above this an icon reads as an illustration;
                                                  use assets/illustrations/ instead · 2026-09-24 */
